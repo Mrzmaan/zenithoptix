@@ -2001,11 +2001,15 @@
       const cdns = [
         {
           ff: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd',
-          core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd'
+          core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm'
         },
         {
           ff: 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd',
-          core: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd'
+          core: 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm'
+        },
+        {
+          ff: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd',
+          core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm'
         }
       ];
 
@@ -2042,7 +2046,10 @@
           return ffmpeg;
         } catch (err) {
           lastErr = err;
-          appendLog('CDN retry: ' + err.message);
+          try { ffmpegInstance && ffmpegInstance.terminate(); } catch {}
+          ffmpegInstance = null;
+          ffmpegLoaded = false;
+          appendLog('CDN retry: ' + (err && err.message ? err.message : err));
         }
       }
       throw lastErr || new Error('Failed to initialize FFmpeg engine');
@@ -2203,7 +2210,7 @@
           throw new Error('Output file is empty');
         }
         setProgress(100, t('st_done'), '');
-        return new Blob([outData.buffer], { type: 'video/mp4' });
+        return new Blob([outData], { type: 'video/mp4' });
       } finally {
         try { await ffmpeg.deleteFile(inputName); } catch {}
         try { await ffmpeg.deleteFile(outputName); } catch {}
