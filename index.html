@@ -1579,8 +1579,11 @@
         st_encoding: "Encoding TikTok-ready MP4...",
         st_encoding_hint: "Keep this screen open until encoding finishes.",
         st_cloud_up: "Uploading to Turbo Cloud...",
+        st_cloud_queue: "Queued on Turbo Cloud...",
         st_cloud_proc: "Turbo Cloud is encoding your video...",
+        st_cloud_down: "Downloading optimized video...",
         st_done: "Optimization complete!",
+        err_cloud: "Turbo Cloud error — check the log below or retry with 1080p / Instant FastStart.",
         err_generic: "Processing failed (likely device RAM limit). Try 1080p Mobile Fast Lite or Instant FastStart."
       },
       bn: {
@@ -1677,8 +1680,11 @@
         st_encoding: "টিকটক-রেডি MP4 তৈরি হচ্ছে...",
         st_encoding_hint: "কাজ শেষ না হওয়া পর্যন্ত এই পেজটি খোলা রাখুন।",
         st_cloud_up: "টার্বো ক্লাউডে আপলোড হচ্ছে...",
+        st_cloud_queue: "টার্বো ক্লাউড কিউতে অপেক্ষা করছে...",
         st_cloud_proc: "টার্বো ক্লাউড ভিডিওটি প্রসেস করছে...",
+        st_cloud_down: "তৈরি হওয়া ভিডিও ডাউনলোড হচ্ছে...",
         st_done: "অপ্টিমাইজেশন সম্পন্ন!",
+        err_cloud: "টার্বো ক্লাউডে সমস্যা হয়েছে — নিচের লগ দেখুন অথবা আবার চেষ্টা করুন।",
         err_generic: "প্রসেসিংয়ে সমস্যা হয়েছে (সম্ভবত ফোনের RAM লিমিট)। 1080p মোবাইল ফাস্ট লাইট অথবা ইনস্ট্যান্ট FastStart চেষ্টা করুন।"
       }
     };
@@ -1687,6 +1693,7 @@
     let currentPreset = 'crisp';
     let currentEngine = 'local';
     let cloudAvailable = false;
+    let cloudSupportsAsync = false;
     let selectedFile = null;
     let videoMeta = null;
     let ffmpegInstance = null;
@@ -1731,7 +1738,10 @@
         const res = await fetch(`${api}/health`, { signal: ctrl.signal });
         clearTimeout(timer);
         if (res.ok) {
+          let healthData = {};
+          try { healthData = await res.json(); } catch {}
           cloudAvailable = true;
+          cloudSupportsAsync = Boolean(healthData && healthData.async_jobs);
           const btn = document.getElementById('engCloudBtn');
           btn.disabled = false;
           document.getElementById('cloudSubLabel').textContent = t('eng_cloud_on');
@@ -2178,7 +2188,7 @@
       } catch (err) {
         console.error(err);
         appendLog('ERROR: ' + (err.message || err));
-        setProgress(0, t('err_generic'), '');
+        setProgress(0, currentEngine === 'cloud' ? t('err_cloud') : t('err_generic'), '');
       } finally {
         isBusy = false;
         btn.disabled = false;
@@ -2217,19 +2227,87 @@
       }
     }
 
-    function runCloudOptimization() {
-      return new Promise((resolve, reject) => {
-        const api = ZENITH_CONFIG.CLOUD_API_URL.trim().replace(/\/+$/, '');
-        const form = new FormData();
-        form.append('file', selectedFile);
-        form.append('preset', currentPreset);
-        form.append('resolution', document.getElementById('resSelect').value);
-        form.append('aspect', document.getElementById('aspectSelect').value);
-        form.append('fps', document.getElementById('fpsSelect').value);
-        form.append('target_mb', document.getElementById('targetMbRange').value);
-        form.append('clarity', document.getElementById('clarityToggle').checked ? '1' : '0');
-        form.append('audio_clean', document.getElementById('audioToggle').checked ? '1' : '0');
+    function buildCloudFormData() {
+      const form = new FormData();
+      form.append('file', selectedFile);
+      form.append('preset', currentPreset);
+      form.append('resolution', document.getElementById('resSelect').value);
+      form.append('aspect', document.getElementById('aspectSelect').value);
+      form.append('fps', document.getElementById('fpsSelect').value);
+      form.append('target_mb', document.getElementById('targetMbRange').value);
+      form.append('clarity', document.getElementById('clarityToggle').checked ? '1' : '0');
+      form.append('audio_clean', document.getElementById('audioToggle').checked ? '1' : '0');
+      return form;
+    }
 
+    function uploadCloudJob(api, form) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${api}/jobs/start`, true);
+        xhr.responseType = 'json';
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) {
+            const upPct = (e.loaded / e.total) * 25;
+            setProgress(upPct, t('st_cloud_up'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            let data = xhr.response;
+            if (typeof data === 'string') {
+              try { data = JSON.parse(data); } catch {}
+            }
+            if (data && data.job_id) {
+              resolve(data.job_id);
+            } else {
+              reject(new Error('Invalid server job response'));
+            }
+          } else {
+            const detail = xhr.response && xhr.response.detail ? xhr.response.detail : ('HTTP ' + xhr.status);
+            reject(new Error('Cloud upload error: ' + detail));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error('Cloud upload connection failed'));
+        xhr.send(form);
+      });
+    }
+
+    function downloadCloudJob(api, jobId, expectedBytes) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', `${api}/jobs/${encodeURIComponent(jobId)}/download`, true);
+        xhr.responseType = 'blob';
+
+        xhr.onprogress = (e) => {
+          const total = e.lengthComputable ? e.total : (expectedBytes || 0);
+          if (total > 0) {
+            const frac = Math.min(1, e.loaded / total);
+            setProgress(85 + frac * 14, t('st_cloud_down'), `${formatMB(e.loaded)} / ${formatMB(total)}`);
+          } else {
+            setProgress(90, t('st_cloud_down'), `${formatMB(e.loaded)}`);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            setProgress(100, t('st_done'), '');
+            resolve(xhr.response);
+          } else {
+            reject(new Error('Cloud download error: HTTP ' + xhr.status));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error('Cloud download connection failed'));
+        xhr.send();
+      });
+    }
+
+    function runCloudOptimizationLegacy(api) {
+      return new Promise((resolve, reject) => {
+        const form = buildCloudFormData();
         const xhr = new XMLHttpRequest();
         xhr.open('POST', `${api}/optimize`, true);
         xhr.responseType = 'blob';
@@ -2237,12 +2315,19 @@
         xhr.upload.onprogress = (e) => {
           if (e.lengthComputable) {
             const pct = (e.loaded / e.total) * 55;
-            setProgress(pct, t('st_cloud_up'), '');
+            setProgress(pct, t('st_cloud_up'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
           }
         };
 
         xhr.upload.onload = () => {
-          setProgress(65, t('st_cloud_proc'), '');
+          setProgress(65, t('st_cloud_proc'), t('st_encoding_hint'));
+        };
+
+        xhr.onprogress = (e) => {
+          if (e.lengthComputable && e.total > 0) {
+            const frac = Math.min(1, e.loaded / e.total);
+            setProgress(70 + frac * 29, t('st_cloud_down'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
+          }
         };
 
         xhr.onload = () => {
@@ -2257,6 +2342,68 @@
         xhr.onerror = () => reject(new Error('Cloud connection failed'));
         xhr.send(form);
       });
+    }
+
+    async function runCloudOptimization() {
+      const api = ZENITH_CONFIG.CLOUD_API_URL.trim().replace(/\/+$/, '');
+      if (!cloudSupportsAsync) {
+        return runCloudOptimizationLegacy(api);
+      }
+
+      const form = buildCloudFormData();
+      appendLog('Uploading to Turbo Cloud (Async Live Mode)...');
+      const jobId = await uploadCloudJob(api, form);
+      setProgress(26, t('st_cloud_queue'), t('st_encoding_hint'));
+      appendLog(`Job #${jobId} started on Turbo Cloud`);
+
+      let pollFailures = 0;
+      let expectedBytes = 0;
+
+      while (true) {
+        await new Promise((r) => setTimeout(r, 1200));
+        let data;
+        try {
+          const res = await fetch(`${api}/jobs/${encodeURIComponent(jobId)}`, { cache: 'no-store' });
+          if (res.status === 404) {
+            throw new Error('Job expired or server restarted during encoding.');
+          }
+          if (!res.ok) {
+            throw new Error('Status poll HTTP ' + res.status);
+          }
+          data = await res.json();
+          pollFailures = 0;
+        } catch (err) {
+          pollFailures += 1;
+          appendLog(`Network retry (${pollFailures}/6)...`);
+          if (pollFailures >= 6) {
+            throw err;
+          }
+          continue;
+        }
+
+        if (data.status === 'error') {
+          throw new Error(data.error || 'Server encoding failed');
+        }
+
+        if (data.status === 'done') {
+          expectedBytes = data.output_size || 0;
+          setProgress(85, t('st_cloud_down'), expectedBytes ? formatMB(expectedBytes) : '');
+          appendLog(`Encoding 100% done (${expectedBytes ? formatMB(expectedBytes) : 'ready'}). Downloading...`);
+          break;
+        }
+
+        const encPct = Math.max(0, Math.min(99, Number(data.progress) || 0));
+        const uiPct = 25 + encPct * 0.60;
+        const statusLabel = data.status === 'queued'
+          ? t('st_cloud_queue')
+          : `${t('st_cloud_proc')} (${encPct}%)`;
+        setProgress(uiPct, statusLabel, t('st_encoding_hint'));
+        if (data.detail) {
+          appendLog(`Job #${jobId} • ${encPct}% • ${data.detail}`);
+        }
+      }
+
+      return downloadCloudJob(api, jobId, expectedBytes);
     }
 
     function showResult(blob, elapsedSec) {
