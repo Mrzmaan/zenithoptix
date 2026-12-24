@@ -1,2437 +1,1429 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZenithOptix — Free TikTok Video Optimizer (1080p / 2K / 4K 120FPS)</title>
-  <meta name="description" content="100% Free, private, zero-scam TikTok Video Optimizer & Specs Checker. Optimize 9:16 1080p, 2K, or 4K 120FPS MP4 safely." />
-  <meta name="theme-color" content="#05070D" />
-
-  <!-- Fonts: Space Grotesk + Hind Siliguri (Bengali) + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg-0: #05070d;
-      --bg-1: #0b0f1a;
-      --surface: rgba(15, 20, 34, 0.68);
-      --surface-strong: rgba(17, 23, 39, 0.88);
-      --border: rgba(255, 255, 255, 0.085);
-      --border-glow: rgba(0, 240, 255, 0.38);
-      --text-main: #f4f7ff;
-      --text-muted: #93a0bc;
-      --text-dim: #62708d;
-      --cyan: #00f0ff;
-      --emerald: #00ff9d;
-      --violet: #7c5cff;
-      --amber: #ffb84d;
-      --rose: #ff4d7d;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 13px;
-      --font-sans: 'Space Grotesk', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-0);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--bg-0);
-      overflow-x: hidden;
-      line-height: 1.55;
-      padding-bottom: 92px;
-    }
-
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.28;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, var(--cyan), transparent 70%);
-      top: -180px;
-      left: -120px;
-    }
-
-    .orb-2 {
-      width: 560px;
-      height: 560px;
-      background: radial-gradient(circle, var(--violet), transparent 70%);
-      top: 18%;
-      right: -200px;
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: 460px;
-      height: 460px;
-      background: radial-gradient(circle, var(--emerald), transparent 70%);
-      bottom: -180px;
-      left: 22%;
-      opacity: 0.16;
-      animation-delay: -11s;
-    }
-
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 28px) scale(1.08); }
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      margin: 12px auto 0;
-      max-width: 1080px;
-      padding: 0 14px;
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(11, 15, 26, 0.74);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(124, 92, 255, 0.35));
-      border: 1px solid rgba(0, 240, 255, 0.42);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-name span {
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 7px 13px;
-      border-radius: 999px;
-      transition: 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .engine-pill {
-      display: none;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      background: rgba(0, 255, 157, 0.08);
-      border: 1px solid rgba(0, 255, 157, 0.26);
-      color: var(--emerald);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.22s ease;
-    }
-
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      color: #041017;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
-    }
-
-    .hero {
-      padding: 40px 0 26px;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cyan);
-      background: rgba(0, 240, 255, 0.07);
-      border: 1px solid rgba(0, 240, 255, 0.24);
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.95rem, 5.4vw, 3.45rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      max-width: 780px;
-      margin: 0 auto 14px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg, #ffffff 10%, var(--cyan) 52%, var(--emerald) 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
-      max-width: 630px;
-      margin: 0 auto 22px;
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .trust-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: #cad5ec;
-    }
-
-    .glass-card {
-      position: relative;
-      background: var(--surface);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      overflow: hidden;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .card-pad {
-      padding: 20px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.76rem;
-      font-family: var(--font-mono);
-      background: rgba(0, 240, 255, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-    }
-
-    .dropzone {
-      position: relative;
-      border: 1.5px dashed rgba(0, 240, 255, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 34px 18px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.09), rgba(11, 15, 26, 0.45) 75%);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--cyan);
-      background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.16), rgba(11, 15, 26, 0.6) 80%);
-      box-shadow: 0 0 36px rgba(0, 240, 255, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .drop-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 14px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(124, 92, 255, 0.26));
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--cyan);
-    }
-
-    .dropzone h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .dropzone p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .pick-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .file-banner {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .file-banner.show { display: flex; }
-
-    .file-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .file-thumb-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(0, 255, 157, 0.12);
-      border: 1px solid rgba(0, 255, 157, 0.28);
-      color: var(--emerald);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .file-name {
-      font-weight: 600;
-      font-size: 0.92rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-sub {
-      font-size: 0.78rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-    }
-
-    .ghost-btn {
-      background: rgba(255, 77, 125, 0.12);
-      color: #ff8aa9;
-      border: 1px solid rgba(255, 77, 125, 0.28);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font-sans);
-    }
-
-    .specs-panel {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: var(--radius-lg);
-      background: rgba(7, 10, 19, 0.72);
-      border: 1px solid var(--border);
-    }
-
-    .specs-panel.show { display: block; }
-
-    .score-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .score-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .score-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 1rem;
-      background: conic-gradient(var(--emerald) var(--score-pct, 80%), rgba(255,255,255,0.08) 0);
-      position: relative;
-    }
-
-    .score-ring::after {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      background: #080c17;
-    }
-
-    .score-ring span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .spec-box {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .spec-label {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .spec-val {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .diag-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .diag-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.82rem;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .diag-ok {
-      background: rgba(0, 255, 157, 0.07);
-      border: 1px solid rgba(0, 255, 157, 0.2);
-      color: #a6ffd9;
-    }
-
-    .diag-warn {
-      background: rgba(255, 184, 77, 0.08);
-      border: 1px solid rgba(255, 184, 77, 0.25);
-      color: #ffd799;
-    }
-
-    .diag-bad {
-      background: rgba(255, 77, 125, 0.08);
-      border: 1px solid rgba(255, 77, 125, 0.25);
-      color: #ffa6bd;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .preset-card {
-      position: relative;
-      text-align: left;
-      width: 100%;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: var(--font-sans);
-    }
-
-    .preset-card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.045);
-    }
-
-    .preset-card.active {
-      border-color: var(--cyan);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.11), rgba(124, 92, 255, 0.1));
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.14);
-    }
-
-    .preset-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .preset-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .preset-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.28);
-    }
-
-    .preset-tag.ultra {
-      background: rgba(124, 92, 255, 0.18);
-      color: #c8b6ff;
-      border-color: rgba(124, 92, 255, 0.42);
-    }
-
-    .preset-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .control-group {
-      margin-bottom: 14px;
-    }
-
-    .control-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #d6e0f5;
-      margin-bottom: 7px;
-    }
-
-    .select-input, .range-input {
-      width: 100%;
-    }
-
-    .select-input {
-      appearance: none;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(7, 10, 19, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .select-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .heavy-alert {
-      display: none;
-      margin-bottom: 14px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 184, 77, 0.09);
-      border: 1px solid rgba(255, 184, 77, 0.34);
-      color: #ffdfa8;
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-
-    .heavy-alert.show { display: block; }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      margin-bottom: 9px;
-      cursor: pointer;
-    }
-
-    .toggle-info strong {
-      display: block;
-      font-size: 0.85rem;
-    }
-
-    .toggle-info span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .switch {
-      position: relative;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      transition: 0.25s;
-    }
-
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: #fff;
-      transition: 0.25s;
-    }
-
-    .switch input:checked + .slider {
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(18px);
-      background: #041017;
-    }
-
-    .engine-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .engine-opt {
-      padding: 10px 11px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      transition: 0.2s;
-    }
-
-    .engine-opt.active {
-      border-color: var(--emerald);
-      background: rgba(0, 255, 157, 0.09);
-    }
-
-    .engine-opt:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .engine-opt strong {
-      display: block;
-      font-size: 0.82rem;
-    }
-
-    .engine-opt small {
-      display: block;
-      font-size: 0.71rem;
-      color: var(--text-muted);
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 15px 20px;
-      border: none;
-      border-radius: 15px;
-      font-family: var(--font-sans);
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #031018;
-      background: linear-gradient(100deg, var(--cyan) 0%, var(--emerald) 100%);
-      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.28);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
-    }
-
-    .primary-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 38px rgba(0, 240, 255, 0.4);
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .progress-box {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: var(--radius-lg);
-      background: rgba(7, 10, 19, 0.84);
-      border: 1px solid rgba(0, 240, 255, 0.26);
-    }
-
-    .progress-box.show { display: block; }
-
-    .prog-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 9px;
-      font-size: 0.85rem;
-    }
-
-    .prog-pct {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .prog-track {
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .prog-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald));
-      transition: width 0.2s ease;
-    }
-
-    .log-box {
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #04060b;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: #87a1c7;
-      max-height: 92px;
-      overflow-y: auto;
-      word-break: break-all;
-    }
-
-    .result-box {
-      display: none;
-      margin-top: 16px;
-      padding: 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(0, 255, 157, 0.09), rgba(11, 15, 26, 0.92));
-      border: 1px solid rgba(0, 255, 157, 0.35);
-    }
-
-    .result-box.show { display: block; }
-
-    .result-video {
-      width: 100%;
-      max-height: 360px;
-      border-radius: 14px;
-      background: #000;
-      margin: 12px 0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .result-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .download-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      color: #031117;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
-      box-shadow: 0 10px 26px rgba(0, 255, 157, 0.25);
-    }
-
-    .info-section {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .guide-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .guide-item {
-      display: flex;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-    }
-
-    .guide-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: rgba(124, 92, 255, 0.18);
-      border: 1px solid rgba(124, 92, 255, 0.38);
-      color: #c7b8ff;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .guide-item h4 {
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-    }
-
-    .guide-item p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .promise-card {
-      background: linear-gradient(145deg, rgba(124, 92, 255, 0.12), rgba(0, 240, 255, 0.06), rgba(11, 15, 26, 0.85));
-    }
-
-    .promise-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      color: var(--emerald);
-      background: rgba(0, 255, 157, 0.1);
-      border: 1px solid rgba(0, 255, 157, 0.28);
-      margin-bottom: 12px;
-    }
-
-    footer {
-      margin-top: 34px;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      padding-bottom: 14px;
-    }
-
-    footer strong { color: var(--text-muted); }
-
-    .mobile-dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      display: flex;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(10, 14, 25, 0.86);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-    }
-
-    .dock-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .dock-link.active, .dock-link:hover {
-      background: rgba(0, 240, 255, 0.14);
-      color: var(--cyan);
-    }
-
-    .hidden { display: none !important; }
-
-    @media (min-width: 860px) {
-      body { padding-bottom: 40px; }
-      .nav-links { display: flex; }
-      .engine-pill { display: inline-flex; }
-      .mobile-dock { display: none; }
-      .workspace {
-        grid-template-columns: 1.08fr 0.92fr;
-        align-items: start;
-      }
-      .specs-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .preset-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .info-section {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070c">
+<title>Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio</title>
+<meta name="description" content="100% free, private in-browser video optimizer and Audio + Cover to MP4 studio. Export 1080p/2K/4K MP4 or turn MP3/WAV + cover art into 9:16 or 16:9 music videos.">
+<meta property="og:title" content="Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio">
+<meta property="og:description" content="100% Free forever, no login, no watermark, 100% private in-browser FFmpeg studio.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Anek+Bangla:wght@400;600;800&family=Hind:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+:root{
+  --bg-0:#07070c;--bg-1:#0e0e17;
+  --surface:rgba(255,255,255,.04);--border:rgba(255,255,255,.08);
+  --cyan:#25f4ee;--pink:#fe2c55;--violet:#8b5cf6;--yellow:#facc15;--green:#22c55e;
+  --text-1:#f5f5f7;--text-2:#a1a1b5;--text-3:#6b6b80;
+  --grad-brand:linear-gradient(135deg,var(--cyan) 0%,var(--violet) 50%,var(--pink) 100%);
+  --font-sans:"Sora","Anek Bangla","Hind",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --radius:20px;
+}
+html[lang="bn"]{--font-sans:"Anek Bangla","Sora",sans-serif}
+html[lang="hi"]{--font-sans:"Hind","Sora",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);background:var(--bg-0);color:var(--text-1);
+  line-height:1.6;min-height:100dvh;overflow-x:hidden;position:relative;
+  padding-bottom:110px;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:-2;
+  background:
+    radial-gradient(40% 35% at 15% 10%,rgba(37,244,238,.18),transparent 70%),
+    radial-gradient(35% 30% at 90% 25%,rgba(254,44,85,.16),transparent 70%),
+    radial-gradient(45% 40% at 50% 100%,rgba(139,92,246,.14),transparent 70%);
+  filter:blur(40px);animation:drift 20s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%);
+  mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%);
+}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}*{transition:none!important}}
+.container{max-width:720px;margin:0 auto;padding:16px}
+
+/* ---------- Header ---------- */
+.header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:999px;position:sticky;top:12px;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;white-space:nowrap}
+.brand-icon{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+  background:var(--grad-brand);color:#fff;font-size:.88rem;flex-shrink:0;
+}
+.lang-switch{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px}
+.lang-switch button{
+  border:0;background:transparent;color:var(--text-2);font:inherit;font-size:.78rem;
+  font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.lang-switch button[aria-pressed="true"]{background:var(--grad-brand);color:#fff}
+@media (max-width:420px){
+  .header{padding:8px 10px;gap:6px}
+  .brand{gap:7px;font-size:.92rem}
+  .brand-icon{width:32px;height:32px;font-size:.8rem}
+  .lang-switch button{padding:5px 7px;font-size:.7rem}
+}
+
+/* ---------- Glass ---------- */
+.glass{
+  background:var(--surface);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  position:relative;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(37,244,238,.5),transparent 40%,rgba(254,44,85,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:38px 0 18px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;
+  color:var(--cyan);padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(37,244,238,.3);background:rgba(37,244,238,.06);
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:20px 0 14px}
+.gradient-text{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--text-2);font-size:.98rem;max-width:560px;margin:0 auto}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.pill{
+  font-size:.82rem;padding:7px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-1);
+}
+.pill--private{border-color:rgba(37,244,238,.35)}
+.pill--free{border-color:rgba(250,204,21,.35)}
+.pill--engine{border-color:rgba(254,44,85,.35)}
+
+.engine-bar{
+  margin:18px auto 0;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;font-size:.76rem;font-family:var(--font-mono);
+  background:var(--bg-1);border:1px solid var(--border);color:var(--text-2);
+}
+.engine-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.engine-dot.mt{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+/* ---------- Studio Mode Switcher ---------- */
+.mode-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:6px;border-radius:16px;margin-top:22px;
+}
+.mode-tab{
+  border:0;background:transparent;color:var(--text-2);font:inherit;
+  font-weight:700;font-size:.9rem;padding:12px 10px;border-radius:12px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.mode-tab[aria-selected="true"]{
+  background:var(--grad-brand);color:#fff;box-shadow:0 6px 22px -8px rgba(139,92,246,.65);
+}
+
+/* ---------- Cards ---------- */
+.card{border-radius:var(--radius);padding:22px;margin-top:20px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-title{display:flex;align-items:center;gap:10px;font-size:1.12rem;font-weight:700}
+.step-num{
+  font-family:var(--font-mono);font-size:.82rem;color:var(--cyan);
+  border:1px solid rgba(37,244,238,.4);border-radius:8px;padding:2px 8px;
+}
+.tag{font-family:var(--font-mono);font-size:.72rem;color:var(--text-3);text-align:right}
+.dropzone{
+  display:block;border:1.5px dashed rgba(255,255,255,.16);border-radius:16px;padding:26px 14px;
+  text-align:center;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.dropzone:hover,.dropzone.drag,.dropzone.ready{border-color:var(--cyan);background:rgba(37,244,238,.05)}
+.dropzone input{display:none}
+.dropzone .icon{font-size:1.85rem;margin-bottom:6px}
+.dropzone p{color:var(--text-2);font-size:.88rem}
+.dropzone .file-meta{margin-top:6px;font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);word-break:break-all}
+
+.dual-upload{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.dual-upload{grid-template-columns:1fr}}
+.cover-preview{
+  margin:10px auto 0;max-height:140px;max-width:100%;border-radius:10px;
+  border:1px solid var(--border);display:none;object-fit:cover;
+}
+
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec{background:var(--bg-1);border:1px solid var(--border);border-radius:12px;padding:11px}
+.spec small{display:block;color:var(--text-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.spec b{font-family:var(--font-mono);font-size:.92rem}
+.score{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:.88rem;font-weight:600}
+.score.ok{background:rgba(37,244,238,.08);color:var(--cyan)}
+.score.warn{background:rgba(254,44,85,.08);color:var(--pink)}
+
+.section-label{
+  display:block;font-size:.78rem;color:var(--text-2);font-weight:600;
+  margin:15px 0 8px;text-transform:uppercase;letter-spacing:.05em;
+}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.presets--2{grid-template-columns:repeat(2,1fr)}
+.preset{
+  border:1px solid var(--border);background:var(--bg-1);color:var(--text-1);
+  border-radius:12px;padding:12px 8px;font:inherit;cursor:pointer;text-align:center;
+  transition:border-color .2s,box-shadow .2s;
+}
+.preset b{display:block;font-family:var(--font-mono);font-size:.88rem}
+.preset small{color:var(--text-3);font-size:.71rem;display:block;margin-top:2px}
+.preset[aria-pressed="true"]{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset;background:rgba(37,244,238,.06)}
+
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.toggle-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;
+  background:var(--bg-1);border:1px solid var(--border);font-size:.82rem;cursor:pointer;
+}
+.toggle-chip input{accent-color:var(--cyan);width:16px;height:16px}
+
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media (max-width:520px){.input-row{grid-template-columns:1fr}}
+.field{
+  width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);
+  background:var(--bg-1);color:var(--text-1);font:inherit;font-size:.88rem;
+}
+.field:focus{outline:none;border-color:var(--cyan)}
+
+.action-row{display:flex;gap:10px;margin-top:18px}
+.btn-primary{
+  flex:1;border:0;padding:15px;border-radius:14px;cursor:pointer;
+  font:inherit;font-weight:700;color:#fff;background:var(--grad-brand);background-size:200% 200%;
+  box-shadow:0 8px 30px -8px rgba(254,44,85,.5);transition:background-position .4s,transform .15s;
+}
+.btn-primary:hover{background-position:100% 0}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-cancel{
+  border:1px solid rgba(254,44,85,.45);background:rgba(254,44,85,.12);color:#fda4af;
+  padding:0 16px;border-radius:14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;
+}
+
+/* ---------- Progress & Output ---------- */
+.progress-box{
+  margin-top:16px;padding:14px;border-radius:14px;
+  background:var(--bg-1);border:1px solid var(--border);
+}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:8px}
+.progress-top b{font-family:var(--font-mono);color:var(--cyan)}
+.progress-track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--grad-brand);border-radius:999px;transition:width .25s ease}
+.progress-detail{margin-top:8px;font-family:var(--font-mono);font-size:.73rem;color:var(--text-3);word-break:break-word}
+.error-msg{
+  margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.85rem;
+  background:rgba(254,44,85,.12);border:1px solid rgba(254,44,85,.35);color:#fda4af;
+}
+.result-box{
+  margin-top:16px;padding:14px;border-radius:14px;
+  background:rgba(37,244,238,.06);border:1px solid rgba(37,244,238,.3);
+}
+.result-box video{width:100%;max-height:360px;border-radius:12px;background:#000;margin-bottom:12px}
+.btn-download{
+  display:block;width:100%;text-align:center;text-decoration:none;padding:13px;border-radius:12px;
+  font-weight:700;color:#07070c;background:var(--cyan);font-size:.92rem;
+}
+
+/* ---------- FAQ ---------- */
+.faq details{border-bottom:1px solid var(--border);padding:13px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--cyan)}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--text-2);margin-top:8px;font-size:.9rem}
+
+/* ---------- Community (YT / FB / Web / Bot) ---------- */
+.community{text-align:center}
+.community p{color:var(--text-2);font-size:.9rem;margin:8px 0 18px}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.social{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:15px 8px;border-radius:14px;text-decoration:none;color:var(--text-1);
+  background:var(--bg-1);border:1px solid var(--border);font-weight:600;font-size:.88rem;
+  transition:transform .15s,border-color .2s,box-shadow .2s;
+}
+.social small{color:var(--text-3);font-weight:400;font-size:.72rem}
+.social .ico{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  font-weight:800;color:#fff;margin-bottom:4px;
+}
+.social:active{transform:scale(.96)}
+.social--yt .ico{background:#ff0033}
+.social--fb .ico{background:#1877f2}
+.social--web .ico{background:linear-gradient(135deg,#06b6d4,#6366f1)}
+.social--bot .ico{background:var(--grad-brand)}
+.social--yt:hover{border-color:#ff0033;box-shadow:0 6px 24px -10px #ff0033}
+.social--fb:hover{border-color:#1877f2;box-shadow:0 6px 24px -10px #1877f2}
+.social--web:hover{border-color:#06b6d4;box-shadow:0 6px 24px -10px #06b6d4}
+.social--bot:hover{border-color:var(--violet);box-shadow:0 6px 24px -10px var(--violet)}
+
+footer{text-align:center;color:var(--text-3);font-size:.8rem;margin-top:36px}
+footer a{color:var(--text-2);text-decoration:none}
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;
+  display:flex;gap:4px;padding:6px;border-radius:999px;width:min(94%,480px);
+}
+.bottom-nav a{
+  flex:1;text-align:center;padding:10px 6px;border-radius:999px;font-size:.8rem;
+  color:var(--text-2);text-decoration:none;font-weight:600;white-space:nowrap;
+}
+.bottom-nav a.active{
+  background:linear-gradient(135deg,rgba(37,244,238,.2),rgba(254,44,85,.2));
+  color:var(--text-1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <div class="grid-overlay"></div>
+<div class="container">
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#top" class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L20.5 6.8V17.2L12 22L3.5 17.2V6.8L12 2Z" stroke="#00F0FF" stroke-width="2" />
-            <path d="M9.5 8.5L16.5 12L9.5 15.5V8.5Z" fill="#00FF9D" />
-          </svg>
-        </div>
-        <div class="brand-name">Zenith<span>Optix</span></div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#studio" data-i18n="nav_studio">Optimizer</a>
-        <a href="#specs-anchor" data-i18n="nav_checker">Specs Checker</a>
-        <a href="#guide" data-i18n="nav_guide">Upload Guide</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="engine-pill" id="navEnginePill">
-          <span class="pulse-dot"></span>
-          <span id="navEngineText">LOCAL WASM</span>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" id="btnEn" type="button" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" id="btnBn" type="button" onclick="setLang('bn')">বাংলা</button>
-        </div>
-      </div>
+  <!-- Header -->
+  <header class="header glass">
+    <div class="brand"><span class="brand-icon">▶</span><span>Zenith <span class="gradient-text">Optix</span></span></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="bn">বাংলা</button>
+      <button data-lang="hi">हिंदी</button>
+      <button data-lang="pt">PT</button>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        <span data-i18n="hero_badge">100% Free Forever • Zero VIP • Zero Scam</span>
+  <!-- Hero -->
+  <section class="hero">
+    <span class="badge"><span class="dot"></span><span data-i18n="badge"></span></span>
+    <h1><span data-i18n="title1"></span><br><span class="gradient-text" data-i18n="title2"></span></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <div class="pills">
+      <span class="pill pill--private" data-i18n="pill1"></span>
+      <span class="pill pill--free" data-i18n="pill2"></span>
+      <span class="pill pill--engine" data-i18n="pill3"></span>
+    </div>
+    <div>
+      <span class="engine-bar">
+        <span class="engine-dot" id="engineDot"></span>
+        <span id="engineText">Browser FFmpeg Engine Ready</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Mode Switcher -->
+  <div class="mode-tabs glass" role="tablist">
+    <button class="mode-tab" id="tabVideo" role="tab" aria-selected="true" data-i18n="tabVideo"></button>
+    <button class="mode-tab" id="tabAudio" role="tab" aria-selected="false" data-i18n="tabAudio"></button>
+  </div>
+
+  <!-- ==================== PANEL 1: VIDEO OPTIMIZER ==================== -->
+  <div id="panelVideo">
+    <section id="specs" class="card glass">
+      <div class="card-head">
+        <div class="card-title"><span class="step-num">01</span><span data-i18n="s1title"></span></div>
+        <span class="tag">MP4 / MOV<br>WEBM</span>
       </div>
-      <h1>
-        <span data-i18n="hero_title_1">TikTok Video</span>
-        <span class="gradient-text" data-i18n="hero_title_2">Studio Optimizer</span>
-      </h1>
-      <p data-i18n="hero_sub">
-        Stop paying scammers for fake "RTX" links. Inspect video specs and encode crystal-clear TikTok-ready 1080p, 2K, or 4K 120FPS MP4 files safely.
-      </p>
-      <div class="trust-strip">
-        <div class="trust-chip">🛡️ <span data-i18n="chip_private">100% Private Processing</span></div>
-        <div class="trust-chip">⚡ <span data-i18n="chip_free">No Login / No Payment</span></div>
-        <div class="trust-chip">🎬 <span data-i18n="chip_ffmpeg">Real FFmpeg Engine</span></div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
+        <div class="icon">📤</div>
+        <p data-i18n="drop"></p>
+        <div class="file-meta" id="videoFileName"></div>
+      </label>
+      <div class="specs" id="specsGrid" hidden>
+        <div class="spec"><small data-i18n="res"></small><b id="spRes">—</b></div>
+        <div class="spec"><small data-i18n="ratio"></small><b id="spRatio">—</b></div>
+        <div class="spec"><small data-i18n="dur"></small><b id="spDur">—</b></div>
+        <div class="spec"><small data-i18n="size"></small><b id="spSize">—</b></div>
       </div>
+      <div class="score" id="score" hidden></div>
     </section>
 
-    <section id="studio" class="workspace">
-      <!-- LEFT COLUMN -->
-      <div class="glass-card card-pad" id="specs-anchor">
-        <div class="section-head">
-          <div class="section-title">
-            <span class="step-num">01</span>
-            <span data-i18n="sec1_title">Upload & Instant Specs Check</span>
-          </div>
-          <span style="font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">MP4 / MOV / WEBM</span>
-        </div>
-
-        <input type="file" id="videoInput" accept="video/*" class="hidden" />
-        <div class="dropzone" id="dropzone">
-          <div class="drop-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-          </div>
-          <h3 data-i18n="drop_title">Drop your video or tap to select</h3>
-          <p data-i18n="drop_sub">Your file stays on your phone/PC in Browser Mode. Instant specs scan before encoding.</p>
-          <span class="pick-btn" data-i18n="drop_btn">Choose Video File</span>
-        </div>
-
-        <div class="file-banner" id="fileBanner">
-          <div class="file-meta-left">
-            <div class="file-thumb-icon">▶</div>
-            <div style="min-width:0">
-              <div class="file-name" id="fileNameDisplay">video.mp4</div>
-              <div class="file-sub" id="fileSubDisplay">0 MB • 00:00</div>
-            </div>
-          </div>
-          <button type="button" class="ghost-btn" id="clearFileBtn" data-i18n="btn_change">Change</button>
-        </div>
-
-        <div class="specs-panel" id="specsPanel">
-          <div class="score-row">
-            <div class="score-badge">
-              <div class="score-ring" id="scoreRing" style="--score-pct: 0%">
-                <span id="scoreNumber">--</span>
-              </div>
-              <div>
-                <div style="font-weight:700;font-size:0.95rem;" data-i18n="score_title">TikTok Readiness Score</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);" id="scoreVerdict">Analyzing...</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="specs-grid">
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="spec_res">Resolution</div>
-              <div class="spec-val" id="specRes">--</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="spec_ratio">Aspect Ratio</div>
-              <div class="spec-val" id="specRatio">--</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="spec_size">File Size</div>
-              <div class="spec-val" id="specSize">--</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="spec_bitrate">Avg Bitrate</div>
-              <div class="spec-val" id="specBitrate">--</div>
-            </div>
-          </div>
-
-          <div class="diag-list" id="diagList"></div>
-        </div>
-
-        <div class="progress-box" id="progressBox">
-          <div class="prog-head">
-            <span id="progStatus" style="font-weight:600;">Initializing...</span>
-            <span class="prog-pct" id="progPct">0%</span>
-          </div>
-          <div class="prog-track">
-            <div class="prog-fill" id="progFill"></div>
-          </div>
-          <div style="font-size:0.76rem;color:var(--text-muted);" id="progHint"></div>
-          <div class="log-box" id="logBox">ZenithOptix FFmpeg Ready.</div>
-        </div>
-
-        <div class="result-box" id="resultBox">
-          <div class="section-head" style="margin-bottom:8px;">
-            <div class="section-title" style="color:var(--emerald);">
-              ✓ <span data-i18n="res_ready">Optimized Video Ready!</span>
-            </div>
-            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);" id="resTimeBadge">Done</span>
-          </div>
-
-          <div class="result-stats">
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="res_before">Original</div>
-              <div class="spec-val" id="resBefore">--</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="res_after">Optimized</div>
-              <div class="spec-val" style="color:var(--emerald);" id="resAfter">--</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label" data-i18n="res_saved">Change</div>
-              <div class="spec-val" style="color:var(--cyan);" id="resSaved">--</div>
-            </div>
-          </div>
-
-          <video id="resultPreview" class="result-video" controls playsinline></video>
-
-          <a id="downloadLink" class="download-btn" href="#" download="ZenithOptix_TikTok.mp4">
-            ⬇ <span data-i18n="btn_download">Download TikTok-Ready MP4</span>
-          </a>
-        </div>
+    <section id="optimizer" class="card glass">
+      <div class="card-head">
+        <div class="card-title"><span class="step-num">02</span><span data-i18n="s2title"></span></div>
+        <span class="tag">H.264 / AAC</span>
+      </div>
+      <div class="presets" role="group">
+        <button class="preset" data-preset="1080" aria-pressed="true"><b>1080p</b><small>60 FPS</small></button>
+        <button class="preset" data-preset="2k" aria-pressed="false"><b>2K</b><small>60 FPS</small></button>
+        <button class="preset" data-preset="4k" aria-pressed="false"><b>4K</b><small>120 FPS</small></button>
+      </div>
+      <div class="toggles">
+        <label class="toggle-chip"><input type="checkbox" id="optClarity"><span data-i18n="clarity"></span></label>
+        <label class="toggle-chip"><input type="checkbox" id="optAudioClean" checked><span data-i18n="audioClean"></span></label>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" id="encodeBtn" disabled data-i18n="encode"></button>
+        <button class="btn-cancel" id="vCancelBtn" hidden>✕</button>
       </div>
 
-      <!-- RIGHT COLUMN -->
-      <div class="glass-card card-pad">
-        <div class="section-head">
-          <div class="section-title">
-            <span class="step-num">02</span>
-            <span data-i18n="sec2_title">Optimization Preset & Engine</span>
-          </div>
-        </div>
-
-        <div class="control-label">
-          <span data-i18n="engine_label">Processing Engine</span>
-          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--emerald);" id="engineStatusTag">READY</span>
-        </div>
-        <div class="engine-selector">
-          <button type="button" class="engine-opt active" id="engLocalBtn" onclick="selectEngine('local')">
-            <strong data-i18n="eng_local_t">Browser Local</strong>
-            <small data-i18n="eng_local_s">100% Free & Private</small>
-          </button>
-          <button type="button" class="engine-opt" id="engCloudBtn" onclick="selectEngine('cloud')" disabled>
-            <strong data-i18n="eng_cloud_t">Turbo Cloud</strong>
-            <small id="cloudSubLabel" data-i18n="eng_cloud_off">Standby (Local Active)</small>
-          </button>
-        </div>
-
-        <div class="control-label">
-          <span data-i18n="preset_label">Select Output Mode</span>
-        </div>
-        <div class="preset-grid">
-          <button type="button" class="preset-card active" data-preset="crisp" onclick="selectPreset('crisp')">
-            <div class="preset-top">
-              <span class="preset-title" data-i18n="p_crisp_t">TikTok Crisp 1080p</span>
-              <span class="preset-tag">BEST</span>
-            </div>
-            <div class="preset-desc" data-i18n="p_crisp_d">1080×1920 H.264 High, balanced bitrate & faststart for clean uploads.</div>
-          </button>
-
-          <button type="button" class="preset-card" data-preset="ultra4k" onclick="selectPreset('ultra4k')">
-            <div class="preset-top">
-              <span class="preset-title" data-i18n="p_4k_t">4K 120FPS Master</span>
-              <span class="preset-tag ultra">4K • CLOUD</span>
-            </div>
-            <div class="preset-desc" data-i18n="p_4k_d">2160×3840 High-Bitrate 120FPS oversample export (Best on Turbo Cloud / PC).</div>
-          </button>
-
-          <button type="button" class="preset-card" data-preset="lite" onclick="selectPreset('lite')">
-            <div class="preset-top">
-              <span class="preset-title" data-i18n="p_lite_t">Mobile Fast Lite</span>
-              <span class="preset-tag">FAST</span>
-            </div>
-            <div class="preset-desc" data-i18n="p_lite_d">Fast encoding & smaller MB — ideal for phones and slower internet.</div>
-          </button>
-
-          <button type="button" class="preset-card" data-preset="target" onclick="selectPreset('target')">
-            <div class="preset-top">
-              <span class="preset-title" data-i18n="p_target_t">Target File Size</span>
-              <span class="preset-tag">CUSTOM MB</span>
-            </div>
-            <div class="preset-desc" data-i18n="p_target_d">Auto-calculates exact bitrate to fit under your chosen MB limit.</div>
-          </button>
-
-          <button type="button" class="preset-card" data-preset="remux" onclick="selectPreset('remux')" style="grid-column: 1 / -1;">
-            <div class="preset-top">
-              <span class="preset-title" data-i18n="p_remux_t">Instant FastStart (Lossless Remux)</span>
-              <span class="preset-tag">1–3 SEC</span>
-            </div>
-            <div class="preset-desc" data-i18n="p_remux_d">Zero quality loss container fix & metadata clean (keeps native 4K/120FPS intact without re-encoding).</div>
-          </button>
-        </div>
-
-        <div class="control-group hidden" id="targetMbGroup">
-          <div class="control-label">
-            <span data-i18n="target_mb_label">Target Maximum Size</span>
-            <span style="font-family:var(--font-mono);color:var(--cyan);" id="targetMbVal">35 MB</span>
-          </div>
-          <input type="range" id="targetMbRange" class="range-input" min="10" max="200" step="5" value="35"
-            oninput="document.getElementById('targetMbVal').textContent = this.value + ' MB'" />
-        </div>
-
-        <div id="encodeOptionsGroup">
-          <div class="two-col control-group">
-            <div>
-              <div class="control-label"><span data-i18n="lbl_res">Output Resolution</span></div>
-              <select id="resSelect" class="select-input" onchange="updateHeavyAlert()">
-                <option value="1080p" selected>1080p Full HD (1080×1920)</option>
-                <option value="1440p">2K QHD (1440×2560)</option>
-                <option value="2160p">4K UHD (2160×3840)</option>
-              </select>
-            </div>
-            <div>
-              <div class="control-label"><span data-i18n="lbl_fps">Frame Rate (FPS)</span></div>
-              <select id="fpsSelect" class="select-input" onchange="updateHeavyAlert()">
-                <option value="original" selected data-i18n="opt_fps_orig">Keep Original</option>
-                <option value="30">30 FPS (Stable)</option>
-                <option value="60">60 FPS (Smooth)</option>
-                <option value="120">120 FPS (High Rate)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label"><span data-i18n="lbl_framing">9:16 Framing</span></div>
-            <select id="aspectSelect" class="select-input">
-              <option value="original" data-i18n="opt_keep_ratio">Keep Original Ratio</option>
-              <option value="crop" selected data-i18n="opt_crop">Smart Fill 9:16 (Full Vertical)</option>
-              <option value="pad" data-i18n="opt_pad">Fit 9:16 (No Crop)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="heavy-alert" id="heavyAlert"></div>
-
-        <div id="togglesGroup">
-          <label class="toggle-row">
-            <div class="toggle-info">
-              <strong data-i18n="tog_clarity_t">Optical Clarity Polish</strong>
-              <span data-i18n="tog_clarity_s">Subtle FFmpeg unsharp + balanced contrast (no artificial distortion)</span>
-            </div>
-            <div class="switch">
-              <input type="checkbox" id="clarityToggle" />
-              <span class="slider"></span>
-            </div>
-          </label>
-
-          <label class="toggle-row">
-            <div class="toggle-info">
-              <strong data-i18n="tog_audio_t">Clean 48kHz AAC Audio</strong>
-              <span data-i18n="tog_audio_s">Matches TikTok's native audio pipeline (192 kbps stereo)</span>
-            </div>
-            <div class="switch">
-              <input type="checkbox" id="audioToggle" checked />
-              <span class="slider"></span>
-            </div>
-          </label>
-        </div>
-
-        <button type="button" class="primary-btn" id="optimizeBtn" disabled onclick="startOptimization()">
-          <span>⚡</span>
-          <span data-i18n="btn_optimize">Optimize Video Now</span>
-        </button>
+      <div class="progress-box" id="vProgressBox" hidden>
+        <div class="progress-top"><span id="vProgressLabel">Starting…</span><b id="vProgressPct">0%</b></div>
+        <div class="progress-track"><div class="progress-fill" id="vProgressFill"></div></div>
+        <div class="progress-detail" id="vProgressDetail"></div>
+      </div>
+      <div class="error-msg" id="vError" hidden></div>
+      <div class="result-box" id="vResult" hidden>
+        <video id="vPreview" controls playsinline></video>
+        <a class="btn-download" id="vDownload" download>⬇ Download Optimized MP4</a>
       </div>
     </section>
+  </div>
 
-    <section id="guide" class="info-section">
-      <div class="glass-card card-pad">
-        <div class="section-title" style="margin-bottom:4px;">
-          🎯 <span data-i18n="guide_title">Real TikTok Quality Upload Guide</span>
-        </div>
-        <p style="font-size:0.83rem;color:var(--text-muted);" data-i18n="guide_sub">
-          Honest technical steps that actually reduce TikTok's heavy re-compression:
-        </p>
-
-        <div class="guide-list">
-          <div class="guide-item">
-            <div class="guide-num">1</div>
-            <div>
-              <h4 data-i18n="g1_t">1080p Native vs 4K 120FPS Oversampling</h4>
-              <p data-i18n="g1_d">TikTok plays back at max 1080p 60fps. Clean 1080p gives fastest reliable uploads; 4K High-Bitrate works as oversampling (best processed via Turbo Cloud/PC).</p>
-            </div>
-          </div>
-          <div class="guide-item">
-            <div class="guide-num">2</div>
-            <div>
-              <h4 data-i18n="g2_t">Turn ON "Allow High-Quality Uploads"</h4>
-              <p data-i18n="g2_d">Before tapping Post on TikTok, open More Options and make sure High-Quality Uploads is enabled.</p>
-            </div>
-          </div>
-          <div class="guide-item">
-            <div class="guide-num">3</div>
-            <div>
-              <h4 data-i18n="g3_t">Don't Re-Edit Inside TikTok or Send via WhatsApp</h4>
-              <p data-i18n="g3_d">Adding in-app filters or transferring files via WhatsApp/Messenger strips bitrate before TikTok even receives the video.</p>
-            </div>
-          </div>
-          <div class="guide-item">
-            <div class="guide-num">4</div>
-            <div>
-              <h4 data-i18n="g4_t">Upload Over Stable Wi-Fi / Desktop Browser</h4>
-              <p data-i18n="g4_d">On weak mobile data, TikTok automatically triggers heavier mobile compression. Desktop web upload often retains higher sharpness.</p>
-            </div>
-          </div>
-        </div>
+  <!-- ==================== PANEL 2: AUDIO + COVER -> MP4 STUDIO ==================== -->
+  <div id="panelAudio" hidden>
+    <section id="musicStudio" class="card glass">
+      <div class="card-head">
+        <div class="card-title"><span class="step-num">01</span><span data-i18n="acTitle"></span></div>
+        <span class="tag">MP3 / WAV<br>+ COVER</span>
       </div>
 
-      <div class="glass-card card-pad promise-card">
-        <div class="promise-pill">🛡️ <span data-i18n="scam_badge">ANTI-SCAM PLEDGE</span></div>
-        <h3 style="font-size:1.15rem;margin-bottom:10px;" data-i18n="scam_title">Why ZenithOptix is 100% Free & Honest</h3>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;" data-i18n="scam_p1">
-          Many shady sites charge VIP fees claiming fake "RTX Engine Zero-Compression" magic or offer cracked editing software that steals passwords and accounts.
-        </p>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;" data-i18n="scam_p2">
-          ZenithOptix uses genuine open-source FFmpeg engineering with zero donations, zero cracked files, and zero account login. Your videos stay yours.
-        </p>
-        <div class="spec-box" style="border-color:rgba(0,240,255,0.22);background:rgba(0,240,255,0.05);">
-          <div class="spec-label" style="color:var(--cyan);" data-i18n="tip_mobile_t">4K / 120FPS PRO TIP</div>
-          <div style="font-size:0.8rem;color:#d6e4ff;margin-top:4px;" data-i18n="tip_mobile_d">
-            On phones (Browser Local), stick to 1080p 30/60fps or "Instant FastStart". Use Turbo Cloud (or PC browser) for heavy 4K 120FPS re-encoding.
-          </div>
-        </div>
+      <div class="dual-upload">
+        <label class="dropzone" id="audioDrop">
+          <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.flac,.ogg,.aac,audio/*">
+          <div class="icon">🎵</div>
+          <p data-i18n="dropAudio"></p>
+          <div class="file-meta" id="audioFileMeta"></div>
+        </label>
+
+        <label class="dropzone" id="coverDrop">
+          <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp">
+          <div class="icon">🖼️</div>
+          <p data-i18n="dropCover"></p>
+          <img class="cover-preview" id="coverPreview" alt="Cover preview">
+          <div class="file-meta" id="coverFileMeta"></div>
+        </label>
+      </div>
+
+      <!-- Output Size 9:16 / 16:9 -->
+      <span class="section-label" data-i18n="lblRatio"></span>
+      <div class="presets presets--2" role="group">
+        <button class="preset" data-ac-ratio="9:16" aria-pressed="true"><b>9:16</b><small>1080×1920 • Reels/TikTok</small></button>
+        <button class="preset" data-ac-ratio="16:9" aria-pressed="false"><b>16:9</b><small>1920×1080 • YouTube</small></button>
+      </div>
+
+      <!-- Cover Fit -->
+      <span class="section-label" data-i18n="lblFit"></span>
+      <div class="presets presets--2" role="group">
+        <button class="preset" data-ac-fit="crop" aria-pressed="true"><b data-i18n="fitCrop"></b><small>Full Frame</small></button>
+        <button class="preset" data-ac-fit="blur" aria-pressed="false"><b data-i18n="fitBlur"></b><small>Zero Crop</small></button>
+      </div>
+
+      <!-- Audio Quality -->
+      <span class="section-label" data-i18n="lblAudioQ"></span>
+      <div class="presets presets--2" role="group">
+        <button class="preset" data-ac-audio="aac320" aria-pressed="true"><b>AAC 320 kbps</b><small>48 kHz Studio (WAV/MP3)</small></button>
+        <button class="preset" data-ac-audio="copy" aria-pressed="false"><b data-i18n="audioCopy"></b><small>MP3/M4A Zero-Loss</small></button>
+      </div>
+
+      <!-- Visual Motion (Optional) -->
+      <span class="section-label" data-i18n="lblMotion"></span>
+      <div class="presets presets--2" role="group">
+        <button class="preset" data-ac-motion="none" aria-pressed="true"><b data-i18n="motStatic"></b><small>Fastest Render</small></button>
+        <button class="preset" data-ac-motion="subtle" aria-pressed="false"><b data-i18n="motSubtle"></b><small>Slow Cinematic Zoom</small></button>
+      </div>
+
+      <!-- Ambient Particles (Optional) -->
+      <span class="section-label" data-i18n="lblParticles"></span>
+      <div class="presets" role="group">
+        <button class="preset" data-ac-particles="none" aria-pressed="true"><b data-i18n="partNone"></b><small>Clean</small></button>
+        <button class="preset" data-ac-particles="dust" aria-pressed="false"><b data-i18n="partDust"></b><small>Golden Embers</small></button>
+        <button class="preset" data-ac-particles="rain" aria-pressed="false"><b data-i18n="partRain"></b><small>Light Rain</small></button>
+      </div>
+
+      <!-- Intro Fade Title (Optional) -->
+      <span class="section-label" data-i18n="lblIntro"></span>
+      <div class="input-row">
+        <input class="field" id="acTitleInput" type="text" maxlength="80" placeholder="Song Title (optional)">
+        <input class="field" id="acSubInput" type="text" maxlength="80" placeholder="Artist / Credit (e.g. @VeloxCantu)">
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="acRenderBtn" disabled data-i18n="acRender"></button>
+        <button class="btn-cancel" id="acCancelBtn" hidden>✕</button>
+      </div>
+
+      <div class="progress-box" id="acProgressBox" hidden>
+        <div class="progress-top"><span id="acProgressLabel">Starting…</span><b id="acProgressPct">0%</b></div>
+        <div class="progress-track"><div class="progress-fill" id="acProgressFill"></div></div>
+        <div class="progress-detail" id="acProgressDetail"></div>
+      </div>
+      <div class="error-msg" id="acError" hidden></div>
+      <div class="result-box" id="acResult" hidden>
+        <video id="acPreview" controls playsinline></video>
+        <a class="btn-download" id="acDownload" download>⬇ Download Music MP4</a>
       </div>
     </section>
+  </div>
 
-    <footer>
-      <strong>ZenithOptix</strong> • <span data-i18n="footer_text">Built free for creators — Zero Ads, Zero VIP, Zero Data Tracking.</span>
-    </footer>
-  </main>
+  <!-- Step 3: Guide / FAQ -->
+  <section id="guide" class="card glass faq">
+    <div class="card-head">
+      <div class="card-title"><span class="step-num">03</span><span data-i18n="s3title"></span></div>
+    </div>
+    <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+    <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+    <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+  </section>
 
-  <nav class="mobile-dock" aria-label="Quick navigation">
-    <a href="#studio" class="dock-link active" data-i18n="nav_studio">Optimizer</a>
-    <a href="#specs-anchor" class="dock-link" data-i18n="nav_checker">Specs</a>
-    <a href="#guide" class="dock-link" data-i18n="nav_guide">Guide</a>
-  </nav>
+  <!-- Community / Support (No Donation, Social Follow Only) -->
+  <section class="card glass community">
+    <strong data-i18n="comTitle"></strong>
+    <p data-i18n="comText"></p>
+    <div class="social-grid">
+      <a class="social social--yt" href="https://youtube.com/@VeloxCantu" target="_blank" rel="noopener">
+        <span class="ico">▶</span><span>YouTube</span><small data-i18n="ytSub"></small>
+      </a>
+      <a class="social social--fb" href="https://facebook.com/veloxcantu" target="_blank" rel="noopener">
+        <span class="ico">f</span><span>Facebook</span><small data-i18n="fbSub"></small>
+      </a>
+      <a class="social social--web" href="https://veloxcantu.cv" target="_blank" rel="noopener">
+        <span class="ico">🌐</span><span>VeloxCantu</span><small data-i18n="webSub"></small>
+      </a>
+      <a class="social social--bot" href="https://t.me/LoneZamBot?start=site" target="_blank" rel="noopener">
+        <span class="ico">🤖</span><span>@LoneZamBot</span><small data-i18n="botSub"></small>
+      </a>
+    </div>
+  </section>
 
-  <script>
-    // =========================================================================
-    // ZENITHOPTIX HYBRID CONFIG
-    // Maxlayer Turbo Cloud চালু হলে নিচের CLOUD_API_URL এ লিংক বসাবে।
-    // =========================================================================
-    const ZENITH_CONFIG = {
-      CLOUD_API_URL: "https://zenithoptix-cloud-5a1f26.sg-1.maxlayer.site",
-      MAX_LOCAL_MB: 250
+  <footer>
+    © <span id="year"></span> Zenith Optix · <a href="https://veloxcantu.cv" target="_blank" rel="noopener">@VeloxCantu</a> · <span data-i18n="footer"></span>
+  </footer>
+</div>
+
+<!-- Bottom nav -->
+<nav class="bottom-nav glass">
+  <a href="#panelVideo" id="navVideo" class="active" data-i18n="nav1"></a>
+  <a href="#panelAudio" id="navAudio" data-i18n="nav2"></a>
+  <a href="#guide" id="navGuide" data-i18n="nav3"></a>
+</nav>
+
+<script>
+const I18N = {
+  en:{
+    badge:"100% Free Forever • No Watermark • 100% Private",
+    title1:"Creator Video &amp; Audio", title2:"MP4 Studio",
+    lead:"Inspect video specs, export crisp 1080p, 2K, or 4K 120FPS MP4 files, or turn any MP3/WAV track + cover art into a release-ready 9:16 or 16:9 music video—all inside your browser.",
+    pill1:"🛡️ 100% On-Device Private", pill2:"⚡ No Login / No Server Limit", pill3:"🎬 Real FFmpeg Engine",
+    tabVideo:"🎬 Video Optimizer", tabAudio:"🎵 Audio + Cover → MP4",
+    s1title:"Upload & Instant Specs Check", drop:"Tap or drag a video here",
+    res:"Resolution", ratio:"Aspect ratio", dur:"Duration", size:"File size",
+    ok:"✅ TikTok-ready: vertical 9:16 and HD quality.",
+    warn:"⚠️ Not optimal: use 9:16 vertical at 1080×1920 or higher.",
+    s2title:"Choose Quality Preset", clarity:"Clarity Boost", audioClean:"Clean 48kHz Audio",
+    encode:"Optimize Video", encoding:"Encoding in browser…",
+    acTitle:"Audio + Cover to MP4 Studio",
+    dropAudio:"Upload MP3 / WAV audio", dropCover:"Upload Cover Art (JPG/PNG)",
+    lblRatio:"Output Size (Aspect Ratio)", lblFit:"Cover Fit Mode",
+    fitCrop:"Smart Crop", fitBlur:"Blur Background",
+    lblAudioQ:"Audio Quality", audioCopy:"Original Copy",
+    lblMotion:"Visual Motion (Optional)", motStatic:"Clean Static", motSubtle:"Subtle Motion",
+    lblParticles:"Ambient Particles (Optional)", partNone:"None", partDust:"Golden Dust", partRain:"Light Rain",
+    lblIntro:"Intro Fade Title (Optional)", acRender:"Create Music Video MP4",
+    s3title:"Upload Guide & FAQ",
+    q1:"Is my video or song uploaded to any server?",
+    a1:"No. Everything runs locally inside your browser using FFmpeg WebAssembly. Your files never leave your device and there are zero server timeouts.",
+    q2:"Why does TikTok or YouTube compress videos?",
+    a2:"Social platforms re-encode uploads. Exporting clean H.264 MP4 with high-bitrate 48kHz AAC audio keeps visuals sharp and music clear.",
+    q3:"Is it really free forever?", a3:"Yes. No login, no watermark, and no hidden fees—100% free for creators.",
+    comTitle:"💙 Support by following",
+    comText:"No money needed. Follow or join to get music releases, updates, and new free tools.",
+    ytSub:"Music & Videos", fbSub:"Page Updates", webSub:"Official Site", botSub:"Telegram Bot",
+    footer:"Made for creators", nav1:"Optimizer", nav2:"Audio→MP4", nav3:"Guide"
+  },
+  bn:{
+    badge:"১০০% চিরকাল ফ্রি • নো ওয়াটারমার্ক • ১০০% প্রাইভেট",
+    title1:"ক্রিয়েটর ভিডিও ও অডিও", title2:"MP4 স্টুডিও",
+    lead:"ভিডিওর স্পেক যাচাই করে ঝকঝকে 1080p, 2K বা 4K 120FPS MP4 বানান, অথবা আপনার MP3/WAV গান ও কভার ছবি দিয়ে রিলিজ-রেডি 9:16 বা 16:9 মিউজিক ভিডিও তৈরি করুন—সবকিছু সরাসরি আপনার ব্রাউজারেই।",
+    pill1:"🛡️ ১০০% ডিভাইসেই প্রাইভেট", pill2:"⚡ লগইন / সার্ভার ঝামেলা নেই", pill3:"🎬 আসল FFmpeg ইঞ্জিন",
+    tabVideo:"🎬 ভিডিও অপটিমাইজার", tabAudio:"🎵 গান + কভার → MP4",
+    s1title:"আপলোড ও তাৎক্ষণিক স্পেক চেক", drop:"এখানে ট্যাপ করুন বা ভিডিও দিন",
+    res:"রেজোলিউশন", ratio:"অনুপাত", dur:"দৈর্ঘ্য", size:"ফাইল সাইজ",
+    ok:"✅ টিকটকের জন্য প্রস্তুত: ৯:১৬ ভার্টিকাল ও HD কোয়ালিটি।",
+    warn:"⚠️ সেরা নয়: ১০৮০×১৯২০ বা তার বেশি ৯:১৬ ভার্টিকাল ব্যবহার করুন।",
+    s2title:"কোয়ালিটি প্রিসেট বাছুন", clarity:"ক্ল্যারিটি বুস্ট", audioClean:"ক্লিন 48kHz অডিও",
+    encode:"ভিডিও অপটিমাইজ করুন", encoding:"ব্রাউজারে এনকোড হচ্ছে…",
+    acTitle:"অডিও + কভার → MP4 স্টুডিও",
+    dropAudio:"MP3 / WAV গান আপলোড করুন", dropCover:"কভার ছবি দিন (JPG/PNG)",
+    lblRatio:"ভিডিও সাইজ (অনুপাত)", lblFit:"কভার ফিট মোড",
+    fitCrop:"স্মার্ট ক্রপ", fitBlur:"ব্লার ব্যাকগ্রাউন্ড",
+    lblAudioQ:"সাউন্ড কোয়ালিটি", audioCopy:"অরিজিনাল কপি",
+    lblMotion:"ভিজ্যুয়াল মোশন (অপশনাল)", motStatic:"ক্লিন স্ট্যাটিক", motSubtle:"হালকা মোশন",
+    lblParticles:"পার্টিকেল ইফেক্ট (অপশনাল)", partNone:"নেই", partDust:"গোল্ডেন ডাস্ট", partRain:"হালকা বৃষ্টি",
+    lblIntro:"ইন্ট্রো টাইটেল (অপশনাল)", acRender:"মিউজিক ভিডিও MP4 বানান",
+    s3title:"আপলোড গাইড ও প্রশ্নোত্তর",
+    q1:"আমার ভিডিও বা গান কি কোনো সার্ভারে আপলোড হয়?",
+    a1:"না। সবকিছু সরাসরি আপনার ব্রাউজারে FFmpeg WebAssembly দিয়ে প্রসেস হয়। আপনার ফাইল কখনোই ডিভাইসের বাইরে যায় না, তাই কোনো সার্ভার এরর বা টাইমআউট নেই।",
+    q2:"টিকটক বা ইউটিউব কেন কোয়ালিটি কমিয়ে দেয়?",
+    a2:"প্ল্যাটফর্মগুলো ভিডিও আবার কমপ্রেস করে। পরিষ্কার H.264 MP4 ও হাই-বিটরেট 48kHz AAC সাউন্ড দিলে কোয়ালিটি ও গান একদম ঝকঝকে থাকে।",
+    q3:"সত্যিই কি চিরকাল ফ্রি?", a3:"হ্যাঁ। কোনো লগইন, ওয়াটারমার্ক বা লুকানো চার্জ নেই—ক্রিয়েটরদের জন্য ১০০% ফ্রি।",
+    comTitle:"💙 ফলো করে সাপোর্ট করুন",
+    comText:"কোনো টাকা লাগবে না। নতুন গান, আপডেট ও ফ্রি টুল পেতে ফলো বা বটে জয়েন করুন।",
+    ytSub:"মিউজিক ও ভিডিও", fbSub:"পেজ আপডেট", webSub:"অফিশিয়াল সাইট", botSub:"টেলিগ্রাম বট",
+    footer:"ক্রিয়েটরদের জন্য তৈরি", nav1:"অপটিমাইজার", nav2:"গান→MP4", nav3:"গাইড"
+  },
+  hi:{
+    badge:"100% हमेशा मुफ़्त • कोई वॉटरमार्क नहीं • 100% प्राइवेट",
+    title1:"क्रिएटर वीडियो और ऑडियो", title2:"MP4 स्टूडियो",
+    lead:"वीडियो स्पेक्स जाँचें, साफ़ 1080p, 2K या 4K 120FPS MP4 बनाएँ, या किसी भी MP3/WAV गाने और कवर इमेज से 9:16 या 16:9 म्यूज़िक वीडियो तैयार करें—सब कुछ सीधे आपके ब्राउज़र में।",
+    pill1:"🛡️ 100% डिवाइस पर प्राइवेट", pill2:"⚡ कोई लॉगिन / सर्वर एरर नहीं", pill3:"🎬 असली FFmpeg इंजन",
+    tabVideo:"🎬 वीडियो ऑप्टिमाइज़र", tabAudio:"🎵 ऑडियो + कवर → MP4",
+    s1title:"अपलोड और तुरंत स्पेक्स जाँच", drop:"यहाँ टैप करें या वीडियो डालें",
+    res:"रेज़ोल्यूशन", ratio:"अनुपात", dur:"अवधि", size:"फ़ाइल साइज़",
+    ok:"✅ टिकटॉक के लिए तैयार: 9:16 वर्टिकल और HD क्वालिटी।",
+    warn:"⚠️ बेहतर नहीं: 1080×1920 या उससे अधिक 9:16 वर्टिकल इस्तेमाल करें।",
+    s2title:"क्वालिटी प्रीसेट चुनें", clarity:"क्लैरिटी बूस्ट", audioClean:"साफ़ 48kHz ऑडियो",
+    encode:"वीडियो ऑप्टिमाइज़ करें", encoding:"ब्राउज़र में प्रोसेस हो रहा है…",
+    acTitle:"ऑडियो + कवर → MP4 स्टूडियो",
+    dropAudio:"MP3 / WAV ऑडियो अपलोड करें", dropCover:"कवर इमेज चुनें (JPG/PNG)",
+    lblRatio:"आउटपुट साइज़", lblFit:"कवर फ़िट मोड",
+    fitCrop:"स्मार्ट क्रॉप", fitBlur:"ब्लर बैकग्राउंड",
+    lblAudioQ:"ऑडियो क्वालिटी", audioCopy:"ओरिजिनल कॉपी",
+    lblMotion:"विज़ुअल मोशन (वैकल्पिक)", motStatic:"क्लीन स्टैटिक", motSubtle:"हल्का मोशन",
+    lblParticles:"पार्टिकल इफ़ेक्ट (वैकल्पिक)", partNone:"कोई नहीं", partDust:"गोल्डन डस्ट", partRain:"हल्की बारिश",
+    lblIntro:"इंट्रो टाइटल (वैकल्पिक)", acRender:"म्यूज़िक वीडियो MP4 बनाएँ",
+    s3title:"अपलोड गाइड और सवाल-जवाब",
+    q1:"क्या मेरी फ़ाइल किसी सर्वर पर अपलोड होती है?",
+    a1:"नहीं। सब कुछ आपके ब्राउज़र में FFmpeg WebAssembly से चलता है। आपकी फ़ाइल कभी डिवाइस से बाहर नहीं जाती।",
+    q2:"टिकटॉक या यूट्यूब क्वालिटी क्यों कम करते हैं?",
+    a2:"प्लेटफ़ॉर्म वीडियो दोबारा कंप्रेस करते हैं। साफ़ H.264 MP4 और हाई-बिटरेट 48kHz AAC ऑडियो से क्वालिटी बनी रहती है।",
+    q3:"क्या यह हमेशा मुफ़्त है?", a3:"हाँ। कोई लॉगिन, वॉटरमार्क या छुपा शुल्क नहीं।",
+    comTitle:"💙 फ़ॉलो करके सपोर्ट करें",
+    comText:"पैसे की ज़रूरत नहीं। नए गाने, अपडेट और मुफ़्त टूल के लिए फ़ॉलो या बॉट जॉइन करें।",
+    ytSub:"म्यूज़िक और वीडियो", fbSub:"पेज अपडेट", webSub:"ऑफ़िशियल साइट", botSub:"टेलीग्राम बॉट",
+    footer:"क्रिएटर्स के लिए बनाया गया", nav1:"ऑप्टिमाइज़र", nav2:"ऑडियो→MP4", nav3:"गाइड"
+  },
+  pt:{
+    badge:"100% Grátis para sempre • Sem marca d'água • 100% Privado",
+    title1:"Estúdio de Vídeo e Áudio", title2:"MP4 Profissional",
+    lead:"Verifique especificações, gere MP4 nítidos em 1080p, 2K ou 4K 120FPS, ou transforme qualquer faixa MP3/WAV + capa em vídeo 9:16 ou 16:9 pronto para lançamento—direto no navegador.",
+    pill1:"🛡️ 100% Privado no Dispositivo", pill2:"⚡ Sem login / Sem servidor", pill3:"🎬 Motor FFmpeg real",
+    tabVideo:"🎬 Otimizador de Vídeo", tabAudio:"🎵 Áudio + Capa → MP4",
+    s1title:"Envio e verificação instantânea", drop:"Toque ou arraste um vídeo aqui",
+    res:"Resolução", ratio:"Proporção", dur:"Duração", size:"Tamanho",
+    ok:"✅ Pronto para o TikTok: vertical 9:16 e qualidade HD.",
+    warn:"⚠️ Não ideal: use vertical 9:16 em 1080×1920 ou superior.",
+    s2title:"Escolha a qualidade", clarity:"Mais Nitidez", audioClean:"Áudio 48kHz Limpo",
+    encode:"Otimizar vídeo", encoding:"Processando no navegador…",
+    acTitle:"Estúdio Áudio + Capa → MP4",
+    dropAudio:"Enviar áudio MP3 / WAV", dropCover:"Enviar capa (JPG/PNG)",
+    lblRatio:"Formato de saída", lblFit:"Ajuste da capa",
+    fitCrop:"Corte Inteligente", fitBlur:"Fundo Desfocado",
+    lblAudioQ:"Qualidade do áudio", audioCopy:"Cópia Original",
+    lblMotion:"Movimento (Opcional)", motStatic:"Estático Limpo", motSubtle:"Movimento Suave",
+    lblParticles:"Partículas (Opcional)", partNone:"Nenhuma", partDust:"Poeira Dourada", partRain:"Chuva Leve",
+    lblIntro:"Título de Entrada (Opcional)", acRender:"Criar Videoclipe MP4",
+    s3title:"Guia de envio e dúvidas",
+    q1:"Meus arquivos são enviados para algum servidor?",
+    a1:"Não. Tudo roda localmente no seu navegador com FFmpeg WebAssembly. Seus arquivos nunca saem do dispositivo.",
+    q2:"Por que o TikTok ou YouTube reduzem a qualidade?",
+    a2:"As plataformas recomprimem os envios. Exportar H.264 limpo com áudio AAC 48kHz preserva imagem e som.",
+    q3:"É realmente grátis para sempre?", a3:"Sim. Sem login, sem marca d'água e sem cobranças escondidas.",
+    comTitle:"💙 Apoie seguindo",
+    comText:"Não precisa de dinheiro. Siga ou entre no bot para receber lançamentos e novas ferramentas grátis.",
+    ytSub:"Músicas e Vídeos", fbSub:"Novidades", webSub:"Site Oficial", botSub:"Bot Telegram",
+    footer:"Feito para criadores", nav1:"Otimizador", nav2:"Áudio→MP4", nav3:"Guia"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const navLang = (navigator.language || "en").toLowerCase();
+let lang = localStorage.getItem("lang") ||
+  (navLang.startsWith("bn") ? "bn" : navLang.startsWith("hi") ? "hi" : navLang.startsWith("pt") ? "pt" : "en");
+let lastSpecOk = null;
+
+function applyLang(l){
+  lang = I18N[l] ? l : "en";
+  document.documentElement.lang = lang;
+  localStorage.setItem("lang", lang);
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v = I18N[lang][el.dataset.i18n];
+    if(v) el.innerHTML = v;
+  });
+  document.querySelectorAll(".lang-switch button").forEach(b=>
+    b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if(lastSpecOk !== null) renderScore(lastSpecOk);
+}
+document.querySelectorAll(".lang-switch button").forEach(b=>
+  b.addEventListener("click", ()=>applyLang(b.dataset.lang)));
+
+/* ---------- Mode Tabs ---------- */
+function switchMode(mode){
+  const isAudio = mode === "audio";
+  $("panelVideo").hidden = isAudio;
+  $("panelAudio").hidden = !isAudio;
+  $("tabVideo").setAttribute("aria-selected", String(!isAudio));
+  $("tabAudio").setAttribute("aria-selected", String(isAudio));
+  $("navVideo").classList.toggle("active", !isAudio);
+  $("navAudio").classList.toggle("active", isAudio);
+  $("navGuide").classList.remove("active");
+}
+$("tabVideo").addEventListener("click", ()=>switchMode("video"));
+$("tabAudio").addEventListener("click", ()=>switchMode("audio"));
+$("navVideo").addEventListener("click", e=>{ e.preventDefault(); switchMode("video"); $("panelVideo").scrollIntoView({behavior:"smooth"}); });
+$("navAudio").addEventListener("click", e=>{ e.preventDefault(); switchMode("audio"); $("panelAudio").scrollIntoView({behavior:"smooth"}); });
+$("navGuide").addEventListener("click", ()=>{ $("navVideo").classList.remove("active"); $("navAudio").classList.remove("active"); $("navGuide").classList.add("active"); });
+
+/* ---------- Engine Capability Badge ---------- */
+if(window.crossOriginIsolated){
+  $("engineDot").classList.add("mt");
+  $("engineText").textContent = "Multi-Thread FFmpeg Turbo Ready";
+}else{
+  $("engineText").textContent = "Local FFmpeg Engine Ready (Zero-Server)";
+}
+
+/* ---------- Shared Helpers ---------- */
+const fmtSize = b => b > 1e9 ? (b/1e9).toFixed(2)+" GB" : (b/1e6).toFixed(2)+" MB";
+const fmtDur  = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+
+function getExt(name, fallback){
+  const m = (name || "").toLowerCase().match(/(\.[a-z0-9]{2,5})$/);
+  return m ? m[1] : fallback;
+}
+function getStem(name, fallback){
+  return (name || fallback).replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9_\-]/g, "_").slice(0, 48) || fallback;
+}
+
+/* ---------- Bulletproof In-Browser FFmpeg.wasm Loader ---------- */
+const CDN_BASES = [
+  "https://cdn.jsdelivr.net/npm",
+  "https://unpkg.com",
+];
+
+let ffmpegInstance = null;
+let ffmpegLoaded = false;
+let ffmpegBusy = false;
+let activeProgressCb = null;
+let activeLogCb = null;
+
+function loadExternalScript(src){
+  return new Promise((resolve, reject)=>{
+    const s = document.createElement("script");
+    s.src = src;
+    s.crossOrigin = "anonymous";
+    s.onload = resolve;
+    s.onerror = ()=>reject(new Error("Failed to load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function fetchBlobURL(path, mime){
+  let lastErr;
+  for(const base of CDN_BASES){
+    try{
+      const res = await fetch(`${base}/${path}`, { mode: "cors" });
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buf = await res.arrayBuffer();
+      return URL.createObjectURL(new Blob([buf], { type: mime }));
+    }catch(e){
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error("Could not download engine component: " + path);
+}
+
+async function ensureFFmpeg(onStatus){
+  if(ffmpegLoaded && ffmpegInstance) return ffmpegInstance;
+
+  if(!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg){
+    onStatus("Downloading FFmpeg Engine (~30 MB, cached once)…", 5);
+    let loadedScript = false;
+    for(const base of CDN_BASES){
+      try{
+        await loadExternalScript(`${base}/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js`);
+        loadedScript = true;
+        break;
+      }catch{}
+    }
+    if(!loadedScript || !window.FFmpegWASM){
+      throw new Error("Could not load FFmpeg library. Check your internet connection and retry.");
+    }
+  }
+
+  onStatus("Preparing FFmpeg Worker…", 10);
+  const workerURL = await fetchBlobURL("@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js", "text/javascript");
+
+  const useMT = Boolean(window.crossOriginIsolated);
+  const attempts = [];
+  if(useMT){
+    attempts.push({ pkg: "@ffmpeg/core-mt@0.12.6", folder: "esm", mt: true });
+    attempts.push({ pkg: "@ffmpeg/core-mt@0.12.6", folder: "umd", mt: true });
+  }
+  attempts.push({ pkg: "@ffmpeg/core@0.12.6", folder: "esm", mt: false });
+  attempts.push({ pkg: "@ffmpeg/core@0.12.6", folder: "umd", mt: false });
+
+  let lastErr = null;
+  for(const cfg of attempts){
+    try{
+      onStatus(cfg.mt ? "Loading Multi-Thread FFmpeg Core…" : "Loading FFmpeg WebAssembly Core…", 16);
+      const coreURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.js`, "text/javascript");
+      const wasmURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.wasm`, "application/wasm");
+      const loadOpts = { classWorkerURL: workerURL, coreURL, wasmURL };
+      if(cfg.mt){
+        loadOpts.workerURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.worker.js`, "text/javascript");
+      }
+
+      const inst = new window.FFmpegWASM.FFmpeg();
+      inst.on("progress", ({ progress, time })=>{
+        if(activeProgressCb) activeProgressCb(progress, time);
+      });
+      inst.on("log", ({ message })=>{
+        if(activeLogCb) activeLogCb(message);
+      });
+
+      await inst.load(loadOpts);
+      ffmpegInstance = inst;
+      ffmpegLoaded = true;
+      $("engineText").textContent = cfg.mt ? "Multi-Thread FFmpeg Active" : "Local FFmpeg Active";
+      if(cfg.mt) $("engineDot").classList.add("mt");
+      return ffmpegInstance;
+    }catch(err){
+      lastErr = err;
+    }
+  }
+  throw new Error("FFmpeg engine failed to initialize: " + (lastErr ? lastErr.message : "unknown error"));
+}
+
+function resetFFmpegAfterCancel(){
+  try{ if(ffmpegInstance) ffmpegInstance.terminate(); }catch{}
+  ffmpegInstance = null;
+  ffmpegLoaded = false;
+  ffmpegBusy = false;
+  activeProgressCb = null;
+  activeLogCb = null;
+}
+
+async function safeDelete(ff, name){
+  try{ await ff.deleteFile(name); }catch{}
+}
+
+/* ---------- Canvas Studio Pre-Renderers (Fast GPU Cover, Particles & Multi-Script Title) ---------- */
+function loadImageFromFile(file){
+  return new Promise((resolve, reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{ URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("Invalid cover image file.")); };
+    img.src = url;
+  });
+}
+
+function canvasToUint8Array(canvas, mime, quality){
+  return new Promise((resolve, reject)=>{
+    canvas.toBlob(async blob=>{
+      if(!blob) return reject(new Error("Canvas export failed."));
+      resolve(new Uint8Array(await blob.arrayBuffer()));
+    }, mime, quality);
+  });
+}
+
+async function renderCoverImage(file, w, h, fitMode){
+  const img = await loadImageFromFile(file);
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#07070c";
+  ctx.fillRect(0, 0, w, h);
+
+  const imgRatio = img.width / img.height;
+  const targetRatio = w / h;
+
+  if(fitMode === "blur"){
+    // Blurred full-bleed background
+    let bw, bh, bx, by;
+    if(imgRatio > targetRatio){
+      bh = h; bw = h * imgRatio; bx = (w - bw) / 2; by = 0;
+    }else{
+      bw = w; bh = w / imgRatio; bx = 0; by = (h - bh) / 2;
+    }
+    ctx.save();
+    ctx.filter = "blur(36px) brightness(0.68) saturate(1.18)";
+    ctx.drawImage(img, bx - 40, by - 40, bw + 80, bh + 80);
+    ctx.restore();
+
+    // Crisp centered foreground cover
+    let fw, fh;
+    if(imgRatio > targetRatio){
+      fw = w; fh = w / imgRatio;
+    }else{
+      fh = h; fw = h * imgRatio;
+    }
+    const fx = (w - fw) / 2, fy = (h - fh) / 2;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.65)";
+    ctx.shadowBlur = 45;
+    ctx.drawImage(img, fx, fy, fw, fh);
+    ctx.restore();
+  }else{
+    // Smart Crop fill
+    let dw, dh, dx, dy;
+    if(imgRatio > targetRatio){
+      dh = h; dw = h * imgRatio; dx = (w - dw) / 2; dy = 0;
+    }else{
+      dw = w; dh = w / imgRatio; dx = 0; dy = (h - dh) / 2;
+    }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  return canvasToUint8Array(c, "image/jpeg", 0.94);
+}
+
+async function renderParticleTile(type, w, h){
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, w, h);
+
+  // Deterministic pseudo-random so particles look balanced
+  let seed = type === "dust" ? 1337 : 7331;
+  const rnd = ()=>{ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  if(type === "dust"){
+    const count = 95;
+    for(let i = 0; i < count; i++){
+      const x = rnd() * w;
+      const y = rnd() * h;
+      const r = 2 + rnd() * 9;
+      const alpha = 0.25 + rnd() * 0.65;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2);
+      grad.addColorStop(0, `rgba(255, 240, 195, ${alpha})`);
+      grad.addColorStop(0.4, `rgba(255, 190, 80, ${alpha * 0.55})`);
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }else if(type === "rain"){
+    ctx.lineCap = "round";
+    const count = 160;
+    for(let i = 0; i < count; i++){
+      const x = rnd() * w;
+      const y = rnd() * h;
+      const len = 28 + rnd() * 58;
+      const alpha = 0.14 + rnd() * 0.34;
+      ctx.strokeStyle = `rgba(215, 232, 255, ${alpha})`;
+      ctx.lineWidth = 1 + rnd() * 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - len * 0.14, y + len);
+      ctx.stroke();
+    }
+  }
+
+  return canvasToUint8Array(c, "image/png", 1.0);
+}
+
+async function renderIntroTitlePng(title, subtitle, w, h){
+  if(document.fonts && document.fonts.ready){
+    try{ await document.fonts.ready; }catch{}
+  }
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, w, h);
+
+  // Subtle dark center vignette strip behind text for readability
+  const vGrad = ctx.createLinearGradient(0, h * 0.30, 0, h * 0.70);
+  vGrad.addColorStop(0, "rgba(0,0,0,0)");
+  vGrad.addColorStop(0.5, "rgba(0,0,0,0.42)");
+  vGrad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = vGrad;
+  ctx.fillRect(0, h * 0.30, w, h * 0.40);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const fontStack = `"Sora","Anek Bangla","Hind",system-ui,sans-serif`;
+  const maxWidth = w * 0.84;
+
+  const baseY = subtitle ? h * 0.46 : h * 0.50;
+
+  if(title){
+    let fontSize = w >= 1920 ? 84 : 74;
+    ctx.font = `800 ${fontSize}px ${fontStack}`;
+    while(ctx.measureText(title).width > maxWidth && fontSize > 34){
+      fontSize -= 4;
+      ctx.font = `800 ${fontSize}px ${fontStack}`;
+    }
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.85)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(title, w / 2, baseY, maxWidth);
+    ctx.restore();
+  }
+
+  if(subtitle){
+    const subSize = w >= 1920 ? 36 : 34;
+    ctx.font = `600 ${subSize}px ${fontStack}`;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.85)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "rgba(226, 232, 240, 0.94)";
+    const subY = title ? baseY + (w >= 1920 ? 78 : 70) : h * 0.50;
+    ctx.fillText(subtitle, w / 2, subY, maxWidth);
+    ctx.restore();
+  }
+
+  return canvasToUint8Array(c, "image/png", 1.0);
+}
+
+async function probeAudioDuration(file){
+  return new Promise(resolve=>{
+    const a = document.createElement("audio");
+    const u = URL.createObjectURL(file);
+    const done = val=>{ URL.revokeObjectURL(u); resolve(val > 0 && isFinite(val) ? val : 0); };
+    a.preload = "metadata";
+    a.onloadedmetadata = ()=>done(a.duration);
+    a.onerror = ()=>done(0);
+    a.src = u;
+  });
+}
+
+/* ==================== PANEL 1 LOGIC: VIDEO OPTIMIZER ==================== */
+const fileInput = $("fileInput"), dz = $("dropzone");
+let currentVideoFile = null;
+let currentVideoDur = 0;
+let videoPreset = "1080";
+let videoPrevBlob = null;
+
+function renderScore(ok){
+  const s = $("score");
+  s.hidden = false;
+  s.className = "score " + (ok ? "ok" : "warn");
+  s.textContent = I18N[lang][ok ? "ok" : "warn"];
+}
+
+function inspectVideo(file){
+  if(!file || !file.type.startsWith("video/")) return;
+  currentVideoFile = file;
+  dz.classList.add("ready");
+  $("videoFileName").textContent = `${file.name} (${fmtSize(file.size)})`;
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.preload = "metadata";
+  v.onloadedmetadata = ()=>{
+    const w = v.videoWidth, h = v.videoHeight, g = gcd(w,h);
+    currentVideoDur = v.duration || 0;
+    $("spRes").textContent   = `${w}×${h}`;
+    $("spRatio").textContent = `${w/g}:${h/g}`;
+    $("spDur").textContent   = fmtDur(currentVideoDur);
+    $("spSize").textContent  = fmtSize(file.size);
+    $("specsGrid").hidden = false;
+    lastSpecOk = h > w && Math.abs(w/h - 9/16) < 0.02 && h >= 1920;
+    renderScore(lastSpecOk);
+    $("encodeBtn").disabled = false;
+    URL.revokeObjectURL(url);
+  };
+  v.onerror = ()=>{
+    $("encodeBtn").disabled = false;
+    URL.revokeObjectURL(url);
+  };
+  v.src = url;
+}
+
+fileInput.addEventListener("change", e=>inspectVideo(e.target.files[0]));
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev, e=>{e.preventDefault();dz.classList.add("drag")}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev, e=>{e.preventDefault();dz.classList.remove("drag")}));
+dz.addEventListener("drop", e=>inspectVideo(e.dataTransfer.files[0]));
+
+document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click", ()=>{
+  videoPreset = btn.dataset.preset;
+  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+}));
+
+$("vCancelBtn").addEventListener("click", ()=>{
+  resetFFmpegAfterCancel();
+  $("vCancelBtn").hidden = true;
+  $("encodeBtn").disabled = !currentVideoFile;
+  $("encodeBtn").textContent = I18N[lang].encode;
+  $("vProgressLabel").textContent = "Cancelled";
+  $("vProgressDetail").textContent = "Encoding stopped.";
+});
+
+$("encodeBtn").addEventListener("click", async ()=>{
+  if(!currentVideoFile || ffmpegBusy) return;
+  ffmpegBusy = true;
+  const btn = $("encodeBtn");
+  btn.disabled = true;
+  btn.textContent = I18N[lang].encoding;
+  $("vCancelBtn").hidden = false;
+  $("vError").hidden = true;
+  $("vResult").hidden = true;
+  $("vProgressBox").hidden = false;
+
+  const setProg = (label, pct, detail)=>{
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    $("vProgressLabel").textContent = label;
+    $("vProgressPct").textContent = p + "%";
+    $("vProgressFill").style.width = p + "%";
+    if(detail !== undefined) $("vProgressDetail").textContent = detail;
+  };
+
+  let ff = null;
+  const inName = "in_vid" + getExt(currentVideoFile.name, ".mp4");
+  const outName = "out_vid.mp4";
+
+  try{
+    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
+
+    setProg("Reading video into memory…", 20, currentVideoFile.name);
+    const vidBytes = new Uint8Array(await currentVideoFile.arrayBuffer());
+    await ff.writeFile(inName, vidBytes);
+
+    let w = 1080, h = 1920, fps = "60", crf = "20", mr = "15M", bs = "30M", lvl = "4.2";
+    if(videoPreset === "2k"){
+      w = 1440; h = 2560; fps = "60"; crf = "19"; mr = "25M"; bs = "50M"; lvl = "5.1";
+    }else if(videoPreset === "4k"){
+      w = 2160; h = 3840; fps = "120"; crf = "18"; mr = "45M"; bs = "90M"; lvl = "6.0";
+    }
+
+    const filters = [
+      `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=bicubic,crop=${w}:${h},setsar=1`
+    ];
+    if($("optClarity").checked){
+      filters.push("unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.04:saturation=1.05");
+    }
+
+    const args = [
+      "-y", "-i", inName,
+      "-map_metadata", "-1",
+      "-vf", filters.join(","),
+      "-r", fps,
+      "-c:v", "libx264",
+      "-preset", "ultrafast",
+      "-crf", crf,
+      "-maxrate", mr, "-bufsize", bs,
+      "-pix_fmt", "yuv420p",
+      "-profile:v", "high", "-level", lvl,
+    ];
+    if($("optAudioClean").checked){
+      args.push("-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2");
+    }else{
+      args.push("-c:a", "copy");
+    }
+    args.push("-movflags", "+faststart", outName);
+
+    setProg("Encoding MP4…", 22, `${w}×${h} • ${fps} FPS • H.264`);
+    let lastLog = "";
+    activeProgressCb = (progress, time)=>{
+      let ratio = Number(progress || 0);
+      if((!ratio || ratio < 0) && currentVideoDur > 0 && time > 0){
+        ratio = (time / 1_000_000) / currentVideoDur;
+      }
+      ratio = Math.max(0, Math.min(0.99, ratio));
+      const bar = 22 + ratio * 75;
+      setProg(`Encoding (${Math.round(ratio * 100)}%)…`, bar, lastLog || `${w}×${h} • ${fps} FPS`);
+    };
+    activeLogCb = msg=>{
+      if(msg && (msg.includes("frame=") || msg.includes("speed="))) lastLog = msg.trim().slice(0, 90);
     };
 
-    const I18N = {
-      en: {
-        nav_studio: "Optimizer",
-        nav_checker: "Specs Check",
-        nav_guide: "Upload Guide",
-        hero_badge: "100% Free Forever • Zero VIP • Zero Scam",
-        hero_title_1: "TikTok Video",
-        hero_title_2: "Studio Optimizer",
-        hero_sub: "Stop paying scammers for fake \"RTX\" links. Inspect video specs and encode crystal-clear TikTok-ready 1080p, 2K, or 4K 120FPS MP4 files safely.",
-        chip_private: "100% Private Processing",
-        chip_free: "No Login / No Payment",
-        chip_ffmpeg: "Real FFmpeg Engine",
-        sec1_title: "Upload & Instant Specs Check",
-        drop_title: "Drop your video or tap to select",
-        drop_sub: "Your file stays on your phone/PC in Browser Mode. Instant specs scan before encoding.",
-        drop_btn: "Choose Video File",
-        btn_change: "Change",
-        score_title: "TikTok Readiness Score",
-        spec_res: "Resolution",
-        spec_ratio: "Aspect Ratio",
-        spec_size: "File Size",
-        spec_bitrate: "Avg Bitrate",
-        res_ready: "Optimized Video Ready!",
-        res_before: "Original",
-        res_after: "Optimized",
-        res_saved: "Change",
-        btn_download: "Download TikTok-Ready MP4",
-        sec2_title: "Optimization Preset & Engine",
-        engine_label: "Processing Engine",
-        eng_local_t: "Browser Local",
-        eng_local_s: "100% Free & Private",
-        eng_cloud_t: "Turbo Cloud",
-        eng_cloud_off: "Standby (Local Active)",
-        eng_cloud_on: "Fast Server Ready",
-        preset_label: "Select Output Mode",
-        p_crisp_t: "TikTok Crisp 1080p",
-        p_crisp_d: "1080×1920 H.264 High, balanced bitrate & faststart for clean uploads.",
-        p_4k_t: "4K 120FPS Master",
-        p_4k_d: "2160×3840 High-Bitrate 120FPS oversample export (Best on Turbo Cloud / PC).",
-        p_lite_t: "Mobile Fast Lite",
-        p_lite_d: "Fast encoding & smaller MB — ideal for phones and slower internet.",
-        p_target_t: "Target File Size",
-        p_target_d: "Auto-calculates exact bitrate to fit under your chosen MB limit.",
-        p_remux_t: "Instant FastStart (Lossless Remux)",
-        p_remux_d: "Zero quality loss container fix & metadata clean (keeps native 4K/120FPS intact without re-encoding).",
-        target_mb_label: "Target Maximum Size",
-        lbl_res: "Output Resolution",
-        lbl_fps: "Frame Rate (FPS)",
-        lbl_framing: "9:16 Framing",
-        opt_keep_ratio: "Keep Original Ratio",
-        opt_crop: "Smart Fill 9:16 (Full Vertical)",
-        opt_pad: "Fit 9:16 (No Crop)",
-        opt_fps_orig: "Keep Original",
-        tog_clarity_t: "Optical Clarity Polish",
-        tog_clarity_s: "Subtle FFmpeg unsharp + balanced contrast (no artificial distortion)",
-        tog_audio_t: "Clean 48kHz AAC Audio",
-        tog_audio_s: "Matches TikTok's native audio pipeline (192 kbps stereo)",
-        btn_optimize: "Optimize Video Now",
-        btn_processing: "Processing Video...",
-        guide_title: "Real TikTok Quality Upload Guide",
-        guide_sub: "Honest technical steps that actually reduce TikTok's heavy re-compression:",
-        g1_t: "1080p Native vs 4K 120FPS Oversampling",
-        g1_d: "TikTok plays back at max 1080p 60fps. Clean 1080p gives fastest reliable uploads; 4K High-Bitrate works as oversampling (best processed via Turbo Cloud/PC).",
-        g2_t: "Turn ON \"Allow High-Quality Uploads\"",
-        g2_d: "Before tapping Post on TikTok, open More Options and make sure High-Quality Uploads is enabled.",
-        g3_t: "Don't Re-Edit Inside TikTok or Send via WhatsApp",
-        g3_d: "Adding in-app filters or transferring files via WhatsApp/Messenger strips bitrate before TikTok even receives the video.",
-        g4_t: "Upload Over Stable Wi-Fi / Desktop Browser",
-        g4_d: "On weak mobile data, TikTok automatically triggers heavier mobile compression. Desktop web upload often retains higher sharpness.",
-        scam_badge: "ANTI-SCAM PLEDGE",
-        scam_title: "Why ZenithOptix is 100% Free & Honest",
-        scam_p1: "Many shady sites charge VIP fees claiming fake \"RTX Engine Zero-Compression\" magic or offer cracked editing software that steals passwords and accounts.",
-        scam_p2: "ZenithOptix uses genuine open-source FFmpeg engineering with zero donations, zero cracked files, and zero account login. Your videos stay yours.",
-        tip_mobile_t: "4K / 120FPS PRO TIP",
-        tip_mobile_d: "On phones (Browser Local), stick to 1080p 30/60fps or \"Instant FastStart\". Use Turbo Cloud (or PC browser) for heavy 4K 120FPS re-encoding.",
-        footer_text: "Built free for creators — Zero Ads, Zero VIP, Zero Data Tracking.",
-        verdict_great: "Great match for TikTok! Light polish or FastStart is enough.",
-        verdict_ok: "Good video, but optimization will prevent extra compression.",
-        verdict_fix: "Needs optimization — TikTok may heavily compress this file.",
-        diag_res_ok: "Resolution is ideal (1080p vertical) for sharp TikTok playback.",
-        diag_res_4k: "Above 1080p detected — TikTok downscales to 1080p, or use Instant FastStart / 4K Master for oversampling.",
-        diag_res_low: "Resolution is below 1080p — consider keeping original ratio or clean upscaling.",
-        diag_ratio_ok: "Perfect 9:16 vertical aspect ratio.",
-        diag_ratio_bad: "Not 9:16 vertical — select Smart Fill 9:16 or Fit 9:16 to avoid awkward borders.",
-        diag_br_ok: "Healthy bitrate range for clean detail without bloat.",
-        diag_br_high: "Very high bitrate (>22 Mbps) — TikTok will re-encode this heavily unless optimized.",
-        diag_br_low: "Low source bitrate — use Instant FastStart or gentle optimization.",
-        diag_size_big: "Large file (>200 MB) — Browser processing may be slow on low-RAM phones.",
-        heavy_local_warn: "⚠️ 2K/4K or 120FPS re-encoding needs high RAM & CPU. Mobile browsers may lag or crash in Local mode. For phones, use Turbo Cloud (when online), PC, or choose 1080p 60FPS / Instant FastStart. Note: TikTok still caps final playback at 1080p 60fps.",
-        heavy_cloud_info: "🚀 4K / 120FPS Master enabled on Turbo Cloud. Note: TikTok plays back at max 1080p 60fps, so 4K acts as high-bitrate oversampling.",
-        st_loading_lib: "Downloading FFmpeg engine (one-time ~30 MB)...",
-        st_loading_hint: "First run loads WebAssembly engine into your browser. Next runs are instant.",
-        st_encoding: "Encoding TikTok-ready MP4...",
-        st_encoding_hint: "Keep this screen open until encoding finishes.",
-        st_cloud_up: "Uploading to Turbo Cloud...",
-        st_cloud_queue: "Queued on Turbo Cloud...",
-        st_cloud_proc: "Turbo Cloud is encoding your video...",
-        st_cloud_down: "Downloading optimized video...",
-        st_done: "Optimization complete!",
-        err_cloud: "Turbo Cloud error — check the log below or retry with 1080p / Instant FastStart.",
-        err_generic: "Processing failed (likely device RAM limit). Try 1080p Mobile Fast Lite or Instant FastStart."
-      },
-      bn: {
-        nav_studio: "অপ্টিমাইজার",
-        nav_checker: "স্পেকস চেকার",
-        nav_guide: "আপলোড গাইড",
-        hero_badge: "চিরকাল ১০০% ফ্রি • কোনো VIP নেই • কোনো স্ক্যাম নেই",
-        hero_title_1: "টিকটক ভিডিও",
-        hero_title_2: "স্টুডিও অপ্টিমাইজার",
-        hero_sub: "ভুয়া \"RTX\" লিংকের জন্য আর প্রতারকদের টাকা দেবেন না। নিরাপদে ভিডিওর মান যাচাই করুন এবং ঝকঝকে 1080p, 2K বা 4K 120FPS টিকটক MP4 তৈরি করুন।",
-        chip_private: "১০০% প্রাইভেট প্রসেসিং",
-        chip_free: "লগইন বা পেমেন্ট ছাড়া",
-        chip_ffmpeg: "আসল FFmpeg ইঞ্জিন",
-        sec1_title: "ভিডিও সিলেক্ট ও তাৎক্ষণিক স্পেকস চেক",
-        drop_title: "ভিডিও ড্রপ করুন অথবা সিলেক্ট করতে ট্যাপ করুন",
-        drop_sub: "ব্রাউজার মোডে আপনার ভিডিও কোথাও আপলোড হয় না—নিজের ডিভাইসেই প্রসেস হয়।",
-        drop_btn: "ভিডিও ফাইল বাছাই করুন",
-        btn_change: "বদলান",
-        score_title: "টিকটক রেডিনেস স্কোর",
-        spec_res: "রেজোলিউশন",
-        spec_ratio: "অ্যাসপেক্ট রেশিও",
-        spec_size: "ফাইল সাইজ",
-        spec_bitrate: "গড় বিটরেট",
-        res_ready: "অপ্টিমাইজড ভিডিও তৈরি!",
-        res_before: "আগের সাইজ",
-        res_after: "নতুন সাইজ",
-        res_saved: "পরিবর্তন",
-        btn_download: "টিকটক-রেডি MP4 ডাউনলোড করুন",
-        sec2_title: "অপ্টিমাইজেশন প্রিসেট ও ইঞ্জিন",
-        engine_label: "প্রসেসিং ইঞ্জিন",
-        eng_local_t: "ব্রাউজার লোকাল",
-        eng_local_s: "১০০% ফ্রি ও প্রাইভেট",
-        eng_cloud_t: "টার্বো ক্লাউড",
-        eng_cloud_off: "স্ট্যান্ডবাই (লোকাল চালু)",
-        eng_cloud_on: "ফাস্ট সার্ভার রেডি",
-        preset_label: "আউটপুট মোড বেছে নিন",
-        p_crisp_t: "টিকটক ক্রিস্প 1080p",
-        p_crisp_d: "1080×1920 H.264 High, ব্যালেন্সড বিটরেট ও faststart—পরিষ্কার আপলোডের সেরা সেটিং।",
-        p_4k_t: "4K 120FPS মাস্টার",
-        p_4k_d: "2160×3840 হাই-বিটরেট 120FPS ওভারস্যাম্পল এক্সপোর্ট (টার্বো ক্লাউড বা পিসির জন্য সেরা)।",
-        p_lite_t: "মোবাইল ফাস্ট লাইট",
-        p_lite_d: "দ্রুত এনকোডিং ও কম MB—ফোন এবং স্লো নেটের জন্য দারুণ কার্যকর।",
-        p_target_t: "নির্দিষ্ট ফাইল সাইজ",
-        p_target_d: "আপনার পছন্দমতো MB লিমিটের ভেতর রাখতে অটোমেটিক সঠিক বিটরেট হিসাব করবে।",
-        p_remux_t: "ইনস্ট্যান্ট FastStart (লসলেস রিমাক্স)",
-        p_remux_d: "মান না কমিয়ে ১–৩ সেকেন্ডে কন্টেইনার ফিক্স (আসল 4K/120FPS অক্ষত রাখে, রি-এনকোড ছাড়াই)।",
-        target_mb_label: "সর্বোচ্চ ফাইল সাইজ (MB)",
-        lbl_res: "আউটপুট রেজোলিউশন",
-        lbl_fps: "ফ্রেম রেট (FPS)",
-        lbl_framing: "9:16 ফ্রেমিং",
-        opt_keep_ratio: "অরিজিনাল রেশিও রাখুন",
-        opt_crop: "স্মার্ট ফিল 9:16 (ফুল ভার্টিক্যাল)",
-        opt_pad: "ফিট 9:16 (ক্রপ ছাড়া)",
-        opt_fps_orig: "অরিজিনাল রাখুন",
-        tog_clarity_t: "অপটিক্যাল ক্ল্যারিটি পলিশ",
-        tog_clarity_s: "হালকা FFmpeg শার্পনেস ও ব্যালেন্সড কনট্রাস্ট (কৃত্রিম বিকৃতি ছাড়া)",
-        tog_audio_t: "ক্লিন 48kHz AAC অডিও",
-        tog_audio_s: "টিকটকের নিজস্ব অডিও স্ট্যান্ডার্ড অনুযায়ী (192 kbps স্টিরিও)",
-        btn_optimize: "ভিডিও অপ্টিমাইজ করুন",
-        btn_processing: "প্রসেসিং চলছে...",
-        guide_title: "আসল টিকটক কোয়ালিটি আপলোড গাইড",
-        guide_sub: "কোনো ভুয়া জাদু নয়—যে বাস্তব নিয়মগুলো মানলে টিকটকের কম্প্রেশন কম হয়:",
-        g1_t: "1080p নেটিভ বনাম 4K 120FPS ওভারস্যাম্পলিং",
-        g1_d: "টিকটক সর্বোচ্চ 1080p 60fps প্লেব্যাক করে। 1080p সবচেয়ে দ্রুত ও নির্ভরযোগ্য; আর 4K হাই-বিটরেট ওভারস্যাম্পল হিসেবে কাজ করে (টার্বো ক্লাউড/পিসিতে চালানো ভালো)।",
-        g2_t: "\"Allow High-Quality Uploads\" চালু রাখুন",
-        g2_d: "টিকটকে পোস্ট করার আগে More Options-এ গিয়ে High-Quality Uploads অন করা আছে কি না দেখে নিন।",
-        g3_t: "টিকটকের ভেতর এডিট বা হোয়াটসঅ্যাপে ফাইল নেবেন না",
-        g3_d: "হোয়াটসঅ্যাপ/মেসেঞ্জার দিয়ে ভিডিও নিলে বা টিকটকের ভেতর বাড়তি ফিল্টার দিলে কোয়ালিটি আগেই নষ্ট হয়ে যায়।",
-        g4_t: "ভালো Wi-Fi বা ডেস্কটপ ব্রাউজার দিয়ে আপলোড করুন",
-        g4_d: "দুর্বল মোবাইল ডেটায় টিকটক নিজেই বেশি কম্প্রেশন চালু করে দেয়। ডেস্কটপ ব্রাউজারে সাধারণত শার্পনেস ভালো থাকে।",
-        scam_badge: "অ্যান্টি-স্ক্যাম অঙ্গীকার",
-        scam_title: "কেন ZenithOptix সম্পূর্ণ ফ্রি এবং নিরাপদ?",
-        scam_p1: "অনেক প্রতারক সাইট ভুয়া \"RTX Engine\"-এর লোভ দেখিয়ে VIP ফি নেয় অথবা ক্র্যাকড সফটওয়্যার দিয়ে পাসওয়ার্ড ও অ্যাকাউন্ট চুরি করে।",
-        scam_p2: "ZenithOptix-এ কোনো ডোনেশন, ক্র্যাকড ফাইল বা অ্যাকাউন্ট লগইন নেই। এটি আসল ওপেন-সোর্স FFmpeg দিয়ে চলে এবং আপনার ভিডিওর পূর্ণ নিরাপত্তা দেয়।",
-        tip_mobile_t: "4K / 120FPS জরুরি টিপস",
-        tip_mobile_d: "ফোনে (ব্রাউজার লোকাল মোডে) 1080p 30/60fps বা \"ইনস্ট্যান্ট FastStart\" ব্যবহার করুন। ভারী 4K 120FPS এনকোডের জন্য টার্বো ক্লাউড বা পিসি সবচেয়ে ভালো।",
-        footer_text: "ক্রিয়েটরদের জন্য সম্পূর্ণ ফ্রি — কোনো বিজ্ঞাপন, VIP বা ডাটা ট্র্যাকিং নেই।",
-        verdict_great: "টিকটকের জন্য দারুণ ফরম্যাট! হালকা পলিশ বা FastStart-ই যথেষ্ট।",
-        verdict_ok: "ভিডিও ঠিক আছে, তবে অপ্টিমাইজ করলে টিকটকের বাড়তি কম্প্রেশন কমবে।",
-        verdict_fix: "অপ্টিমাইজ করা জরুরি — এই অবস্থায় দিলে টিকটক কোয়ালিটি নষ্ট করতে পারে।",
-        diag_res_ok: "রেজোলিউশন দারুণ (1080p ভার্টিক্যাল) — টিকটকের জন্য আদর্শ।",
-        diag_res_4k: "1080p-এর চেয়ে বড় রেজোলিউশন — টিকটক 1080p-এ নামিয়ে দেয়, তবে ওভারস্যাম্পলের জন্য ইনস্ট্যান্ট FastStart বা 4K মাস্টার ব্যবহার করতে পারেন।",
-        diag_res_low: "রেজোলিউশন 1080p-এর নিচে — অরিজিনাল রেশিও রাখা বা ক্লিন অপ্টিমাইজেশন ভালো হবে।",
-        diag_ratio_ok: "একদম সঠিক 9:16 ভার্টিক্যাল রেশিও।",
-        diag_ratio_bad: "এটি 9:16 ভার্টিক্যাল নয় — পাশে কালো দাগ এড়াতে Smart Fill 9:16 বা Fit 9:16 বেছে নিন।",
-        diag_br_ok: "বিটরেট একদম ভারসাম্যপূর্ণ অবস্থায় আছে।",
-        diag_br_high: "বিটরেট অনেক বেশি (>22 Mbps) — অপ্টিমাইজ না করলে টিকটক এটিকে ভারীভাবে রি-এনকোড করবে।",
-        diag_br_low: "মূল ভিডিওর বিটরেট কম — ইনস্ট্যান্ট FastStart বা হালকা অপ্টিমাইজেশন বেছে নিন।",
-        diag_size_big: "বড় ফাইল (>200 MB) — কম র‍্যামের ফোনে ব্রাউজার মোডে সময় বেশি লাগতে পারে।",
-        heavy_local_warn: "⚠️ 2K/4K বা 120FPS রি-এনকোডিংয়ে প্রচুর RAM ও CPU লাগে—মোবাইল ব্রাউজার (লোকাল মোডে) হ্যাং বা ক্র্যাশ করতে পারে। ফোনের জন্য 1080p 60FPS / ইনস্ট্যান্ট FastStart অথবা টার্বো ক্লাউড (চালু হলে) ব্যবহার করুন। নোট: টিকটক প্লেব্যাক সর্বোচ্চ 1080p 60fps রাখে।",
-        heavy_cloud_info: "🚀 টার্বো ক্লাউডে 4K / 120FPS মাস্টার মোড চালু। নোট: টিকটক সর্বোচ্চ 1080p 60fps প্লেব্যাক করে, তাই 4K হাই-বিটরেট ওভারস্যাম্পল হিসেবে কাজ করে।",
-        st_loading_lib: "FFmpeg ইঞ্জিন লোড হচ্ছে (প্রথমবার ~30 MB)...",
-        st_loading_hint: "প্রথমবার ব্রাউজারে ইঞ্জিন ডাউনলোড হতে একটু সময় নেবে; পরের বার সাথে সাথেই চলবে।",
-        st_encoding: "টিকটক-রেডি MP4 তৈরি হচ্ছে...",
-        st_encoding_hint: "কাজ শেষ না হওয়া পর্যন্ত এই পেজটি খোলা রাখুন।",
-        st_cloud_up: "টার্বো ক্লাউডে আপলোড হচ্ছে...",
-        st_cloud_queue: "টার্বো ক্লাউড কিউতে অপেক্ষা করছে...",
-        st_cloud_proc: "টার্বো ক্লাউড ভিডিওটি প্রসেস করছে...",
-        st_cloud_down: "তৈরি হওয়া ভিডিও ডাউনলোড হচ্ছে...",
-        st_done: "অপ্টিমাইজেশন সম্পন্ন!",
-        err_cloud: "টার্বো ক্লাউডে সমস্যা হয়েছে — নিচের লগ দেখুন অথবা আবার চেষ্টা করুন।",
-        err_generic: "প্রসেসিংয়ে সমস্যা হয়েছে (সম্ভবত ফোনের RAM লিমিট)। 1080p মোবাইল ফাস্ট লাইট অথবা ইনস্ট্যান্ট FastStart চেষ্টা করুন।"
-      }
-    };
+    const exitCode = await ff.exec(args);
+    if(exitCode !== 0) throw new Error(`FFmpeg exited with code ${exitCode}. ${lastLog}`);
 
-    let currentLang = localStorage.getItem('zenith_lang') || 'en';
-    let currentPreset = 'crisp';
-    let currentEngine = 'local';
-    let cloudAvailable = false;
-    let cloudSupportsAsync = false;
-    let selectedFile = null;
-    let videoMeta = null;
-    let ffmpegInstance = null;
-    let ffmpegLoaded = false;
-    let isBusy = false;
-    let lastOutputUrl = null;
+    setProg("Finalizing MP4…", 98, "Preparing download…");
+    const outData = await ff.readFile(outName);
+    const blob = new Blob([outData.buffer], { type: "video/mp4" });
+    if(videoPrevBlob) URL.revokeObjectURL(videoPrevBlob);
+    videoPrevBlob = URL.createObjectURL(blob);
 
-    const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-
-    function setLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('zenith_lang', lang);
-      document.documentElement.lang = lang;
-      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-      document.getElementById('btnBn').classList.toggle('active', lang === 'bn');
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key]) {
-          el.textContent = I18N[lang][key];
-        }
-      });
-
-      const cloudSub = document.getElementById('cloudSubLabel');
-      if (cloudSub) {
-        cloudSub.textContent = cloudAvailable ? t('eng_cloud_on') : t('eng_cloud_off');
-      }
-
-      updateHeavyAlert();
-      if (videoMeta && selectedFile) {
-        renderDiagnostics(videoMeta, selectedFile);
-      }
+    const dlName = `ZenithOptix_${getStem(currentVideoFile.name, "video")}_${videoPreset}.mp4`;
+    $("vPreview").src = videoPrevBlob;
+    $("vDownload").href = videoPrevBlob;
+    $("vDownload").download = dlName;
+    $("vDownload").textContent = `⬇ Download MP4 (${fmtSize(blob.size)})`;
+    setProg("Completed!", 100, `${dlName} • ${fmtSize(blob.size)}`);
+    $("vResult").hidden = false;
+  }catch(err){
+    if(ffmpegBusy){
+      $("vError").textContent = "⚠️ " + (err.message || err);
+      $("vError").hidden = false;
     }
-
-    async function checkCloudEngine() {
-      const api = (ZENITH_CONFIG.CLOUD_API_URL || '').trim().replace(/\/+$/, '');
-      if (!api) return;
-
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3500);
-        const res = await fetch(`${api}/health`, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          let healthData = {};
-          try { healthData = await res.json(); } catch {}
-          cloudAvailable = true;
-          cloudSupportsAsync = Boolean(healthData && healthData.async_jobs);
-          const btn = document.getElementById('engCloudBtn');
-          btn.disabled = false;
-          document.getElementById('cloudSubLabel').textContent = t('eng_cloud_on');
-          selectEngine('cloud');
-        }
-      } catch (err) {
-        cloudAvailable = false;
-      }
+  }finally{
+    activeProgressCb = null;
+    activeLogCb = null;
+    if(ff && ffmpegLoaded){
+      await safeDelete(ff, inName);
+      await safeDelete(ff, outName);
     }
+    ffmpegBusy = false;
+    $("vCancelBtn").hidden = true;
+    btn.disabled = !currentVideoFile;
+    btn.textContent = I18N[lang].encode;
+  }
+});
 
-    function selectEngine(mode) {
-      if (mode === 'cloud' && !cloudAvailable) return;
-      currentEngine = mode;
-      document.getElementById('engLocalBtn').classList.toggle('active', mode === 'local');
-      document.getElementById('engCloudBtn').classList.toggle('active', mode === 'cloud');
-      document.getElementById('navEngineText').textContent = mode === 'cloud' ? 'TURBO CLOUD' : 'LOCAL WASM';
-      updateHeavyAlert();
-    }
+/* ==================== PANEL 2 LOGIC: AUDIO + COVER -> MP4 ==================== */
+let acAudioFile = null, acCoverFile = null, acAudioDur = 0;
+let acPrevBlob = null;
+const acOpts = { ratio:"9:16", fit:"crop", audio:"aac320", motion:"none", particles:"none" };
 
-    function selectPreset(preset) {
-      currentPreset = preset;
-      document.querySelectorAll('.preset-card').forEach((card) => {
-        card.classList.toggle('active', card.dataset.preset === preset);
-      });
+function updateAcReady(){
+  $("acRenderBtn").disabled = !(acAudioFile && acCoverFile);
+}
 
-      const resSel = document.getElementById('resSelect');
-      const fpsSel = document.getElementById('fpsSelect');
+async function handleAudioFile(file){
+  if(!file) return;
+  acAudioFile = file;
+  $("audioDrop").classList.add("ready");
+  $("audioFileMeta").textContent = `${file.name} (${fmtSize(file.size)})`;
+  acAudioDur = await probeAudioDuration(file);
+  if(acAudioDur > 0){
+    $("audioFileMeta").textContent = `${file.name} • ${fmtDur(acAudioDur)} • ${fmtSize(file.size)}`;
+  }
+  updateAcReady();
+}
 
-      if (preset === 'ultra4k') {
-        resSel.value = '2160p';
-        fpsSel.value = '120';
-      } else if (preset === 'crisp' || preset === 'lite') {
-        resSel.value = '1080p';
-        if (fpsSel.value === '120') fpsSel.value = '60';
-      }
+function handleCoverFile(file){
+  if(!file) return;
+  acCoverFile = file;
+  $("coverDrop").classList.add("ready");
+  $("coverFileMeta").textContent = `${file.name} (${fmtSize(file.size)})`;
+  const prev = $("coverPreview");
+  prev.src = URL.createObjectURL(file);
+  prev.style.display = "block";
+  updateAcReady();
+}
 
-      document.getElementById('targetMbGroup').classList.toggle('hidden', preset !== 'target');
-      const isRemux = preset === 'remux';
-      document.getElementById('encodeOptionsGroup').classList.toggle('hidden', isRemux);
-      document.getElementById('togglesGroup').classList.toggle('hidden', isRemux);
-      updateHeavyAlert();
-    }
+$("audioInput").addEventListener("change", e=>handleAudioFile(e.target.files[0]));
+$("coverInput").addEventListener("change", e=>handleCoverFile(e.target.files[0]));
 
-    function updateHeavyAlert() {
-      const box = document.getElementById('heavyAlert');
-      if (currentPreset === 'remux') {
-        box.classList.remove('show');
-        return;
-      }
-      const res = document.getElementById('resSelect').value;
-      const fps = document.getElementById('fpsSelect').value;
-      const isHeavy = (res === '2160p' || res === '1440p' || fps === '120');
+function bindOptionGroup(attr, key){
+  document.querySelectorAll(`[${attr}]`).forEach(btn=>btn.addEventListener("click", ()=>{
+    acOpts[key] = btn.getAttribute(attr);
+    document.querySelectorAll(`[${attr}]`).forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+  }));
+}
+bindOptionGroup("data-ac-ratio", "ratio");
+bindOptionGroup("data-ac-fit", "fit");
+bindOptionGroup("data-ac-audio", "audio");
+bindOptionGroup("data-ac-motion", "motion");
+bindOptionGroup("data-ac-particles", "particles");
 
-      if (!isHeavy) {
-        box.classList.remove('show');
-        return;
-      }
+$("acCancelBtn").addEventListener("click", ()=>{
+  resetFFmpegAfterCancel();
+  $("acCancelBtn").hidden = true;
+  updateAcReady();
+  $("acRenderBtn").textContent = I18N[lang].acRender;
+  $("acProgressLabel").textContent = "Cancelled";
+  $("acProgressDetail").textContent = "Render stopped.";
+});
 
-      box.classList.add('show');
-      box.textContent = (currentEngine === 'cloud') ? t('heavy_cloud_info') : t('heavy_local_warn');
-    }
+$("acRenderBtn").addEventListener("click", async ()=>{
+  if(!acAudioFile || !acCoverFile || ffmpegBusy) return;
+  ffmpegBusy = true;
+  const btn = $("acRenderBtn");
+  btn.disabled = true;
+  btn.textContent = I18N[lang].encoding;
+  $("acCancelBtn").hidden = false;
+  $("acError").hidden = true;
+  $("acResult").hidden = true;
+  $("acProgressBox").hidden = false;
 
-    const dropzone = document.getElementById('dropzone');
-    const videoInput = document.getElementById('videoInput');
+  const setProg = (label, pct, detail)=>{
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    $("acProgressLabel").textContent = label;
+    $("acProgressPct").textContent = p + "%";
+    $("acProgressFill").style.width = p + "%";
+    if(detail !== undefined) $("acProgressDetail").textContent = detail;
+  };
 
-    dropzone.addEventListener('click', () => videoInput.click());
-    dropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzone.classList.add('dragover');
-    });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleFile(e.dataTransfer.files[0]);
-      }
-    });
+  let ff = null;
+  const audioExt = getExt(acAudioFile.name, ".mp3");
+  const audioName = "track" + audioExt;
+  const coverName = "cover_canvas.jpg";
+  const fxName = "fx_tile.png";
+  const titleName = "intro_title.png";
+  const outName = "music_out.mp4";
+  const tempFiles = [audioName, coverName, outName];
 
-    videoInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        handleFile(e.target.files[0]);
-      }
-    });
+  try{
+    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
 
-    document.getElementById('clearFileBtn').addEventListener('click', () => {
-      if (isBusy) return;
-      selectedFile = null;
-      videoMeta = null;
-      videoInput.value = '';
-      document.getElementById('fileBanner').classList.remove('show');
-      document.getElementById('specsPanel').classList.remove('show');
-      document.getElementById('resultBox').classList.remove('show');
-      document.getElementById('progressBox').classList.remove('show');
-      document.getElementById('optimizeBtn').disabled = true;
-    });
+    const w = acOpts.ratio === "16:9" ? 1920 : 1080;
+    const h = acOpts.ratio === "16:9" ? 1080 : 1920;
+    const dur = acAudioDur > 0 ? acAudioDur : (await probeAudioDuration(acAudioFile)) || 180;
+    const titleText = $("acTitleInput").value.trim();
+    const subText = $("acSubInput").value.trim();
+    const hasTitle = Boolean(titleText || subText);
+    const hasMotion = acOpts.motion === "subtle";
+    const hasParticles = acOpts.particles !== "none";
 
-    function formatMB(bytes) {
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
+    setProg("Rendering cover artwork…", 18, `${w}×${h} • ${acOpts.fit}`);
+    const coverBytes = await renderCoverImage(acCoverFile, w, h, acOpts.fit);
+    await ff.writeFile(coverName, coverBytes);
 
-    function formatTime(sec) {
-      if (!sec || !isFinite(sec)) return '00:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
+    setProg("Loading audio track…", 22, acAudioFile.name);
+    const audioBytes = new Uint8Array(await acAudioFile.arrayBuffer());
+    await ff.writeFile(audioName, audioBytes);
 
-    function gcd(a, b) {
-      return b ? gcd(b, a % b) : a;
-    }
+    // Choose audio codec (keep lossless stream copy only for MP4-compatible audio formats)
+    const canCopyAudio = acOpts.audio === "copy" && [".mp3", ".m4a", ".aac"].includes(audioExt);
+    const audioArgs = canCopyAudio
+      ? ["-c:a", "copy"]
+      : ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"];
 
-    function handleFile(file) {
-      if (!file.type.startsWith('video/') && !/\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(file.name)) {
-        alert(currentLang === 'bn' ? 'অনুগ্রহ করে একটি সঠিক ভিডিও ফাইল বেছে নিন।' : 'Please select a valid video file.');
-        return;
-      }
+    let args = [];
 
-      selectedFile = file;
-      document.getElementById('resultBox').classList.remove('show');
-      document.getElementById('progressBox').classList.remove('show');
-      document.getElementById('fileBanner').classList.add('show');
-      document.getElementById('fileNameDisplay').textContent = file.name;
-      document.getElementById('fileSubDisplay').textContent = `${formatMB(file.size)} • Scanning...`;
-      document.getElementById('optimizeBtn').disabled = false;
-
-      const tempUrl = URL.createObjectURL(file);
-      const v = document.createElement('video');
-      v.preload = 'metadata';
-      v.muted = true;
-      v.src = tempUrl;
-
-      v.onloadedmetadata = () => {
-        const w = v.videoWidth || 0;
-        const h = v.videoHeight || 0;
-        const dur = v.duration || 0;
-        const bitrateMbps = dur > 0 ? ((file.size * 8) / dur / 1_000_000) : 0;
-        const sizeMB = file.size / (1024 * 1024);
-
-        videoMeta = { width: w, height: h, duration: dur, bitrateMbps, sizeMB };
-        document.getElementById('fileSubDisplay').textContent = `${formatMB(file.size)} • ${formatTime(dur)} • ${w}×${h}`;
-        renderDiagnostics(videoMeta, file);
-        URL.revokeObjectURL(tempUrl);
-      };
-
-      v.onerror = () => {
-        const sizeMB = file.size / (1024 * 1024);
-        videoMeta = { width: 0, height: 0, duration: 0, bitrateMbps: 0, sizeMB };
-        document.getElementById('fileSubDisplay').textContent = `${formatMB(file.size)} • Ready to optimize`;
-        URL.revokeObjectURL(tempUrl);
-      };
-    }
-
-    function renderDiagnostics(meta, file) {
-      const panel = document.getElementById('specsPanel');
-      panel.classList.add('show');
-
-      const { width, height, bitrateMbps, sizeMB } = meta;
-      const g = (width && height) ? gcd(width, height) : 1;
-      const ratioFloat = height > 0 ? width / height : 0;
-      const isVertical916 = Math.abs(ratioFloat - 9 / 16) < 0.04;
-      const ratioStr = isVertical916 ? '9:16' : (width && height ? `${Math.round(width/g)}:${Math.round(height/g)}` : '--');
-
-      document.getElementById('specRes').textContent = width && height ? `${width}×${height}` : '--';
-      document.getElementById('specRatio').textContent = ratioStr;
-      document.getElementById('specSize').textContent = `${sizeMB.toFixed(1)} MB`;
-      document.getElementById('specBitrate').textContent = bitrateMbps > 0 ? `${bitrateMbps.toFixed(1)} Mbps` : '--';
-
-      let score = 100;
-      const diags = [];
-
-      if (width === 1080 && height === 1920) {
-        diags.push({ cls: 'diag-ok', icon: '✓', text: t('diag_res_ok') });
-      } else if (Math.max(width, height) > 1920) {
-        score -= 14;
-        diags.push({ cls: 'diag-warn', icon: '!', text: t('diag_res_4k') });
-      } else if (width > 0 && Math.max(width, height) < 1280) {
-        score -= 16;
-        diags.push({ cls: 'diag-warn', icon: '!', text: t('diag_res_low') });
-      }
-
-      if (isVertical916) {
-        diags.push({ cls: 'diag-ok', icon: '✓', text: t('diag_ratio_ok') });
-      } else if (width && height) {
-        score -= 22;
-        diags.push({ cls: 'diag-bad', icon: '✕', text: t('diag_ratio_bad') });
-      }
-
-      if (bitrateMbps > 22) {
-        score -= 16;
-        diags.push({ cls: 'diag-warn', icon: '!', text: t('diag_br_high') });
-      } else if (bitrateMbps > 0 && bitrateMbps < 3.5) {
-        score -= 10;
-        diags.push({ cls: 'diag-warn', icon: '!', text: t('diag_br_low') });
-      } else if (bitrateMbps > 0) {
-        diags.push({ cls: 'diag-ok', icon: '✓', text: t('diag_br_ok') });
-      }
-
-      if (sizeMB > 200) {
-        score -= 8;
-        diags.push({ cls: 'diag-warn', icon: '!', text: t('diag_size_big') });
-      }
-
-      score = Math.max(25, Math.min(100, score));
-      const ring = document.getElementById('scoreRing');
-      ring.style.setProperty('--score-pct', score + '%');
-      ring.style.background = `conic-gradient(${score >= 80 ? 'var(--emerald)' : score >= 60 ? 'var(--amber)' : 'var(--rose)'} ${score}%, rgba(255,255,255,0.08) 0)`;
-      document.getElementById('scoreNumber').textContent = score;
-      document.getElementById('scoreVerdict').textContent =
-        score >= 85 ? t('verdict_great') : score >= 62 ? t('verdict_ok') : t('verdict_fix');
-
-      const list = document.getElementById('diagList');
-      list.innerHTML = diags.map(d => `<div class="diag-item ${d.cls}"><strong>${d.icon}</strong><span>${d.text}</span></div>`).join('');
-    }
-
-    function setProgress(pct, statusText, hintText) {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-      document.getElementById('progFill').style.width = clamped + '%';
-      document.getElementById('progPct').textContent = clamped + '%';
-      if (statusText !== undefined) document.getElementById('progStatus').textContent = statusText;
-      if (hintText !== undefined) document.getElementById('progHint').textContent = hintText;
-    }
-
-    function appendLog(line) {
-      const box = document.getElementById('logBox');
-      box.textContent = line;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function loadScript(url) {
-      return new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = url;
-        s.crossOrigin = 'anonymous';
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
-      });
-    }
-
-    async function fetchToBlobURL(url, mimeType, onChunkProgress) {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + url);
-      const total = Number(res.headers.get('content-length')) || 0;
-      if (!res.body || !total || !onChunkProgress) {
-        const buf = await res.arrayBuffer();
-        return URL.createObjectURL(new Blob([buf], { type: mimeType }));
-      }
-      const reader = res.body.getReader();
-      const chunks = [];
-      let received = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        received += value.length;
-        onChunkProgress(received / total);
-      }
-      return URL.createObjectURL(new Blob(chunks, { type: mimeType }));
-    }
-
-    async function ensureFFmpegLoaded() {
-      if (ffmpegLoaded && ffmpegInstance) return ffmpegInstance;
-
-      setProgress(5, t('st_loading_lib'), t('st_loading_hint'));
-
-      const cdns = [
-        {
-          ff: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd',
-          core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm'
-        },
-        {
-          ff: 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd',
-          core: 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm'
-        },
-        {
-          ff: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd',
-          core: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm'
-        }
+    if(!hasMotion && !hasParticles && !hasTitle){
+      // ULTRA-FAST STATIC PATH (renders 3-4 min song in seconds!)
+      args = [
+        "-y",
+        "-loop", "1", "-framerate", "1", "-i", coverName,
+        "-i", audioName,
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage",
+        "-crf", "20", "-r", "24", "-pix_fmt", "yuv420p",
+        ...audioArgs,
+        "-shortest", "-movflags", "+faststart", outName,
       ];
+    }else{
+      // CINEMATIC COMPOSITE PATH (Motion / Particles / Intro Fade Title)
+      const fps = (hasMotion || hasParticles) ? 20 : 15;
+      const totalFrames = Math.ceil(dur * fps) + fps;
 
-      let lastErr = null;
-      for (const cdn of cdns) {
-        try {
-          if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) {
-            await loadScript(`${cdn.ff}/ffmpeg.js`);
-          }
-          const ffmpeg = new window.FFmpegWASM.FFmpeg();
+      args = ["-y", "-i", coverName, "-i", audioName];
+      let nextIdx = 2;
+      let fxIdx = -1, titleIdx = -1;
 
-          ffmpeg.on('log', ({ message }) => {
-            if (message && !message.startsWith('Aborted')) appendLog(message);
-          });
-
-          ffmpeg.on('progress', ({ progress }) => {
-            if (typeof progress === 'number' && isFinite(progress)) {
-              const p = Math.max(1, Math.min(99, Math.round(progress * 100)));
-              setProgress(p, t('st_encoding'), t('st_encoding_hint'));
-            }
-          });
-
-          setProgress(15, t('st_loading_lib'), t('st_loading_hint'));
-          const classWorkerURL = await fetchToBlobURL(`${cdn.ff}/814.ffmpeg.js`, 'text/javascript');
-          setProgress(25, t('st_loading_lib'), t('st_loading_hint'));
-          const coreURL = await fetchToBlobURL(`${cdn.core}/ffmpeg-core.js`, 'text/javascript');
-          const wasmURL = await fetchToBlobURL(`${cdn.core}/ffmpeg-core.wasm`, 'application/wasm', (frac) => {
-            setProgress(25 + frac * 70, t('st_loading_lib'), t('st_loading_hint'));
-          });
-
-          await ffmpeg.load({ coreURL, wasmURL, classWorkerURL });
-          ffmpegInstance = ffmpeg;
-          ffmpegLoaded = true;
-          return ffmpeg;
-        } catch (err) {
-          lastErr = err;
-          try { ffmpegInstance && ffmpegInstance.terminate(); } catch {}
-          ffmpegInstance = null;
-          ffmpegLoaded = false;
-          appendLog('CDN retry: ' + (err && err.message ? err.message : err));
-        }
-      }
-      throw lastErr || new Error('Failed to initialize FFmpeg engine');
-    }
-
-    function buildFFmpegArgs(inputName, outputName) {
-      if (currentPreset === 'remux') {
-        return [
-          '-i', inputName,
-          '-map_metadata', '-1',
-          '-c', 'copy',
-          '-movflags', '+faststart',
-          outputName
-        ];
+      if(hasParticles){
+        setProg("Generating particle layer…", 24, acOpts.particles === "dust" ? "Golden Embers" : "Light Rain");
+        const fxBytes = await renderParticleTile(acOpts.particles, w, h);
+        await ff.writeFile(fxName, fxBytes);
+        tempFiles.push(fxName);
+        args.push("-i", fxName);
+        fxIdx = nextIdx++;
       }
 
-      const res = document.getElementById('resSelect').value;
-      const aspect = document.getElementById('aspectSelect').value;
-      const fps = document.getElementById('fpsSelect').value;
-      const clarity = document.getElementById('clarityToggle').checked;
-      const cleanAudio = document.getElementById('audioToggle').checked;
-
-      const dims = res === '2160p' ? { w: 2160, h: 3840 } : res === '1440p' ? { w: 1440, h: 2560 } : { w: 1080, h: 1920 };
-
-      const filters = [];
-      if (aspect === 'crop') {
-        filters.push(`scale=${dims.w}:${dims.h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${dims.w}:${dims.h},setsar=1`);
-      } else if (aspect === 'pad') {
-        filters.push(`scale=${dims.w}:${dims.h}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${dims.w}:${dims.h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1`);
-      } else {
-        filters.push(`scale='min(${dims.h},iw)':'min(${dims.h},ih)':force_original_aspect_ratio=decrease:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2`);
+      if(hasTitle){
+        setProg("Rendering intro typography…", 26, titleText || subText);
+        const titleBytes = await renderIntroTitlePng(titleText, subText, w, h);
+        await ff.writeFile(titleName, titleBytes);
+        tempFiles.push(titleName);
+        args.push("-i", titleName);
+        titleIdx = nextIdx++;
       }
 
-      if (clarity) {
-        filters.push('unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.04:saturation=1.05');
-      }
+      const chains = [];
+      let cur = "mv";
 
-      const args = ['-i', inputName, '-map_metadata', '-1'];
-      if (filters.length) {
-        args.push('-vf', filters.join(','));
-      }
-
-      if (fps !== 'original') {
-        args.push('-r', fps);
-      }
-
-      // Dynamic H.264 Level so 4K / 120FPS never fails encoder constraints
-      let h264Level = '4.2';
-      if (res === '2160p' && fps === '120') h264Level = '6.0';
-      else if (res === '2160p' || fps === '120') h264Level = '5.2';
-      else if (res === '1440p') h264Level = '5.1';
-
-      args.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', h264Level);
-
-      if (currentPreset === 'ultra4k' || res === '2160p') {
-        args.push('-preset', 'ultrafast', '-crf', '18', '-maxrate', '45M', '-bufsize', '90M');
-      } else if (currentPreset === 'crisp') {
-        const mr = res === '1440p' ? '25M' : '15M';
-        const bs = res === '1440p' ? '50M' : '30M';
-        args.push('-preset', 'veryfast', '-crf', '19', '-maxrate', mr, '-bufsize', bs);
-      } else if (currentPreset === 'lite') {
-        args.push('-preset', 'ultrafast', '-crf', '23', '-maxrate', '8M', '-bufsize', '16M');
-      } else if (currentPreset === 'target') {
-        const targetMB = Number(document.getElementById('targetMbRange').value) || 35;
-        const dur = (videoMeta && videoMeta.duration > 1) ? videoMeta.duration : 30;
-        const totalKbps = (targetMB * 8192 * 0.92) / dur;
-        const audioKbps = 128;
-        const videoKbps = Math.max(600, Math.min(35000, Math.floor(totalKbps - audioKbps)));
-        args.push('-preset', 'veryfast', '-b:v', `${videoKbps}k`, '-maxrate', `${Math.floor(videoKbps * 1.25)}k`, '-bufsize', `${videoKbps * 2}k`);
-      }
-
-      if (cleanAudio) {
-        args.push('-c:a', 'aac', '-b:a', currentPreset === 'target' ? '128k' : '192k', '-ar', '48000', '-ac', '2');
-      } else {
-        args.push('-c:a', 'copy');
-      }
-
-      args.push('-movflags', '+faststart', outputName);
-      return args;
-    }
-
-    async function startOptimization() {
-      if (!selectedFile || isBusy) return;
-
-      const sizeMB = selectedFile.size / (1024 * 1024);
-      const res = document.getElementById('resSelect').value;
-      const fps = document.getElementById('fpsSelect').value;
-
-      if (currentEngine === 'local' && currentPreset !== 'remux' && (res === '2160p' || fps === '120')) {
-        const okHeavy = confirm(
-          currentLang === 'bn'
-            ? 'ব্রাউজার লোকাল মোডে 4K বা 120FPS এনকোড করলে ফোনের RAM ফুরিয়ে ব্রাউজার বন্ধ হতে পারে। পিসিতে থাকলে বা ছোট ক্লিপ হলে চালিয়ে দেখতে পারেন। তবুও কি শুরু করবেন?'
-            : 'Encoding 4K or 120FPS in Browser Local mode requires high RAM and may crash mobile browsers. Continue anyway?'
+      if(hasMotion){
+        chains.push(
+          `[0:v]zoompan=z='1+0.055*(0.5-0.5*cos(2*PI*on/(${fps}*16)))':` +
+          `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':` +
+          `d=${totalFrames}:s=${w}x${h}:fps=${fps},setsar=1,format=yuv420p[mv]`
         );
-        if (!okHeavy) return;
-      } else if (currentEngine === 'local' && currentPreset !== 'remux' && sizeMB > ZENITH_CONFIG.MAX_LOCAL_MB) {
-        const proceed = confirm(
-          currentLang === 'bn'
-            ? `এই ফাইলটি ${sizeMB.toFixed(0)} MB — মোবাইল ব্রাউজারে র‍্যাম লিমিটের কারণে সমস্যা হতে পারে। তবুও চালাতে চান?`
-            : `This file is ${sizeMB.toFixed(0)} MB — browser memory may struggle on mobile. Continue anyway?`
+      }else{
+        chains.push(
+          `[0:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},setsar=1,format=yuv420p[mv]`
         );
-        if (!proceed) return;
       }
 
-      isBusy = true;
-      const btn = document.getElementById('optimizeBtn');
-      btn.disabled = true;
-      btn.innerHTML = `<span>⏳</span><span>${t('btn_processing')}</span>`;
-
-      document.getElementById('resultBox').classList.remove('show');
-      document.getElementById('progressBox').classList.add('show');
-      setProgress(2, t('st_encoding'), t('st_encoding_hint'));
-
-      const startTime = performance.now();
-
-      try {
-        let outBlob;
-        if (currentEngine === 'cloud' && cloudAvailable) {
-          outBlob = await runCloudOptimization();
-        } else {
-          outBlob = await runLocalOptimization();
-        }
-
-        const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
-        showResult(outBlob, elapsedSec);
-      } catch (err) {
-        console.error(err);
-        appendLog('ERROR: ' + (err.message || err));
-        setProgress(0, currentEngine === 'cloud' ? t('err_cloud') : t('err_generic'), '');
-      } finally {
-        isBusy = false;
-        btn.disabled = false;
-        btn.innerHTML = `<span>⚡</span><span>${t('btn_optimize')}</span>`;
-      }
-    }
-
-    async function runLocalOptimization() {
-      const ffmpeg = await ensureFFmpegLoaded();
-      setProgress(5, t('st_encoding'), t('st_encoding_hint'));
-
-      const ext = (selectedFile.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
-      const inputName = `in_${Date.now()}.${ext}`;
-      const outputName = `out_${Date.now()}.mp4`;
-
-      const fileBytes = new Uint8Array(await selectedFile.arrayBuffer());
-      await ffmpeg.writeFile(inputName, fileBytes);
-
-      const args = buildFFmpegArgs(inputName, outputName);
-      appendLog('ffmpeg ' + args.join(' '));
-
-      try {
-        const exitCode = await ffmpeg.exec(args);
-        if (exitCode !== 0) {
-          throw new Error(`FFmpeg exited with code ${exitCode}`);
-        }
-        const outData = await ffmpeg.readFile(outputName);
-        if (!outData || outData.length < 100) {
-          throw new Error('Output file is empty');
-        }
-        setProgress(100, t('st_done'), '');
-        return new Blob([outData], { type: 'video/mp4' });
-      } finally {
-        try { await ffmpeg.deleteFile(inputName); } catch {}
-        try { await ffmpeg.deleteFile(outputName); } catch {}
-      }
-    }
-
-    function buildCloudFormData() {
-      const form = new FormData();
-      form.append('file', selectedFile);
-      form.append('preset', currentPreset);
-      form.append('resolution', document.getElementById('resSelect').value);
-      form.append('aspect', document.getElementById('aspectSelect').value);
-      form.append('fps', document.getElementById('fpsSelect').value);
-      form.append('target_mb', document.getElementById('targetMbRange').value);
-      form.append('clarity', document.getElementById('clarityToggle').checked ? '1' : '0');
-      form.append('audio_clean', document.getElementById('audioToggle').checked ? '1' : '0');
-      return form;
-    }
-
-    function uploadCloudJob(api, form) {
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `${api}/jobs/start`, true);
-        xhr.responseType = 'json';
-
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const upPct = (e.loaded / e.total) * 25;
-            setProgress(upPct, t('st_cloud_up'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
-          }
-        };
-
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            let data = xhr.response;
-            if (typeof data === 'string') {
-              try { data = JSON.parse(data); } catch {}
-            }
-            if (data && data.job_id) {
-              resolve(data.job_id);
-            } else {
-              reject(new Error('Invalid server job response'));
-            }
-          } else {
-            const detail = xhr.response && xhr.response.detail ? xhr.response.detail : ('HTTP ' + xhr.status);
-            reject(new Error('Cloud upload error: ' + detail));
-          }
-        };
-
-        xhr.onerror = () => reject(new Error('Cloud upload connection failed'));
-        xhr.send(form);
-      });
-    }
-
-    function downloadCloudJob(api, jobId, expectedBytes) {
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', `${api}/jobs/${encodeURIComponent(jobId)}/download`, true);
-        xhr.responseType = 'blob';
-
-        xhr.onprogress = (e) => {
-          const total = e.lengthComputable ? e.total : (expectedBytes || 0);
-          if (total > 0) {
-            const frac = Math.min(1, e.loaded / total);
-            setProgress(85 + frac * 14, t('st_cloud_down'), `${formatMB(e.loaded)} / ${formatMB(total)}`);
-          } else {
-            setProgress(90, t('st_cloud_down'), `${formatMB(e.loaded)}`);
-          }
-        };
-
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            setProgress(100, t('st_done'), '');
-            resolve(xhr.response);
-          } else {
-            reject(new Error('Cloud download error: HTTP ' + xhr.status));
-          }
-        };
-
-        xhr.onerror = () => reject(new Error('Cloud download connection failed'));
-        xhr.send();
-      });
-    }
-
-    function runCloudOptimizationLegacy(api) {
-      return new Promise((resolve, reject) => {
-        const form = buildCloudFormData();
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `${api}/optimize`, true);
-        xhr.responseType = 'blob';
-
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const pct = (e.loaded / e.total) * 55;
-            setProgress(pct, t('st_cloud_up'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
-          }
-        };
-
-        xhr.upload.onload = () => {
-          setProgress(65, t('st_cloud_proc'), t('st_encoding_hint'));
-        };
-
-        xhr.onprogress = (e) => {
-          if (e.lengthComputable && e.total > 0) {
-            const frac = Math.min(1, e.loaded / e.total);
-            setProgress(70 + frac * 29, t('st_cloud_down'), `${formatMB(e.loaded)} / ${formatMB(e.total)}`);
-          }
-        };
-
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            setProgress(100, t('st_done'), '');
-            resolve(xhr.response);
-          } else {
-            reject(new Error('Cloud API error: ' + xhr.status));
-          }
-        };
-
-        xhr.onerror = () => reject(new Error('Cloud connection failed'));
-        xhr.send(form);
-      });
-    }
-
-    async function runCloudOptimization() {
-      const api = ZENITH_CONFIG.CLOUD_API_URL.trim().replace(/\/+$/, '');
-      if (!cloudSupportsAsync) {
-        return runCloudOptimizationLegacy(api);
+      if(fxIdx !== -1){
+        const scrollExpr = acOpts.particles === "dust"
+          ? "scroll=v=-0.0018:h=0.0004"
+          : "scroll=v=0.024:h=-0.0035";
+        const opacity = acOpts.particles === "dust" ? "0.78" : "0.52";
+        chains.push(
+          `[${fxIdx}:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},${scrollExpr},setsar=1,format=yuv420p[fx];` +
+          `[${cur}][fx]blend=all_mode=screen:all_opacity=${opacity}:shortest=1[vfx]`
+        );
+        cur = "vfx";
       }
 
-      const form = buildCloudFormData();
-      appendLog('Uploading to Turbo Cloud (Async Live Mode)...');
-      const jobId = await uploadCloudJob(api, form);
-      setProgress(26, t('st_cloud_queue'), t('st_encoding_hint'));
-      appendLog(`Job #${jobId} started on Turbo Cloud`);
-
-      let pollFailures = 0;
-      let expectedBytes = 0;
-
-      while (true) {
-        await new Promise((r) => setTimeout(r, 1200));
-        let data;
-        try {
-          const res = await fetch(`${api}/jobs/${encodeURIComponent(jobId)}`, { cache: 'no-store' });
-          if (res.status === 404) {
-            throw new Error('Job expired or server restarted during encoding.');
-          }
-          if (!res.ok) {
-            throw new Error('Status poll HTTP ' + res.status);
-          }
-          data = await res.json();
-          pollFailures = 0;
-        } catch (err) {
-          pollFailures += 1;
-          appendLog(`Network retry (${pollFailures}/6)...`);
-          if (pollFailures >= 6) {
-            throw err;
-          }
-          continue;
-        }
-
-        if (data.status === 'error') {
-          throw new Error(data.error || 'Server encoding failed');
-        }
-
-        if (data.status === 'done') {
-          expectedBytes = data.output_size || 0;
-          setProgress(85, t('st_cloud_down'), expectedBytes ? formatMB(expectedBytes) : '');
-          appendLog(`Encoding 100% done (${expectedBytes ? formatMB(expectedBytes) : 'ready'}). Downloading...`);
-          break;
-        }
-
-        const encPct = Math.max(0, Math.min(99, Number(data.progress) || 0));
-        const uiPct = 25 + encPct * 0.60;
-        const statusLabel = data.status === 'queued'
-          ? t('st_cloud_queue')
-          : `${t('st_cloud_proc')} (${encPct}%)`;
-        setProgress(uiPct, statusLabel, t('st_encoding_hint'));
-        if (data.detail) {
-          appendLog(`Job #${jobId} • ${encPct}% • ${data.detail}`);
-        }
+      if(titleIdx !== -1){
+        const tInStart = dur >= 12 ? 1.0 : +(dur * 0.08).toFixed(2);
+        const tInDur   = dur >= 12 ? 1.4 : +(dur * 0.16).toFixed(2);
+        const tOutStart = dur >= 12 ? 7.6 : +(dur * 0.70).toFixed(2);
+        const tOutDur   = dur >= 12 ? 1.6 : +(dur * 0.20).toFixed(2);
+        chains.push(
+          `[${titleIdx}:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},format=rgba,` +
+          `fade=t=in:st=${tInStart}:d=${tInDur}:alpha=1,` +
+          `fade=t=out:st=${tOutStart}:d=${tOutDur}:alpha=1[tf];` +
+          `[${cur}][tf]overlay=0:0:shortest=1,format=yuv420p[vout]`
+        );
+        cur = "vout";
       }
 
-      return downloadCloudJob(api, jobId, expectedBytes);
+      args.push(
+        "-filter_complex", chains.join(";"),
+        "-map", `[${cur}]`, "-map", "1:a:0",
+        "-t", dur.toFixed(2),
+        "-c:v", "libx264", "-preset", "ultrafast",
+        ...(hasMotion || hasParticles ? [] : ["-tune", "stillimage"]),
+        "-crf", "21", "-pix_fmt", "yuv420p",
+        ...audioArgs,
+        "-movflags", "+faststart", outName
+      );
     }
 
-    function showResult(blob, elapsedSec) {
-      if (lastOutputUrl) URL.revokeObjectURL(lastOutputUrl);
-      lastOutputUrl = URL.createObjectURL(blob);
+    setProg("Creating Music Video MP4…", 28, `${w}×${h} • ${acOpts.ratio}`);
+    let lastLog = "";
+    activeProgressCb = (progress, time)=>{
+      let ratio = Number(progress || 0);
+      if((!ratio || ratio < 0) && dur > 0 && time > 0){
+        ratio = (time / 1_000_000) / dur;
+      }
+      ratio = Math.max(0, Math.min(0.99, ratio));
+      const bar = 28 + ratio * 70;
+      setProg(`Rendering (${Math.round(ratio * 100)}%)…`, bar, lastLog || `${w}×${h} • ${acOpts.ratio}`);
+    };
+    activeLogCb = msg=>{
+      if(msg && (msg.includes("frame=") || msg.includes("speed="))) lastLog = msg.trim().slice(0, 90);
+    };
 
-      const baseName = selectedFile.name.replace(/\.[^.]+$/, '');
-      const dlName = `ZenithOptix_${baseName}.mp4`;
+    const exitCode = await ff.exec(args);
+    if(exitCode !== 0) throw new Error(`FFmpeg exited with code ${exitCode}. ${lastLog}`);
 
-      document.getElementById('resBefore').textContent = formatMB(selectedFile.size);
-      document.getElementById('resAfter').textContent = formatMB(blob.size);
-      const diffPct = (((blob.size - selectedFile.size) / selectedFile.size) * 100).toFixed(0);
-      document.getElementById('resSaved').textContent = (diffPct > 0 ? '+' : '') + diffPct + '%';
-      document.getElementById('resTimeBadge').textContent = `${elapsedSec}s`;
+    setProg("Finalizing MP4…", 99, "Preparing download…");
+    const outData = await ff.readFile(outName);
+    const blob = new Blob([outData.buffer], { type: "video/mp4" });
+    if(acPrevBlob) URL.revokeObjectURL(acPrevBlob);
+    acPrevBlob = URL.createObjectURL(blob);
 
-      const preview = document.getElementById('resultPreview');
-      preview.src = lastOutputUrl;
-
-      const dl = document.getElementById('downloadLink');
-      dl.href = lastOutputUrl;
-      dl.download = dlName;
-
-      document.getElementById('resultBox').classList.add('show');
-      document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const ratioTag = acOpts.ratio === "16:9" ? "16x9" : "9x16";
+    const dlName = `ZenithOptix_${getStem(acAudioFile.name, "music")}_${ratioTag}.mp4`;
+    $("acPreview").src = acPrevBlob;
+    $("acDownload").href = acPrevBlob;
+    $("acDownload").download = dlName;
+    $("acDownload").textContent = `⬇ Download Music MP4 (${fmtSize(blob.size)})`;
+    setProg("Completed!", 100, `${dlName} • ${fmtSize(blob.size)}`);
+    $("acResult").hidden = false;
+  }catch(err){
+    if(ffmpegBusy){
+      $("acError").textContent = "⚠️ " + (err.message || err);
+      $("acError").hidden = false;
     }
+  }finally{
+    activeProgressCb = null;
+    activeLogCb = null;
+    if(ff && ffmpegLoaded){
+      for(const f of tempFiles) await safeDelete(ff, f);
+    }
+    ffmpegBusy = false;
+    $("acCancelBtn").hidden = true;
+    updateAcReady();
+    btn.textContent = I18N[lang].acRender;
+  }
+});
 
-    setLang(currentLang);
-    checkCloudEngine();
-  </script>
+$("year").textContent = new Date().getFullYear();
+applyLang(lang);
+</script>
 </body>
 </html>
