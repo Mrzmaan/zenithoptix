@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zenith Optix">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <title>Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio</title>
 <meta name="description" content="100% free, private in-browser video optimizer and Audio + Cover to MP4 studio. Export 1080p/2K/4K MP4 or turn MP3/WAV + cover art into 9:16 or 16:9 music videos.">
 <meta property="og:title" content="Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio">
@@ -90,6 +96,37 @@ body::after{
   -webkit-mask-composite:xor;mask-composite:exclude;
 }
 
+/* ---------- Top Chrome PWA Install Bar ---------- */
+.pwa-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding:10px 12px;border-radius:16px;
+}
+.pwa-left{display:flex;align-items:center;gap:10px;min-width:0}
+.pwa-ico{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  border:1px solid var(--border);object-fit:cover;background:var(--bg-1);
+}
+.pwa-info{min-width:0}
+.pwa-info strong{display:block;font-size:.86rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-info small{display:block;color:var(--text-2);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn-install{
+  border:0;padding:8px 14px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:.78rem;font-weight:700;color:#fff;
+  background:var(--grad-brand);white-space:nowrap;
+  box-shadow:0 4px 16px -6px rgba(37,244,238,.55);
+}
+.btn-install:active{transform:scale(.96)}
+.pwa-close{
+  border:1px solid var(--border);background:transparent;color:var(--text-3);
+  width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:.82rem;
+  display:grid;place-items:center;
+}
+.pwa-tip{
+  margin-top:8px;padding:10px 13px;border-radius:12px;font-size:.8rem;
+  background:rgba(37,244,238,.08);border:1px solid rgba(37,244,238,.28);color:var(--text-1);
+}
+
 /* ---------- Hero ---------- */
 .hero{text-align:center;padding:38px 0 18px}
 .badge{
@@ -116,8 +153,7 @@ h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;li
   padding:6px 14px;border-radius:999px;font-size:.76rem;font-family:var(--font-mono);
   background:var(--bg-1);border:1px solid var(--border);color:var(--text-2);
 }
-.engine-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-.engine-dot.mt{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.engine-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 
 /* ---------- Studio Mode Switcher ---------- */
 .mode-tabs{
@@ -219,7 +255,7 @@ h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;li
 .progress-top{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:8px}
 .progress-top b{font-family:var(--font-mono);color:var(--cyan)}
 .progress-track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.progress-fill{height:100%;width:0%;background:var(--grad-brand);border-radius:999px;transition:width .25s ease}
+.progress-fill{height:100%;width:0%;background:var(--grad-brand);border-radius:999px;transition:width .2s ease}
 .progress-detail{margin-top:8px;font-family:var(--font-mono);font-size:.73rem;color:var(--text-3);word-break:break-word}
 .error-msg{
   margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.85rem;
@@ -302,6 +338,22 @@ footer a{color:var(--text-2);text-decoration:none}
     </div>
   </header>
 
+  <!-- Chrome PWA App Install Bar (Top) -->
+  <div class="pwa-bar glass" id="pwaBar" hidden>
+    <div class="pwa-left">
+      <img class="pwa-ico" src="/icon-192.png" alt="Zenith Optix" onerror="this.style.display='none'">
+      <div class="pwa-info">
+        <strong data-i18n="pwaTitle"></strong>
+        <small data-i18n="pwaSub"></small>
+      </div>
+    </div>
+    <div class="pwa-actions">
+      <button class="btn-install" id="pwaInstallBtn" type="button" data-i18n="pwaBtn"></button>
+      <button class="pwa-close" id="pwaCloseBtn" type="button" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="pwa-tip" id="pwaTip" hidden></div>
+
   <!-- Hero -->
   <section class="hero">
     <span class="badge"><span class="dot"></span><span data-i18n="badge"></span></span>
@@ -315,7 +367,7 @@ footer a{color:var(--text-2);text-decoration:none}
     <div>
       <span class="engine-bar">
         <span class="engine-dot" id="engineDot"></span>
-        <span id="engineText">Browser FFmpeg Engine Ready</span>
+        <span id="engineText">GPU Canvas + FFmpeg v3.3 App Ready</span>
       </span>
     </div>
   </section>
@@ -354,9 +406,9 @@ footer a{color:var(--text-2);text-decoration:none}
         <span class="tag">H.264 / AAC</span>
       </div>
       <div class="presets" role="group">
-        <button class="preset" data-preset="1080" aria-pressed="true"><b>1080p</b><small>60 FPS</small></button>
-        <button class="preset" data-preset="2k" aria-pressed="false"><b>2K</b><small>60 FPS</small></button>
-        <button class="preset" data-preset="4k" aria-pressed="false"><b>4K</b><small>120 FPS</small></button>
+        <button class="preset" data-preset="1080" aria-pressed="true"><b>1080p</b><small>Auto FPS • Fast</small></button>
+        <button class="preset" data-preset="2k" aria-pressed="false"><b>2K</b><small>1440p HD</small></button>
+        <button class="preset" data-preset="4k" aria-pressed="false"><b>4K</b><small>2160p Ultra</small></button>
       </div>
       <div class="toggles">
         <label class="toggle-chip"><input type="checkbox" id="optClarity"><span data-i18n="clarity"></span></label>
@@ -429,7 +481,7 @@ footer a{color:var(--text-2);text-decoration:none}
       <!-- Visual Motion (Optional) -->
       <span class="section-label" data-i18n="lblMotion"></span>
       <div class="presets presets--2" role="group">
-        <button class="preset" data-ac-motion="none" aria-pressed="true"><b data-i18n="motStatic"></b><small>Fastest Render</small></button>
+        <button class="preset" data-ac-motion="none" aria-pressed="true"><b data-i18n="motStatic"></b><small>Instant Render</small></button>
         <button class="preset" data-ac-motion="subtle" aria-pressed="false"><b data-i18n="motSubtle"></b><small>Slow Cinematic Zoom</small></button>
       </div>
 
@@ -476,7 +528,7 @@ footer a{color:var(--text-2);text-decoration:none}
     <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
   </section>
 
-  <!-- Community / Support (No Donation, Social Follow Only) -->
+  <!-- Community / Support -->
   <section class="card glass community">
     <strong data-i18n="comTitle"></strong>
     <p data-i18n="comText"></p>
@@ -532,14 +584,16 @@ const I18N = {
     lblIntro:"Intro Fade Title (Optional)", acRender:"Create Music Video MP4",
     s3title:"Upload Guide & FAQ",
     q1:"Is my video or song uploaded to any server?",
-    a1:"No. Everything runs locally inside your browser using FFmpeg WebAssembly. Your files never leave your device and there are zero server timeouts.",
+    a1:"No. Everything runs locally inside your browser using GPU Canvas and FFmpeg WebAssembly. Your files never leave your device.",
     q2:"Why does TikTok or YouTube compress videos?",
     a2:"Social platforms re-encode uploads. Exporting clean H.264 MP4 with high-bitrate 48kHz AAC audio keeps visuals sharp and music clear.",
     q3:"Is it really free forever?", a3:"Yes. No login, no watermark, and no hidden fees—100% free for creators.",
     comTitle:"💙 Support by following",
     comText:"No money needed. Follow or join to get music releases, updates, and new free tools.",
     ytSub:"Music & Videos", fbSub:"Page Updates", webSub:"Official Site", botSub:"Telegram Bot",
-    footer:"Made for creators", nav1:"Optimizer", nav2:"Audio→MP4", nav3:"Guide"
+    footer:"Made for creators", nav1:"Optimizer", nav2:"Audio→MP4", nav3:"Guide",
+    pwaTitle:"Install Zenith Optix App", pwaSub:"Chrome Web App • Instant & Safe", pwaBtn:"⬇ Install",
+    pwaManual:"Tap Chrome menu (⋮) at top-right → Install app / Add to Home screen.", pwaInstalled:"✅ Zenith Optix App installed!"
   },
   bn:{
     badge:"১০০% চিরকাল ফ্রি • নো ওয়াটারমার্ক • ১০০% প্রাইভেট",
@@ -563,14 +617,16 @@ const I18N = {
     lblIntro:"ইন্ট্রো টাইটেল (অপশনাল)", acRender:"মিউজিক ভিডিও MP4 বানান",
     s3title:"আপলোড গাইড ও প্রশ্নোত্তর",
     q1:"আমার ভিডিও বা গান কি কোনো সার্ভারে আপলোড হয়?",
-    a1:"না। সবকিছু সরাসরি আপনার ব্রাউজারে FFmpeg WebAssembly দিয়ে প্রসেস হয়। আপনার ফাইল কখনোই ডিভাইসের বাইরে যায় না, তাই কোনো সার্ভার এরর বা টাইমআউট নেই।",
+    a1:"না। সবকিছু সরাসরি আপনার ডিভাইসের ব্রাউজারে GPU Canvas ও FFmpeg WebAssembly দিয়ে প্রসেস হয়। আপনার ফাইল কখনোই ডিভাইসের বাইরে যায় না।",
     q2:"টিকটক বা ইউটিউব কেন কোয়ালিটি কমিয়ে দেয়?",
     a2:"প্ল্যাটফর্মগুলো ভিডিও আবার কমপ্রেস করে। পরিষ্কার H.264 MP4 ও হাই-বিটরেট 48kHz AAC সাউন্ড দিলে কোয়ালিটি ও গান একদম ঝকঝকে থাকে।",
     q3:"সত্যিই কি চিরকাল ফ্রি?", a3:"হ্যাঁ। কোনো লগইন, ওয়াটারমার্ক বা লুকানো চার্জ নেই—ক্রিয়েটরদের জন্য ১০০% ফ্রি।",
     comTitle:"💙 ফলো করে সাপোর্ট করুন",
     comText:"কোনো টাকা লাগবে না। নতুন গান, আপডেট ও ফ্রি টুল পেতে ফলো বা বটে জয়েন করুন।",
     ytSub:"মিউজিক ও ভিডিও", fbSub:"পেজ আপডেট", webSub:"অফিশিয়াল সাইট", botSub:"টেলিগ্রাম বট",
-    footer:"ক্রিয়েটরদের জন্য তৈরি", nav1:"অপটিমাইজার", nav2:"গান→MP4", nav3:"গাইড"
+    footer:"ক্রিয়েটরদের জন্য তৈরি", nav1:"অপটিমাইজার", nav2:"গান→MP4", nav3:"গাইড",
+    pwaTitle:"Zenith Optix অ্যাপ ইনস্টল করুন", pwaSub:"Chrome অ্যাপ • কোনো ওয়ার্নিং ছাড়াই", pwaBtn:"⬇ ইনস্টল",
+    pwaManual:"উপরে Chrome মেনু (⋮) ট্যাপ করে Install app বা Add to Home screen চাপুন।", pwaInstalled:"✅ Zenith Optix অ্যাপ ইনস্টল হয়ে গেছে!"
   },
   hi:{
     badge:"100% हमेशा मुफ़्त • कोई वॉटरमार्क नहीं • 100% प्राइवेट",
@@ -594,14 +650,16 @@ const I18N = {
     lblIntro:"इंट्रो टाइटल (वैकल्पिक)", acRender:"म्यूज़िक वीडियो MP4 बनाएँ",
     s3title:"अपलोड गाइड और सवाल-जवाब",
     q1:"क्या मेरी फ़ाइल किसी सर्वर पर अपलोड होती है?",
-    a1:"नहीं। सब कुछ आपके ब्राउज़र में FFmpeg WebAssembly से चलता है। आपकी फ़ाइल कभी डिवाइस से बाहर नहीं जाती।",
+    a1:"नहीं। सब कुछ आपके ब्राउज़र में GPU Canvas और FFmpeg WebAssembly से चलता है। आपकी फ़ाइल कभी डिवाइस से बाहर नहीं जाती।",
     q2:"टिकटॉक या यूट्यूब क्वालिटी क्यों कम करते हैं?",
     a2:"प्लेटफ़ॉर्म वीडियो दोबारा कंप्रेस करते हैं। साफ़ H.264 MP4 और हाई-बिटरेट 48kHz AAC ऑडियो से क्वालिटी बनी रहती है।",
     q3:"क्या यह हमेशा मुफ़्त है?", a3:"हाँ। कोई लॉगिन, वॉटरमार्क या छुपा शुल्क नहीं।",
     comTitle:"💙 फ़ॉलो करके सपोर्ट करें",
     comText:"पैसे की ज़रूरत नहीं। नए गाने, अपडेट और मुफ़्त टूल के लिए फ़ॉलो या बॉट जॉइन करें।",
     ytSub:"म्यूज़िक और वीडियो", fbSub:"पेज अपडेट", webSub:"ऑफ़िशियल साइट", botSub:"टेलीग्राम बॉट",
-    footer:"क्रिएटर्स के लिए बनाया गया", nav1:"ऑप्टिमाइज़र", nav2:"ऑडियो→MP4", nav3:"गाइड"
+    footer:"क्रिएटर्स के लिए बनाया गया", nav1:"ऑप्टिमाइज़र", nav2:"ऑडियो→MP4", nav3:"गाइड",
+    pwaTitle:"Zenith Optix ऐप इंस्टॉल करें", pwaSub:"Chrome वेब ऐप • सुरक्षित और तेज़", pwaBtn:"⬇ इंस्टॉल",
+    pwaManual:"ऊपर Chrome मेनू (⋮) टैप करें → Install app / Add to Home screen चुनें।", pwaInstalled:"✅ Zenith Optix ऐप इंस्टॉल हो गया!"
   },
   pt:{
     badge:"100% Grátis para sempre • Sem marca d'água • 100% Privado",
@@ -625,14 +683,16 @@ const I18N = {
     lblIntro:"Título de Entrada (Opcional)", acRender:"Criar Videoclipe MP4",
     s3title:"Guia de envio e dúvidas",
     q1:"Meus arquivos são enviados para algum servidor?",
-    a1:"Não. Tudo roda localmente no seu navegador com FFmpeg WebAssembly. Seus arquivos nunca saem do dispositivo.",
+    a1:"Não. Tudo roda localmente no seu navegador com GPU Canvas e FFmpeg WebAssembly. Seus arquivos nunca saem do dispositivo.",
     q2:"Por que o TikTok ou YouTube reduzem a qualidade?",
     a2:"As plataformas recomprimem os envios. Exportar H.264 limpo com áudio AAC 48kHz preserva imagem e som.",
     q3:"É realmente grátis para sempre?", a3:"Sim. Sem login, sem marca d'água e sem cobranças escondidas.",
     comTitle:"💙 Apoie seguindo",
     comText:"Não precisa de dinheiro. Siga ou entre no bot para receber lançamentos e novas ferramentas grátis.",
     ytSub:"Músicas e Vídeos", fbSub:"Novidades", webSub:"Site Oficial", botSub:"Bot Telegram",
-    footer:"Feito para criadores", nav1:"Otimizador", nav2:"Áudio→MP4", nav3:"Guia"
+    footer:"Feito para criadores", nav1:"Otimizador", nav2:"Áudio→MP4", nav3:"Guia",
+    pwaTitle:"Instalar App Zenith Optix", pwaSub:"App do Chrome • Rápido e Seguro", pwaBtn:"⬇ Instalar",
+    pwaManual:"Toque no menu do Chrome (⋮) → Instalar aplicativo / Adicionar à tela inicial.", pwaInstalled:"✅ App Zenith Optix instalado!"
   }
 };
 
@@ -674,18 +734,11 @@ $("navVideo").addEventListener("click", e=>{ e.preventDefault(); switchMode("vid
 $("navAudio").addEventListener("click", e=>{ e.preventDefault(); switchMode("audio"); $("panelAudio").scrollIntoView({behavior:"smooth"}); });
 $("navGuide").addEventListener("click", ()=>{ $("navVideo").classList.remove("active"); $("navAudio").classList.remove("active"); $("navGuide").classList.add("active"); });
 
-/* ---------- Engine Capability Badge ---------- */
-if(window.crossOriginIsolated){
-  $("engineDot").classList.add("mt");
-  $("engineText").textContent = "Multi-Thread FFmpeg Turbo Ready";
-}else{
-  $("engineText").textContent = "Local FFmpeg Engine Ready (Zero-Server)";
-}
-
 /* ---------- Shared Helpers ---------- */
 const fmtSize = b => b > 1e9 ? (b/1e9).toFixed(2)+" GB" : (b/1e6).toFixed(2)+" MB";
 const fmtDur  = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
 const gcd = (a,b) => b ? gcd(b, a%b) : a;
+const yieldUI = () => new Promise(r=>setTimeout(r, 0));
 
 function getExt(name, fallback){
   const m = (name || "").toLowerCase().match(/(\.[a-z0-9]{2,5})$/);
@@ -694,8 +747,13 @@ function getExt(name, fallback){
 function getStem(name, fallback){
   return (name || fallback).replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9_\-]/g, "_").slice(0, 48) || fallback;
 }
+function parseLogTimeSec(msg){
+  const m = msg && msg.match(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  if(!m) return null;
+  return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
+}
 
-/* ---------- Bulletproof In-Browser FFmpeg.wasm Loader ---------- */
+/* ---------- Rock-Solid Mobile-Safe FFmpeg.wasm Loader (No Android pthread deadlock) ---------- */
 const CDN_BASES = [
   "https://cdn.jsdelivr.net/npm",
   "https://unpkg.com",
@@ -704,6 +762,7 @@ const CDN_BASES = [
 let ffmpegInstance = null;
 let ffmpegLoaded = false;
 let ffmpegBusy = false;
+let cancelRequested = false;
 let activeProgressCb = null;
 let activeLogCb = null;
 
@@ -737,7 +796,7 @@ async function ensureFFmpeg(onStatus){
   if(ffmpegLoaded && ffmpegInstance) return ffmpegInstance;
 
   if(!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg){
-    onStatus("Downloading FFmpeg Engine (~30 MB, cached once)…", 5);
+    onStatus("Downloading FFmpeg Engine (~30 MB, cached once)…", 4);
     let loadedScript = false;
     for(const base of CDN_BASES){
       try{
@@ -751,29 +810,21 @@ async function ensureFFmpeg(onStatus){
     }
   }
 
-  onStatus("Preparing FFmpeg Worker…", 10);
+  onStatus("Preparing FFmpeg Worker…", 8);
   const workerURL = await fetchBlobURL("@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js", "text/javascript");
 
-  const useMT = Boolean(window.crossOriginIsolated);
-  const attempts = [];
-  if(useMT){
-    attempts.push({ pkg: "@ffmpeg/core-mt@0.12.6", folder: "esm", mt: true });
-    attempts.push({ pkg: "@ffmpeg/core-mt@0.12.6", folder: "umd", mt: true });
-  }
-  attempts.push({ pkg: "@ffmpeg/core@0.12.6", folder: "esm", mt: false });
-  attempts.push({ pkg: "@ffmpeg/core@0.12.6", folder: "umd", mt: false });
+  // Always use single-thread UMD @ffmpeg/core first (1x download, zero Android pthread deadlock)
+  const attempts = [
+    { pkg: "@ffmpeg/core@0.12.6", folder: "umd" },
+    { pkg: "@ffmpeg/core@0.12.6", folder: "esm" },
+  ];
 
   let lastErr = null;
   for(const cfg of attempts){
     try{
-      onStatus(cfg.mt ? "Loading Multi-Thread FFmpeg Core…" : "Loading FFmpeg WebAssembly Core…", 16);
+      onStatus("Initializing FFmpeg Core…", 12);
       const coreURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.js`, "text/javascript");
       const wasmURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.wasm`, "application/wasm");
-      const loadOpts = { classWorkerURL: workerURL, coreURL, wasmURL };
-      if(cfg.mt){
-        loadOpts.workerURL = await fetchBlobURL(`${cfg.pkg}/dist/${cfg.folder}/ffmpeg-core.worker.js`, "text/javascript");
-      }
-
       const inst = new window.FFmpegWASM.FFmpeg();
       inst.on("progress", ({ progress, time })=>{
         if(activeProgressCb) activeProgressCb(progress, time);
@@ -781,12 +832,10 @@ async function ensureFFmpeg(onStatus){
       inst.on("log", ({ message })=>{
         if(activeLogCb) activeLogCb(message);
       });
-
-      await inst.load(loadOpts);
+      await inst.load({ classWorkerURL: workerURL, coreURL, wasmURL });
       ffmpegInstance = inst;
       ffmpegLoaded = true;
-      $("engineText").textContent = cfg.mt ? "Multi-Thread FFmpeg Active" : "Local FFmpeg Active";
-      if(cfg.mt) $("engineDot").classList.add("mt");
+      $("engineText").textContent = "GPU Canvas + FFmpeg v3.3 Active";
       return ffmpegInstance;
     }catch(err){
       lastErr = err;
@@ -796,6 +845,7 @@ async function ensureFFmpeg(onStatus){
 }
 
 function resetFFmpegAfterCancel(){
+  cancelRequested = true;
   try{ if(ffmpegInstance) ffmpegInstance.terminate(); }catch{}
   ffmpegInstance = null;
   ffmpegLoaded = false;
@@ -808,7 +858,7 @@ async function safeDelete(ff, name){
   try{ await ff.deleteFile(name); }catch{}
 }
 
-/* ---------- Canvas Studio Pre-Renderers (Fast GPU Cover, Particles & Multi-Script Title) ---------- */
+/* ---------- Hardware-Accelerated Canvas Frame Generator (Seamless Loop Engine) ---------- */
 function loadImageFromFile(file){
   return new Promise((resolve, reject)=>{
     const url = URL.createObjectURL(file);
@@ -819,17 +869,16 @@ function loadImageFromFile(file){
   });
 }
 
-function canvasToUint8Array(canvas, mime, quality){
+function canvasToJpegBytes(canvas, quality){
   return new Promise((resolve, reject)=>{
     canvas.toBlob(async blob=>{
-      if(!blob) return reject(new Error("Canvas export failed."));
+      if(!blob) return reject(new Error("Frame export failed."));
       resolve(new Uint8Array(await blob.arrayBuffer()));
-    }, mime, quality);
+    }, "image/jpeg", quality);
   });
 }
 
-async function renderCoverImage(file, w, h, fitMode){
-  const img = await loadImageFromFile(file);
+function buildBaseCoverCanvas(img, w, h, fitMode){
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const ctx = c.getContext("2d");
@@ -840,7 +889,6 @@ async function renderCoverImage(file, w, h, fitMode){
   const targetRatio = w / h;
 
   if(fitMode === "blur"){
-    // Blurred full-bleed background
     let bw, bh, bx, by;
     if(imgRatio > targetRatio){
       bh = h; bw = h * imgRatio; bx = (w - bw) / 2; by = 0;
@@ -848,11 +896,10 @@ async function renderCoverImage(file, w, h, fitMode){
       bw = w; bh = w / imgRatio; bx = 0; by = (h - bh) / 2;
     }
     ctx.save();
-    ctx.filter = "blur(36px) brightness(0.68) saturate(1.18)";
+    try{ ctx.filter = "blur(34px) brightness(0.65) saturate(1.18)"; }catch{}
     ctx.drawImage(img, bx - 40, by - 40, bw + 80, bh + 80);
     ctx.restore();
 
-    // Crisp centered foreground cover
     let fw, fh;
     if(imgRatio > targetRatio){
       fw = w; fh = w / imgRatio;
@@ -862,11 +909,10 @@ async function renderCoverImage(file, w, h, fitMode){
     const fx = (w - fw) / 2, fy = (h - fh) / 2;
     ctx.save();
     ctx.shadowColor = "rgba(0,0,0,0.65)";
-    ctx.shadowBlur = 45;
+    ctx.shadowBlur = 42;
     ctx.drawImage(img, fx, fy, fw, fh);
     ctx.restore();
   }else{
-    // Smart Crop fill
     let dw, dh, dx, dy;
     if(imgRatio > targetRatio){
       dh = h; dw = h * imgRatio; dx = (w - dw) / 2; dy = 0;
@@ -875,79 +921,29 @@ async function renderCoverImage(file, w, h, fitMode){
     }
     ctx.drawImage(img, dx, dy, dw, dh);
   }
-
-  return canvasToUint8Array(c, "image/jpeg", 0.94);
+  return c;
 }
 
-async function renderParticleTile(type, w, h){
-  const c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#000000";
-  ctx.fillRect(0, 0, w, h);
-
-  // Deterministic pseudo-random so particles look balanced
-  let seed = type === "dust" ? 1337 : 7331;
-  const rnd = ()=>{ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
-  if(type === "dust"){
-    const count = 95;
-    for(let i = 0; i < count; i++){
-      const x = rnd() * w;
-      const y = rnd() * h;
-      const r = 2 + rnd() * 9;
-      const alpha = 0.25 + rnd() * 0.65;
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2);
-      grad.addColorStop(0, `rgba(255, 240, 195, ${alpha})`);
-      grad.addColorStop(0.4, `rgba(255, 190, 80, ${alpha * 0.55})`);
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 2.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }else if(type === "rain"){
-    ctx.lineCap = "round";
-    const count = 160;
-    for(let i = 0; i < count; i++){
-      const x = rnd() * w;
-      const y = rnd() * h;
-      const len = 28 + rnd() * 58;
-      const alpha = 0.14 + rnd() * 0.34;
-      ctx.strokeStyle = `rgba(215, 232, 255, ${alpha})`;
-      ctx.lineWidth = 1 + rnd() * 1.4;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x - len * 0.14, y + len);
-      ctx.stroke();
-    }
-  }
-
-  return canvasToUint8Array(c, "image/png", 1.0);
-}
-
-async function renderIntroTitlePng(title, subtitle, w, h){
+async function buildTitleOverlayCanvas(title, subtitle, w, h){
   if(document.fonts && document.fonts.ready){
     try{ await document.fonts.ready; }catch{}
   }
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const ctx = c.getContext("2d");
-  ctx.clearRect(0, 0, w, h);
 
-  // Subtle dark center vignette strip behind text for readability
-  const vGrad = ctx.createLinearGradient(0, h * 0.30, 0, h * 0.70);
+  // Subtle translucent dark vignette behind text for readability
+  const vGrad = ctx.createLinearGradient(0, h * 0.28, 0, h * 0.72);
   vGrad.addColorStop(0, "rgba(0,0,0,0)");
-  vGrad.addColorStop(0.5, "rgba(0,0,0,0.42)");
+  vGrad.addColorStop(0.5, "rgba(0,0,0,0.46)");
   vGrad.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = vGrad;
-  ctx.fillRect(0, h * 0.30, w, h * 0.40);
+  ctx.fillRect(0, h * 0.28, w, h * 0.44);
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const fontStack = `"Sora","Anek Bangla","Hind",system-ui,sans-serif`;
   const maxWidth = w * 0.84;
-
   const baseY = subtitle ? h * 0.46 : h * 0.50;
 
   if(title){
@@ -958,7 +954,7 @@ async function renderIntroTitlePng(title, subtitle, w, h){
       ctx.font = `800 ${fontSize}px ${fontStack}`;
     }
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.85)";
+    ctx.shadowColor = "rgba(0,0,0,0.88)";
     ctx.shadowBlur = 24;
     ctx.shadowOffsetY = 6;
     ctx.fillStyle = "#ffffff";
@@ -970,16 +966,185 @@ async function renderIntroTitlePng(title, subtitle, w, h){
     const subSize = w >= 1920 ? 36 : 34;
     ctx.font = `600 ${subSize}px ${fontStack}`;
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.85)";
+    ctx.shadowColor = "rgba(0,0,0,0.88)";
     ctx.shadowBlur = 16;
     ctx.shadowOffsetY = 4;
-    ctx.fillStyle = "rgba(226, 232, 240, 0.94)";
+    ctx.fillStyle = "rgba(226, 232, 240, 0.95)";
     const subY = title ? baseY + (w >= 1920 ? 78 : 70) : h * 0.50;
     ctx.fillText(subtitle, w / 2, subY, maxWidth);
     ctx.restore();
   }
+  return c;
+}
 
-  return canvasToUint8Array(c, "image/png", 1.0);
+function createSeamlessParticles(type, w, h){
+  if(type === "none") return [];
+  let seed = type === "dust" ? 1337 : 7331;
+  const rnd = ()=>{ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const list = [];
+
+  if(type === "dust"){
+    for(let i = 0; i < 65; i++){
+      list.push({
+        x0: rnd() * w,
+        y0: rnd() * h,
+        r: 2.2 + rnd() * 6.5,
+        speedY: rnd() < 0.65 ? 1 : 2, // exact integer loops per cycle
+        swayAmp: 12 + rnd() * 24,
+        twinkle: rnd() < 0.5 ? 1 : 2,
+        phase: rnd() * Math.PI * 2,
+        alpha: 0.30 + rnd() * 0.60,
+      });
+    }
+  }else if(type === "rain"){
+    for(let i = 0; i < 110; i++){
+      list.push({
+        x0: rnd() * w,
+        y0: rnd() * h,
+        len: 30 + rnd() * 52,
+        width: 1.1 + rnd() * 1.4,
+        speedY: 3 + Math.floor(rnd() * 3), // 3, 4, or 5 exact vertical wraps per cycle
+        speedX: 1,                          // 1 exact horizontal wrap per cycle
+        alpha: 0.16 + rnd() * 0.30,
+      });
+    }
+  }
+  return list;
+}
+
+function drawParticlesOnCtx(ctx, type, particles, w, h, normT){
+  if(!particles.length) return;
+  const twoPi = Math.PI * 2;
+  ctx.save();
+  if(type === "dust"){
+    ctx.globalCompositeOperation = "screen";
+    for(const p of particles){
+      const y = ((p.y0 - normT * h * p.speedY) % h + h) % h;
+      const x = ((p.x0 + Math.sin(twoPi * normT + p.phase) * p.swayAmp) % w + w) % w;
+      const a = p.alpha * (0.55 + 0.45 * Math.sin(twoPi * normT * p.twinkle + p.phase));
+      const rad = p.r * 2.2;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, `rgba(255, 242, 198, ${a.toFixed(3)})`);
+      g.addColorStop(0.45, `rgba(255, 185, 72, ${(a * 0.55).toFixed(3)})`);
+      g.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, twoPi);
+      ctx.fill();
+    }
+  }else if(type === "rain"){
+    ctx.lineCap = "round";
+    for(const p of particles){
+      const y = ((p.y0 + normT * h * p.speedY) % h + h) % h;
+      const x = ((p.x0 - normT * w * p.speedX) % w + w) % w;
+      ctx.strokeStyle = `rgba(218, 236, 255, ${p.alpha.toFixed(3)})`;
+      ctx.lineWidth = p.width;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - p.len * 0.15, y + p.len);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+async function encodeCanvasClip({
+  ff, baseCanvas, titleCanvas, particles, particleType,
+  hasMotion, withTitleFade, loopSec, fps, w, h, outClipName,
+  onStageProgress
+}){
+  const totalFrames = Math.max(1, Math.round(loopSec * fps));
+  const frameCanvas = document.createElement("canvas");
+  frameCanvas.width = w; frameCanvas.height = h;
+  const ctx = frameCanvas.getContext("2d");
+
+  const written = [];
+  try{
+    for(let i = 0; i < totalFrames; i++){
+      if(cancelRequested) throw new Error("Cancelled");
+      const normT = i / totalFrames; // [0, 1) -> loops seamlessly back to 0!
+      const tSec = i / fps;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if(hasMotion){
+        const zoom = 1 + 0.055 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * normT));
+        const sw = w / zoom, sh = h / zoom;
+        const sx = (w - sw) / 2, sy = (h - sh) / 2;
+        ctx.drawImage(baseCanvas, sx, sy, sw, sh, 0, 0, w, h);
+      }else{
+        ctx.drawImage(baseCanvas, 0, 0, w, h);
+      }
+
+      if(particles.length){
+        drawParticlesOnCtx(ctx, particleType, particles, w, h, normT);
+      }
+
+      if(withTitleFade && titleCanvas){
+        let alpha = 0;
+        const t0 = 0.6, t1 = 1.9, t2 = loopSec - 1.8, t3 = loopSec - 0.4;
+        if(tSec >= t0 && tSec < t1) alpha = (tSec - t0) / (t1 - t0);
+        else if(tSec >= t1 && tSec <= t2) alpha = 1;
+        else if(tSec > t2 && tSec < t3) alpha = (t3 - tSec) / (t3 - t2);
+        if(alpha > 0.01){
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          ctx.drawImage(titleCanvas, 0, 0, w, h);
+          ctx.restore();
+        }
+      }
+
+      const fname = `cf_${String(i).padStart(4, "0")}.jpg`;
+      const jpgBytes = await canvasToJpegBytes(frameCanvas, 0.88);
+      await ff.writeFile(fname, jpgBytes);
+      written.push(fname);
+
+      if(i % 4 === 0 || i === totalFrames - 1){
+        onStageProgress("draw", (i + 1) / totalFrames, `Frame ${i + 1}/${totalFrames}`);
+        await yieldUI();
+      }
+    }
+
+    // Encode those frames into a fast H.264 clip with fixed timescale for glitch-free concat
+    let lastLog = "";
+    activeProgressCb = (p, time)=>{
+      let r = Number(p || 0);
+      if((!r || r < 0) && time > 0) r = (time / 1_000_000) / loopSec;
+      r = Math.max(0, Math.min(0.99, r));
+      onStageProgress("encode", r, lastLog || `${w}×${h} • ${fps} FPS`);
+    };
+    activeLogCb = msg=>{
+      const sec = parseLogTimeSec(msg);
+      if(sec !== null && loopSec > 0){
+        const r = Math.max(0, Math.min(0.99, sec / loopSec));
+        onStageProgress("encode", r, msg.trim().slice(0, 75));
+      }
+      if(msg && (msg.includes("frame=") || msg.includes("speed="))) lastLog = msg.trim().slice(0, 75);
+    };
+
+    const code = await ff.exec([
+      "-y",
+      "-framerate", String(fps),
+      "-i", "cf_%04d.jpg",
+      "-c:v", "libx264",
+      "-preset", "ultrafast",
+      "-crf", "21",
+      "-pix_fmt", "yuv420p",
+      "-profile:v", "high",
+      "-level", "4.2",
+      "-g", String(fps * 2),
+      "-r", String(fps),
+      "-video_track_timescale", "15360",
+      outClipName,
+    ]);
+    activeProgressCb = null;
+    activeLogCb = null;
+    if(code !== 0) throw new Error(`Clip encode failed (code ${code}). ${lastLog}`);
+  }finally{
+    activeProgressCb = null;
+    activeLogCb = null;
+    for(const f of written) await safeDelete(ff, f);
+  }
 }
 
 async function probeAudioDuration(file){
@@ -1058,6 +1223,7 @@ $("vCancelBtn").addEventListener("click", ()=>{
 $("encodeBtn").addEventListener("click", async ()=>{
   if(!currentVideoFile || ffmpegBusy) return;
   ffmpegBusy = true;
+  cancelRequested = false;
   const btn = $("encodeBtn");
   btn.disabled = true;
   btn.textContent = I18N[lang].encoding;
@@ -1081,19 +1247,19 @@ $("encodeBtn").addEventListener("click", async ()=>{
   try{
     ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
 
-    setProg("Reading video into memory…", 20, currentVideoFile.name);
+    setProg("Reading video into memory…", 16, currentVideoFile.name);
     const vidBytes = new Uint8Array(await currentVideoFile.arrayBuffer());
     await ff.writeFile(inName, vidBytes);
 
-    let w = 1080, h = 1920, fps = "60", crf = "20", mr = "15M", bs = "30M", lvl = "4.2";
+    let w = 1080, h = 1920, crf = "20", mr = "15M", bs = "30M", lvl = "4.2";
     if(videoPreset === "2k"){
-      w = 1440; h = 2560; fps = "60"; crf = "19"; mr = "25M"; bs = "50M"; lvl = "5.1";
+      w = 1440; h = 2560; crf = "19"; mr = "25M"; bs = "50M"; lvl = "5.1";
     }else if(videoPreset === "4k"){
-      w = 2160; h = 3840; fps = "120"; crf = "18"; mr = "45M"; bs = "90M"; lvl = "6.0";
+      w = 2160; h = 3840; crf = "18"; mr = "45M"; bs = "90M"; lvl = "5.2";
     }
 
     const filters = [
-      `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=bicubic,crop=${w}:${h},setsar=1`
+      `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${w}:${h},setsar=1`
     ];
     if($("optClarity").checked){
       filters.push("unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.04:saturation=1.05");
@@ -1103,7 +1269,6 @@ $("encodeBtn").addEventListener("click", async ()=>{
       "-y", "-i", inName,
       "-map_metadata", "-1",
       "-vf", filters.join(","),
-      "-r", fps,
       "-c:v", "libx264",
       "-preset", "ultrafast",
       "-crf", crf,
@@ -1118,19 +1283,24 @@ $("encodeBtn").addEventListener("click", async ()=>{
     }
     args.push("-movflags", "+faststart", outName);
 
-    setProg("Encoding MP4…", 22, `${w}×${h} • ${fps} FPS • H.264`);
+    setProg("Encoding MP4…", 20, `${w}×${h} • Native FPS • H.264`);
     let lastLog = "";
+    const updateEncProg = ratio=>{
+      const r = Math.max(0, Math.min(0.99, ratio));
+      setProg(`Encoding (${Math.round(r * 100)}%)…`, 20 + r * 77, lastLog || `${w}×${h} • H.264`);
+    };
     activeProgressCb = (progress, time)=>{
-      let ratio = Number(progress || 0);
-      if((!ratio || ratio < 0) && currentVideoDur > 0 && time > 0){
-        ratio = (time / 1_000_000) / currentVideoDur;
-      }
-      ratio = Math.max(0, Math.min(0.99, ratio));
-      const bar = 22 + ratio * 75;
-      setProg(`Encoding (${Math.round(ratio * 100)}%)…`, bar, lastLog || `${w}×${h} • ${fps} FPS`);
+      let r = Number(progress || 0);
+      if((!r || r < 0) && currentVideoDur > 0 && time > 0) r = (time / 1_000_000) / currentVideoDur;
+      if(r > 0) updateEncProg(r);
     };
     activeLogCb = msg=>{
-      if(msg && (msg.includes("frame=") || msg.includes("speed="))) lastLog = msg.trim().slice(0, 90);
+      if(msg && (msg.includes("frame=") || msg.includes("speed=") || msg.includes("time="))){
+        lastLog = msg.trim().slice(0, 85);
+        $("vProgressDetail").textContent = lastLog;
+      }
+      const sec = parseLogTimeSec(msg);
+      if(sec !== null && currentVideoDur > 0) updateEncProg(sec / currentVideoDur);
     };
 
     const exitCode = await ff.exec(args);
@@ -1150,7 +1320,7 @@ $("encodeBtn").addEventListener("click", async ()=>{
     setProg("Completed!", 100, `${dlName} • ${fmtSize(blob.size)}`);
     $("vResult").hidden = false;
   }catch(err){
-    if(ffmpegBusy){
+    if(!cancelRequested){
       $("vError").textContent = "⚠️ " + (err.message || err);
       $("vError").hidden = false;
     }
@@ -1168,7 +1338,7 @@ $("encodeBtn").addEventListener("click", async ()=>{
   }
 });
 
-/* ==================== PANEL 2 LOGIC: AUDIO + COVER -> MP4 ==================== */
+/* ==================== PANEL 2 LOGIC: AUDIO + COVER -> MP4 (TURBO SEAMLESS LOOP) ==================== */
 let acAudioFile = null, acCoverFile = null, acAudioDur = 0;
 let acPrevBlob = null;
 const acOpts = { ratio:"9:16", fit:"crop", audio:"aac320", motion:"none", particles:"none" };
@@ -1227,6 +1397,7 @@ $("acCancelBtn").addEventListener("click", ()=>{
 $("acRenderBtn").addEventListener("click", async ()=>{
   if(!acAudioFile || !acCoverFile || ffmpegBusy) return;
   ffmpegBusy = true;
+  cancelRequested = false;
   const btn = $("acRenderBtn");
   btn.disabled = true;
   btn.textContent = I18N[lang].encoding;
@@ -1246,11 +1417,11 @@ $("acRenderBtn").addEventListener("click", async ()=>{
   let ff = null;
   const audioExt = getExt(acAudioFile.name, ".mp3");
   const audioName = "track" + audioExt;
-  const coverName = "cover_canvas.jpg";
-  const fxName = "fx_tile.png";
-  const titleName = "intro_title.png";
+  const loopClip = "loop_base.mp4";
+  const introClip = "intro_title.mp4";
+  const concatFile = "concat.txt";
   const outName = "music_out.mp4";
-  const tempFiles = [audioName, coverName, outName];
+  const tempFiles = [audioName, loopClip, introClip, concatFile, outName, "still.jpg"];
 
   try{
     ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
@@ -1264,131 +1435,135 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     const hasMotion = acOpts.motion === "subtle";
     const hasParticles = acOpts.particles !== "none";
 
-    setProg("Rendering cover artwork…", 18, `${w}×${h} • ${acOpts.fit}`);
-    const coverBytes = await renderCoverImage(acCoverFile, w, h, acOpts.fit);
-    await ff.writeFile(coverName, coverBytes);
+    setProg("Preparing cover art on GPU…", 15, `${w}×${h} • ${acOpts.fit}`);
+    const coverImg = await loadImageFromFile(acCoverFile);
+    const baseCanvas = buildBaseCoverCanvas(coverImg, w, h, acOpts.fit);
+    const titleCanvas = hasTitle ? await buildTitleOverlayCanvas(titleText, subText, w, h) : null;
+    const particles = createSeamlessParticles(acOpts.particles, w, h);
 
-    setProg("Loading audio track…", 22, acAudioFile.name);
+    setProg("Loading audio track…", 18, `${acAudioFile.name} (${fmtDur(dur)})`);
     const audioBytes = new Uint8Array(await acAudioFile.arrayBuffer());
     await ff.writeFile(audioName, audioBytes);
 
-    // Choose audio codec (keep lossless stream copy only for MP4-compatible audio formats)
     const canCopyAudio = acOpts.audio === "copy" && [".mp3", ".m4a", ".aac"].includes(audioExt);
     const audioArgs = canCopyAudio
       ? ["-c:a", "copy"]
       : ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"];
 
-    let args = [];
+    const encClipFps = (hasMotion || hasParticles) ? 20 : (hasTitle ? 15 : 2);
+    const loopSec = (hasMotion || hasParticles) ? 6 : 2;
 
+    // ------------------------------------------------------------------
+    // STEP A: Build ultra-fast base video loop (only 2s or 6s!)
+    // ------------------------------------------------------------------
     if(!hasMotion && !hasParticles && !hasTitle){
-      // ULTRA-FAST STATIC PATH (renders 3-4 min song in seconds!)
-      args = [
-        "-y",
-        "-loop", "1", "-framerate", "1", "-i", coverName,
-        "-i", audioName,
-        "-map", "0:v:0", "-map", "1:a:0",
+      setProg("Encoding static cover clip…", 35, `${w}×${h} • Instant mode`);
+      const stillBytes = await canvasToJpegBytes(baseCanvas, 0.94);
+      await ff.writeFile("still.jpg", stillBytes);
+
+      const code = await ff.exec([
+        "-y", "-loop", "1", "-framerate", "2", "-i", "still.jpg",
+        "-t", "2",
         "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage",
-        "-crf", "20", "-r", "24", "-pix_fmt", "yuv420p",
-        ...audioArgs,
-        "-shortest", "-movflags", "+faststart", outName,
-      ];
+        "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.2",
+        "-r", "2", "-g", "2", "-video_track_timescale", "15360",
+        loopClip,
+      ]);
+      if(code !== 0) throw new Error("Static cover encoding failed (code " + code + ").");
+    }else if(!hasMotion && !hasParticles && hasTitle){
+      // Static cover + 8s Intro Title Fade
+      const introSec = Math.min(8, Math.max(3, Math.floor(dur)));
+      await encodeCanvasClip({
+        ff, baseCanvas, titleCanvas, particles: [], particleType: "none",
+        hasMotion: false, withTitleFade: true, loopSec: introSec, fps: encClipFps,
+        w, h, outClipName: introClip,
+        onStageProgress: (stage, r, info)=>{
+          const pct = stage === "draw" ? 20 + r * 28 : 48 + r * 25;
+          setProg(stage === "draw" ? "Rendering intro title…" : "Encoding intro clip…", pct, info);
+        }
+      });
+
+      setProg("Encoding static loop clip…", 76, "Almost done…");
+      const stillBytes = await canvasToJpegBytes(baseCanvas, 0.94);
+      await ff.writeFile("still.jpg", stillBytes);
+      const code = await ff.exec([
+        "-y", "-loop", "1", "-framerate", String(encClipFps), "-i", "still.jpg",
+        "-t", "2",
+        "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage",
+        "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.2",
+        "-r", String(encClipFps), "-g", String(encClipFps * 2), "-video_track_timescale", "15360",
+        loopClip,
+      ]);
+      if(code !== 0) throw new Error("Loop clip encoding failed (code " + code + ").");
     }else{
-      // CINEMATIC COMPOSITE PATH (Motion / Particles / Intro Fade Title)
-      const fps = (hasMotion || hasParticles) ? 20 : 15;
-      const totalFrames = Math.ceil(dur * fps) + fps;
+      // Motion and/or Particles (Seamless 6-second loop)
+      const clipLoopSec = hasTitle ? 8 : 6;
+      const baseEndPct = hasTitle ? 54 : 84;
 
-      args = ["-y", "-i", coverName, "-i", audioName];
-      let nextIdx = 2;
-      let fxIdx = -1, titleIdx = -1;
-
-      if(hasParticles){
-        setProg("Generating particle layer…", 24, acOpts.particles === "dust" ? "Golden Embers" : "Light Rain");
-        const fxBytes = await renderParticleTile(acOpts.particles, w, h);
-        await ff.writeFile(fxName, fxBytes);
-        tempFiles.push(fxName);
-        args.push("-i", fxName);
-        fxIdx = nextIdx++;
-      }
+      await encodeCanvasClip({
+        ff, baseCanvas, titleCanvas: null, particles, particleType: acOpts.particles,
+        hasMotion, withTitleFade: false, loopSec: clipLoopSec, fps: encClipFps,
+        w, h, outClipName: loopClip,
+        onStageProgress: (stage, r, info)=>{
+          const span = baseEndPct - 20;
+          const pct = stage === "draw" ? 20 + r * (span * 0.45) : 20 + (span * 0.45) + r * (span * 0.55);
+          setProg(stage === "draw" ? "Rendering FX frames on GPU…" : "Encoding seamless loop…", pct, info);
+        }
+      });
 
       if(hasTitle){
-        setProg("Rendering intro typography…", 26, titleText || subText);
-        const titleBytes = await renderIntroTitlePng(titleText, subText, w, h);
-        await ff.writeFile(titleName, titleBytes);
-        tempFiles.push(titleName);
-        args.push("-i", titleName);
-        titleIdx = nextIdx++;
+        await encodeCanvasClip({
+          ff, baseCanvas, titleCanvas, particles, particleType: acOpts.particles,
+          hasMotion, withTitleFade: true, loopSec: clipLoopSec, fps: encClipFps,
+          w, h, outClipName: introClip,
+          onStageProgress: (stage, r, info)=>{
+            const span = 84 - baseEndPct;
+            const pct = stage === "draw" ? baseEndPct + r * (span * 0.45) : baseEndPct + (span * 0.45) + r * (span * 0.55);
+            setProg(stage === "draw" ? "Rendering intro title FX…" : "Encoding intro clip…", pct, info);
+          }
+        });
       }
-
-      const chains = [];
-      let cur = "mv";
-
-      if(hasMotion){
-        chains.push(
-          `[0:v]zoompan=z='1+0.055*(0.5-0.5*cos(2*PI*on/(${fps}*16)))':` +
-          `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':` +
-          `d=${totalFrames}:s=${w}x${h}:fps=${fps},setsar=1,format=yuv420p[mv]`
-        );
-      }else{
-        chains.push(
-          `[0:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},setsar=1,format=yuv420p[mv]`
-        );
-      }
-
-      if(fxIdx !== -1){
-        const scrollExpr = acOpts.particles === "dust"
-          ? "scroll=v=-0.0018:h=0.0004"
-          : "scroll=v=0.024:h=-0.0035";
-        const opacity = acOpts.particles === "dust" ? "0.78" : "0.52";
-        chains.push(
-          `[${fxIdx}:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},${scrollExpr},setsar=1,format=yuv420p[fx];` +
-          `[${cur}][fx]blend=all_mode=screen:all_opacity=${opacity}:shortest=1[vfx]`
-        );
-        cur = "vfx";
-      }
-
-      if(titleIdx !== -1){
-        const tInStart = dur >= 12 ? 1.0 : +(dur * 0.08).toFixed(2);
-        const tInDur   = dur >= 12 ? 1.4 : +(dur * 0.16).toFixed(2);
-        const tOutStart = dur >= 12 ? 7.6 : +(dur * 0.70).toFixed(2);
-        const tOutDur   = dur >= 12 ? 1.6 : +(dur * 0.20).toFixed(2);
-        chains.push(
-          `[${titleIdx}:v]loop=loop=-1:size=1:start=0,setpts=N/(${fps}*TB),fps=${fps},format=rgba,` +
-          `fade=t=in:st=${tInStart}:d=${tInDur}:alpha=1,` +
-          `fade=t=out:st=${tOutStart}:d=${tOutDur}:alpha=1[tf];` +
-          `[${cur}][tf]overlay=0:0:shortest=1,format=yuv420p[vout]`
-        );
-        cur = "vout";
-      }
-
-      args.push(
-        "-filter_complex", chains.join(";"),
-        "-map", `[${cur}]`, "-map", "1:a:0",
-        "-t", dur.toFixed(2),
-        "-c:v", "libx264", "-preset", "ultrafast",
-        ...(hasMotion || hasParticles ? [] : ["-tune", "stillimage"]),
-        "-crf", "21", "-pix_fmt", "yuv420p",
-        ...audioArgs,
-        "-movflags", "+faststart", outName
-      );
     }
 
-    setProg("Creating Music Video MP4…", 28, `${w}×${h} • ${acOpts.ratio}`);
-    let lastLog = "";
-    activeProgressCb = (progress, time)=>{
-      let ratio = Number(progress || 0);
-      if((!ratio || ratio < 0) && dur > 0 && time > 0){
-        ratio = (time / 1_000_000) / dur;
-      }
-      ratio = Math.max(0, Math.min(0.99, ratio));
-      const bar = 28 + ratio * 70;
-      setProg(`Rendering (${Math.round(ratio * 100)}%)…`, bar, lastLog || `${w}×${h} • ${acOpts.ratio}`);
-    };
+    // ------------------------------------------------------------------
+    // STEP B: Zero-reencode instant stream-copy mux for full song length!
+    // ------------------------------------------------------------------
+    setProg("Muxing full song MP4…", 86, `Joining full ${fmtDur(dur)} audio (zero video re-encode)`);
+
+    const segSec = (hasMotion || hasParticles) ? (hasTitle ? 8 : 6) : 2;
+    const introDur = hasTitle ? ((hasMotion || hasParticles) ? 8 : Math.min(8, Math.max(3, Math.floor(dur)))) : 0;
+    const lines = [];
+    if(hasTitle) lines.push(`file '${introClip}'`);
+    const remSec = Math.max(segSec, dur - introDur + segSec);
+    const repeatCount = Math.max(1, Math.ceil(remSec / segSec));
+    for(let k = 0; k < repeatCount; k++) lines.push(`file '${loopClip}'`);
+
+    await ff.writeFile(concatFile, new TextEncoder().encode(lines.join("\n") + "\n"));
+
+    let muxLog = "";
     activeLogCb = msg=>{
-      if(msg && (msg.includes("frame=") || msg.includes("speed="))) lastLog = msg.trim().slice(0, 90);
+      const sec = parseLogTimeSec(msg);
+      if(sec !== null && dur > 0){
+        const r = Math.max(0, Math.min(0.99, sec / dur));
+        setProg(`Muxing audio (${Math.round(r * 100)}%)…`, 86 + r * 12, msg.trim().slice(0, 75));
+      }
+      if(msg && msg.includes("time=")) muxLog = msg.trim().slice(0, 75);
     };
 
-    const exitCode = await ff.exec(args);
-    if(exitCode !== 0) throw new Error(`FFmpeg exited with code ${exitCode}. ${lastLog}`);
+    const muxCode = await ff.exec([
+      "-y",
+      "-f", "concat", "-safe", "0", "-i", concatFile,
+      "-i", audioName,
+      "-map", "0:v:0", "-map", "1:a:0",
+      "-c:v", "copy",
+      ...audioArgs,
+      "-t", dur.toFixed(2),
+      "-shortest",
+      "-movflags", "+faststart",
+      outName,
+    ]);
+    activeLogCb = null;
+    if(muxCode !== 0) throw new Error(`Audio muxing failed (code ${muxCode}). ${muxLog}`);
 
     setProg("Finalizing MP4…", 99, "Preparing download…");
     const outData = await ff.readFile(outName);
@@ -1405,7 +1580,7 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     setProg("Completed!", 100, `${dlName} • ${fmtSize(blob.size)}`);
     $("acResult").hidden = false;
   }catch(err){
-    if(ffmpegBusy){
+    if(!cancelRequested){
       $("acError").textContent = "⚠️ " + (err.message || err);
       $("acError").hidden = false;
     }
@@ -1422,8 +1597,67 @@ $("acRenderBtn").addEventListener("click", async ()=>{
   }
 });
 
+/* ==================== CHROME PWA APP INSTALL (ZERO WARNING) ==================== */
+let deferredInstallPrompt = null;
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+function initPwaInstall(){
+  const bar = $("pwaBar"), tip = $("pwaTip"), btn = $("pwaInstallBtn"), closeBtn = $("pwaCloseBtn");
+
+  if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(()=>{});
+  }
+
+  if(isStandalone()) return;
+
+  if(sessionStorage.getItem("pwaDismissed") !== "1"){
+    bar.hidden = false;
+  }
+
+  window.addEventListener("beforeinstallprompt", e=>{
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if(sessionStorage.getItem("pwaDismissed") !== "1"){
+      bar.hidden = false;
+    }
+  });
+
+  window.addEventListener("appinstalled", ()=>{
+    deferredInstallPrompt = null;
+    bar.hidden = true;
+    tip.textContent = I18N[lang].pwaInstalled || "Installed!";
+    tip.hidden = false;
+    setTimeout(()=>{ tip.hidden = true; }, 4000);
+  });
+
+  btn.addEventListener("click", async ()=>{
+    if(deferredInstallPrompt){
+      tip.hidden = true;
+      deferredInstallPrompt.prompt();
+      try{
+        const choice = await deferredInstallPrompt.userChoice;
+        if(choice && choice.outcome === "accepted"){
+          bar.hidden = true;
+        }
+      }catch{}
+      deferredInstallPrompt = null;
+    }else{
+      tip.textContent = I18N[lang].pwaManual;
+      tip.hidden = false;
+    }
+  });
+
+  closeBtn.addEventListener("click", ()=>{
+    bar.hidden = true;
+    tip.hidden = true;
+    sessionStorage.setItem("pwaDismissed", "1");
+  });
+}
+
 $("year").textContent = new Date().getFullYear();
 applyLang(lang);
+initPwaInstall();
 </script>
 </body>
 </html>

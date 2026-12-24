@@ -1,0 +1,47 @@
+{
+  "id": "/",
+  "name": "Zenith Optix — Video & Audio MP4 Studio",
+  "short_name": "Zenith Optix",
+  "description": "100% Free, private in-browser video optimizer and Audio + Cover to MP4 studio.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "categories": [
+    "multimedia",
+    "utilities",
+    "music"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
