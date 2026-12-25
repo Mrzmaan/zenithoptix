@@ -10,8 +10,8 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio</title>
-<meta name="description" content="100% free, private in-browser video optimizer and Audio + Cover to MP4 studio. Export 1080p/2K/4K MP4 or turn MP3/WAV + cover art into 9:16 or 16:9 music videos.">
+<title>Zenith Optix — Free Video Optimizer, Converter &amp; Music MP4 Studio</title>
+<meta name="description" content="100% free, private in-browser video optimizer, fast video converter and Audio + Cover to MP4 studio. Convert MP4/MOV/MKV/WebM with stream-copy speed or turn MP3/WAV + cover art into music videos.">
 <meta property="og:title" content="Zenith Optix — Free Video Optimizer &amp; Music MP4 Studio">
 <meta property="og:description" content="100% Free forever, no login, no watermark, 100% private in-browser FFmpeg studio.">
 <meta property="og:type" content="website">
@@ -21,9 +21,9 @@
 <style>
 :root{
   --bg-0:#07070c;--bg-1:#0e0e17;
-  --surface:rgba(255,255,255,.04);--border:rgba(255,255,255,.08);
+  --surface:rgba(18,18,34,.72);--border:rgba(255,255,255,.11);
   --cyan:#25f4ee;--pink:#fe2c55;--violet:#8b5cf6;--yellow:#facc15;--green:#22c55e;
-  --text-1:#f5f5f7;--text-2:#a1a1b5;--text-3:#6b6b80;
+  --text-1:#f7f7fb;--text-2:#b8b8cc;--text-3:#8a8aa3;
   --grad-brand:linear-gradient(135deg,var(--cyan) 0%,var(--violet) 50%,var(--pink) 100%);
   --font-sans:"Sora","Anek Bangla","Hind",system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -34,17 +34,24 @@ html[lang="hi"]{--font-sans:"Hind","Sora",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:var(--font-sans);background:var(--bg-0);color:var(--text-1);
+  font-family:var(--font-sans);color:var(--text-1);
+  background:
+    radial-gradient(1100px 620px at 12% -8%,rgba(37,244,238,.20),transparent 62%),
+    radial-gradient(900px 560px at 96% 8%,rgba(254,44,85,.17),transparent 60%),
+    radial-gradient(1000px 760px at 50% 112%,rgba(139,92,246,.22),transparent 64%),
+    linear-gradient(180deg,#0a0a16 0%,var(--bg-0) 42%,#0d0716 100%);
+  background-attachment:fixed;
   line-height:1.6;min-height:100dvh;overflow-x:hidden;position:relative;
   padding-bottom:110px;-webkit-font-smoothing:antialiased;
 }
 body::before{
   content:"";position:fixed;inset:-20%;z-index:-2;
   background:
-    radial-gradient(40% 35% at 15% 10%,rgba(37,244,238,.18),transparent 70%),
-    radial-gradient(35% 30% at 90% 25%,rgba(254,44,85,.16),transparent 70%),
-    radial-gradient(45% 40% at 50% 100%,rgba(139,92,246,.14),transparent 70%);
-  filter:blur(40px);animation:drift 20s ease-in-out infinite alternate;
+    radial-gradient(38% 32% at 15% 10%,rgba(37,244,238,.24),transparent 70%),
+    radial-gradient(34% 30% at 90% 22%,rgba(254,44,85,.22),transparent 70%),
+    radial-gradient(44% 38% at 52% 102%,rgba(139,92,246,.24),transparent 70%),
+    radial-gradient(26% 22% at 72% 62%,rgba(37,244,238,.10),transparent 72%);
+  filter:blur(46px) saturate(1.25);animation:drift 26s ease-in-out infinite alternate;
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -84,7 +91,8 @@ body::after{
 
 /* ---------- Glass ---------- */
 .glass{
-  background:var(--surface);
+  background:linear-gradient(155deg,rgba(37,244,238,.075),rgba(18,18,34,.78) 34%,rgba(139,92,246,.10) 72%,rgba(254,44,85,.065));
+  box-shadow:0 22px 54px -30px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.07);
   -webkit-backdrop-filter:blur(16px) saturate(140%);
   backdrop-filter:blur(16px) saturate(140%);
   position:relative;
@@ -137,7 +145,7 @@ body::after{
 .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.4}}
 h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:20px 0 14px}
-.gradient-text{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gradient-text{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(139,92,246,.34))}
 .lead{color:var(--text-2);font-size:.98rem;max-width:560px;margin:0 auto}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .pill{
@@ -157,12 +165,12 @@ h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;li
 
 /* ---------- Studio Mode Switcher ---------- */
 .mode-tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   padding:6px;border-radius:16px;margin-top:22px;
 }
 .mode-tab{
   border:0;background:transparent;color:var(--text-2);font:inherit;
-  font-weight:700;font-size:.9rem;padding:12px 10px;border-radius:12px;cursor:pointer;
+  font-weight:700;font-size:.88rem;padding:12px 6px;border-radius:12px;cursor:pointer;
   transition:background .2s,color .2s;
 }
 .mode-tab[aria-selected="true"]{
@@ -209,6 +217,20 @@ h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;li
 }
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .presets--2{grid-template-columns:repeat(2,1fr)}
+.presets--3{grid-template-columns:repeat(3,1fr)}
+.presets--4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:520px){.presets--4{grid-template-columns:repeat(2,1fr)}}
+textarea.field{min-height:92px;resize:vertical;line-height:1.55}
+.field::placeholder{color:var(--text-3)}
+.hint{margin-top:8px;color:var(--text-2);font-size:.8rem;line-height:1.5}
+.btn-secondary{border:1px solid rgba(37,244,238,.42);background:linear-gradient(135deg,rgba(37,244,238,.14),rgba(139,92,246,.16));color:var(--text-1);padding:0 16px;border-radius:14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.btn-secondary:disabled{opacity:.4;cursor:not-allowed}
+.toggle-chip input:disabled{opacity:.35}
+.toggle-chip:has(input:disabled){opacity:.55}
+@media (max-width:520px){.mode-tab{font-size:.76rem;padding:11px 3px}.card{padding:17px}.presets{gap:7px}}
+.notice{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:.85rem;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.32);color:var(--text-1)}
+.path-box{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:.87rem;font-weight:600;background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.38);color:var(--text-1)}
+.result-box audio{width:100%;margin-bottom:12px}
 .preset{
   border:1px solid var(--border);background:var(--bg-1);color:var(--text-1);
   border-radius:12px;padding:12px 8px;font:inherit;cursor:pointer;text-align:center;
@@ -216,6 +238,7 @@ h1{font-size:clamp(1.9rem,6.8vw,3.3rem);font-weight:800;letter-spacing:-.03em;li
 }
 .preset b{display:block;font-family:var(--font-mono);font-size:.88rem}
 .preset small{color:var(--text-3);font-size:.71rem;display:block;margin-top:2px}
+.preset:hover{border-color:rgba(37,244,238,.55)}
 .preset[aria-pressed="true"]{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset;background:rgba(37,244,238,.06)}
 
 .toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -310,7 +333,7 @@ footer a{color:var(--text-2);text-decoration:none}
 /* ---------- Bottom nav ---------- */
 .bottom-nav{
   position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;
-  display:flex;gap:4px;padding:6px;border-radius:999px;width:min(94%,480px);
+  display:flex;gap:4px;padding:6px;border-radius:999px;width:min(96%,560px);
 }
 .bottom-nav a{
   flex:1;text-align:center;padding:10px 6px;border-radius:999px;font-size:.8rem;
@@ -367,7 +390,7 @@ footer a{color:var(--text-2);text-decoration:none}
     <div>
       <span class="engine-bar">
         <span class="engine-dot" id="engineDot"></span>
-        <span id="engineText">GPU Canvas + FFmpeg v3.3 App Ready</span>
+        <span id="engineText">GPU Canvas + FFmpeg v4.0 App Ready</span>
       </span>
     </div>
   </section>
@@ -375,6 +398,7 @@ footer a{color:var(--text-2);text-decoration:none}
   <!-- Mode Switcher -->
   <div class="mode-tabs glass" role="tablist">
     <button class="mode-tab" id="tabVideo" role="tab" aria-selected="true" data-i18n="tabVideo"></button>
+    <button class="mode-tab" id="tabConvert" role="tab" aria-selected="false" data-i18n="tabConvert"></button>
     <button class="mode-tab" id="tabAudio" role="tab" aria-selected="false" data-i18n="tabAudio"></button>
   </div>
 
@@ -383,10 +407,10 @@ footer a{color:var(--text-2);text-decoration:none}
     <section id="specs" class="card glass">
       <div class="card-head">
         <div class="card-title"><span class="step-num">01</span><span data-i18n="s1title"></span></div>
-        <span class="tag">MP4 / MOV<br>WEBM</span>
+        <span class="tag">MP4 / MOV<br>WEBM / MKV</span>
       </div>
       <label class="dropzone" id="dropzone">
-        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
+        <input type="file" id="fileInput" accept=".mp4,.mov,.webm,.mkv,.m4v,video/*">
         <div class="icon">📤</div>
         <p data-i18n="drop"></p>
         <div class="file-meta" id="videoFileName"></div>
@@ -406,14 +430,21 @@ footer a{color:var(--text-2);text-decoration:none}
         <span class="tag">H.264 / AAC</span>
       </div>
       <div class="presets" role="group">
-        <button class="preset" data-preset="1080" aria-pressed="true"><b>1080p</b><small>Auto FPS • Fast</small></button>
-        <button class="preset" data-preset="2k" aria-pressed="false"><b>2K</b><small>1440p HD</small></button>
-        <button class="preset" data-preset="4k" aria-pressed="false"><b>4K</b><small>2160p Ultra</small></button>
+        <button class="preset" data-preset="1080" aria-pressed="true"><b>1080p</b><small>Source-capped • 30 FPS • Fast</small></button>
+        <button class="preset" data-preset="2k" aria-pressed="false"><b>2K</b><small>1440p • Slow</small></button>
+        <button class="preset" data-preset="4k" aria-pressed="false"><b>4K</b><small>2160p • Very slow</small></button>
+      </div>
+      <span class="section-label" data-i18n="frameMode"></span>
+      <div class="presets presets--2" role="group">
+        <button class="preset" data-frame="keep" aria-pressed="true"><b data-i18n="frameKeep"></b><small>Recommended • No crop</small></button>
+        <button class="preset" data-frame="portrait" aria-pressed="false"><b data-i18n="framePortrait"></b><small>9:16 Crop</small></button>
       </div>
       <div class="toggles">
         <label class="toggle-chip"><input type="checkbox" id="optClarity"><span data-i18n="clarity"></span></label>
         <label class="toggle-chip"><input type="checkbox" id="optAudioClean" checked><span data-i18n="audioClean"></span></label>
+        <label class="toggle-chip"><input type="checkbox" id="optOriginalFps"><span data-i18n="origFps"></span></label>
       </div>
+      <div class="notice" id="vWarn" hidden></div>
       <div class="action-row">
         <button class="btn-primary" id="encodeBtn" disabled data-i18n="encode"></button>
         <button class="btn-cancel" id="vCancelBtn" hidden>✕</button>
@@ -457,11 +488,19 @@ footer a{color:var(--text-2);text-decoration:none}
         </label>
       </div>
 
-      <!-- Output Size 9:16 / 16:9 -->
+      <span class="section-label" data-i18n="lblTemplate"></span>
+      <div class="presets" role="group">
+        <button class="preset" data-ac-template="dark" aria-pressed="false"><b data-i18n="tplDark"></b><small>Waveform • Dust</small></button>
+        <button class="preset" data-ac-template="clean" aria-pressed="false"><b data-i18n="tplClean"></b><small>Static • Clean</small></button>
+        <button class="preset" data-ac-template="neon" aria-pressed="false"><b data-i18n="tplNeon"></b><small>Circular Pulse</small></button>
+      </div>
+
+      <!-- Output Size -->
       <span class="section-label" data-i18n="lblRatio"></span>
-      <div class="presets presets--2" role="group">
+      <div class="presets presets--3" role="group">
         <button class="preset" data-ac-ratio="9:16" aria-pressed="true"><b>9:16</b><small>1080×1920 • Reels/TikTok</small></button>
         <button class="preset" data-ac-ratio="16:9" aria-pressed="false"><b>16:9</b><small>1920×1080 • YouTube</small></button>
+        <button class="preset" data-ac-ratio="1:1" aria-pressed="false"><b>1:1</b><small>1080×1080 • Square</small></button>
       </div>
 
       <!-- Cover Fit -->
@@ -493,6 +532,25 @@ footer a{color:var(--text-2);text-decoration:none}
         <button class="preset" data-ac-particles="rain" aria-pressed="false"><b data-i18n="partRain"></b><small>Light Rain</small></button>
       </div>
 
+      <span class="section-label" data-i18n="lblVisualizer"></span>
+      <div class="presets presets--4" role="group">
+        <button class="preset" data-ac-visualizer="none" aria-pressed="true"><b data-i18n="vizNone"></b><small>Static</small></button>
+        <button class="preset" data-ac-visualizer="waveform" aria-pressed="false"><b data-i18n="vizWave"></b><small>Bars</small></button>
+        <button class="preset" data-ac-visualizer="spectrum" aria-pressed="false"><b data-i18n="vizSpectrum"></b><small>Spectrum</small></button>
+        <button class="preset" data-ac-visualizer="circular" aria-pressed="false"><b data-i18n="vizCircle"></b><small>Pulse Ring</small></button>
+      </div>
+
+      <span class="section-label" data-i18n="lblLyrics"></span>
+      <textarea class="field" id="acLyricsInput" maxlength="12000" data-i18n-placeholder="lyricsPh"></textarea>
+      <p class="hint" data-i18n="lyricsNote"></p>
+
+      <div class="toggles">
+        <label class="toggle-chip"><input type="checkbox" id="acLoudnorm"><span data-i18n="loudnorm"></span></label>
+        <label class="toggle-chip"><input type="checkbox" id="acFadeIn"><span data-i18n="fadeIn"></span></label>
+        <label class="toggle-chip"><input type="checkbox" id="acFadeOut"><span data-i18n="fadeOut"></span></label>
+      </div>
+      <p class="hint" id="acAudioFxNote" data-i18n="audioFxNote" hidden></p>
+
       <!-- Intro Fade Title (Optional) -->
       <span class="section-label" data-i18n="lblIntro"></span>
       <div class="input-row">
@@ -502,6 +560,7 @@ footer a{color:var(--text-2);text-decoration:none}
 
       <div class="action-row">
         <button class="btn-primary" id="acRenderBtn" disabled data-i18n="acRender"></button>
+        <button class="btn-secondary" id="acThumbBtn" disabled data-i18n="thumbBtn"></button>
         <button class="btn-cancel" id="acCancelBtn" hidden>✕</button>
       </div>
 
@@ -518,10 +577,68 @@ footer a{color:var(--text-2);text-decoration:none}
     </section>
   </div>
 
+
+  <!-- ==================== PANEL 3: VIDEO CONVERTER ==================== -->
+  <div id="panelConvert" hidden>
+    <section id="converter" class="card glass">
+      <div class="card-head">
+        <div class="card-title"><span class="step-num">02</span><span data-i18n="cvTitle"></span></div>
+        <span class="tag">MP4 / MOV / MKV<br>WEBM / AVI / TS</span>
+      </div>
+      <label class="dropzone" id="cvDrop">
+        <input type="file" id="cvInput" accept=".mp4,.mov,.mkv,.webm,.avi,.wmv,.flv,.3gp,.m4v,.ts,video/*">
+        <div class="icon">🔄</div>
+        <p data-i18n="cvDrop"></p>
+        <div class="file-meta" id="cvFileMeta"></div>
+      </label>
+      <div class="specs" id="cvSpecs" hidden>
+        <div class="spec"><small data-i18n="cvCodec"></small><b id="cvCodecVal">—</b></div>
+        <div class="spec"><small data-i18n="res"></small><b id="cvResVal">—</b></div>
+        <div class="spec"><small data-i18n="dur"></small><b id="cvDurVal">—</b></div>
+        <div class="spec"><small data-i18n="size"></small><b id="cvSizeVal">—</b></div>
+      </div>
+      <div class="path-box" id="cvPath" hidden></div>
+      <span class="section-label" data-i18n="cvOut"></span>
+      <div class="presets presets--3" role="group">
+        <button class="preset" data-cv-out="mp4" aria-pressed="true"><b>MP4</b><small>Recommended</small></button>
+        <button class="preset" data-cv-out="mov" aria-pressed="false"><b>MOV</b><small>Apple</small></button>
+        <button class="preset" data-cv-out="mkv" aria-pressed="false"><b>MKV</b><small>Copy almost all</small></button>
+        <button class="preset" data-cv-out="webm" aria-pressed="false"><b>WebM</b><small>VP8 • Slow encode</small></button>
+        <button class="preset" data-cv-out="mp3" aria-pressed="false"><b>MP3</b><small>Audio extract</small></button>
+        <button class="preset" data-cv-out="m4a" aria-pressed="false"><b>AAC / M4A</b><small>Audio extract</small></button>
+      </div>
+      <span class="section-label" data-i18n="cvQuality"></span>
+      <div class="presets" role="group">
+        <button class="preset" data-cv-q="20" aria-pressed="false"><b>High</b><small>CRF 20 • Larger</small></button>
+        <button class="preset" data-cv-q="23" aria-pressed="true"><b>Balanced</b><small>CRF 23 • Recommended</small></button>
+        <button class="preset" data-cv-q="26" aria-pressed="false"><b>Small</b><small>CRF 26 • Faster</small></button>
+      </div>
+      <div class="toggles">
+        <label class="toggle-chip"><input type="checkbox" id="cvOriginalFps"><span data-i18n="origFps"></span></label>
+      </div>
+      <div class="notice" id="cvNotice" hidden></div>
+      <div class="action-row">
+        <button class="btn-primary" id="cvBtn" disabled data-i18n="cvConvert"></button>
+        <button class="btn-cancel" id="cvCancelBtn" hidden>✕</button>
+      </div>
+      <div class="progress-box" id="cvProgressBox" hidden>
+        <div class="progress-top"><span id="cvProgressLabel">Starting…</span><b id="cvProgressPct">0%</b></div>
+        <div class="progress-track"><div class="progress-fill" id="cvProgressFill"></div></div>
+        <div class="progress-detail" id="cvProgressDetail"></div>
+      </div>
+      <div class="error-msg" id="cvError" hidden></div>
+      <div class="result-box" id="cvResult" hidden>
+        <video id="cvPreview" controls playsinline></video>
+        <audio id="cvAudioPreview" controls hidden></audio>
+        <a class="btn-download" id="cvDownload" download>⬇ Download</a>
+      </div>
+    </section>
+  </div>
+
   <!-- Step 3: Guide / FAQ -->
   <section id="guide" class="card glass faq">
     <div class="card-head">
-      <div class="card-title"><span class="step-num">03</span><span data-i18n="s3title"></span></div>
+      <div class="card-title"><span class="step-num">04</span><span data-i18n="s3title"></span></div>
     </div>
     <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
     <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
@@ -556,6 +673,7 @@ footer a{color:var(--text-2);text-decoration:none}
 <!-- Bottom nav -->
 <nav class="bottom-nav glass">
   <a href="#panelVideo" id="navVideo" class="active" data-i18n="nav1"></a>
+  <a href="#panelConvert" id="navConvert" data-i18n="navConvert"></a>
   <a href="#panelAudio" id="navAudio" data-i18n="nav2"></a>
   <a href="#guide" id="navGuide" data-i18n="nav3"></a>
 </nav>
@@ -565,14 +683,14 @@ const I18N = {
   en:{
     badge:"100% Free Forever • No Watermark • 100% Private",
     title1:"Creator Video &amp; Audio", title2:"MP4 Studio",
-    lead:"Inspect video specs, export crisp 1080p, 2K, or 4K 120FPS MP4 files, or turn any MP3/WAV track + cover art into a release-ready 9:16 or 16:9 music video—all inside your browser.",
+    lead:"Inspect video specs, export crisp source-capped 1080p/2K/4K MP4 files, convert formats in seconds with stream copy, or turn any MP3/WAV track + cover art into a release-ready 9:16 or 16:9 music video—all inside your browser.",
     pill1:"🛡️ 100% On-Device Private", pill2:"⚡ No Login / No Server Limit", pill3:"🎬 Real FFmpeg Engine",
-    tabVideo:"🎬 Video Optimizer", tabAudio:"🎵 Audio + Cover → MP4",
+    tabVideo:"🎬 Optimizer", tabConvert:"🔄 Converter", tabAudio:"🎵 Audio → MP4",
     s1title:"Upload & Instant Specs Check", drop:"Tap or drag a video here",
     res:"Resolution", ratio:"Aspect ratio", dur:"Duration", size:"File size",
     ok:"✅ TikTok-ready: vertical 9:16 and HD quality.",
     warn:"⚠️ Not optimal: use 9:16 vertical at 1080×1920 or higher.",
-    s2title:"Choose Quality Preset", clarity:"Clarity Boost", audioClean:"Clean 48kHz Audio",
+    s2title:"Choose Quality Preset", clarity:"Clarity Boost", audioClean:"Smart audio (copy if possible)", frameMode:"Frame Mode", frameKeep:"Keep Original Ratio", framePortrait:"Portrait 9:16", origFps:"Original FPS (slower)", cvTitle:"Fast Video Converter", cvDrop:"Tap or drag a video here (MP4/MOV/MKV/WebM/AVI…)", cvCodec:"Video / Audio Codec", cvOut:"Output Format", cvQuality:"Re-encode Quality (only if needed)", cvConvert:"Convert Video", navConvert:"Converter",
     encode:"Optimize Video", encoding:"Encoding in browser…",
     acTitle:"Audio + Cover to MP4 Studio",
     dropAudio:"Upload MP3 / WAV audio", dropCover:"Upload Cover Art (JPG/PNG)",
@@ -592,20 +710,20 @@ const I18N = {
     comText:"No money needed. Follow or join to get music releases, updates, and new free tools.",
     ytSub:"Music & Videos", fbSub:"Page Updates", webSub:"Official Site", botSub:"Telegram Bot",
     footer:"Made for creators", nav1:"Optimizer", nav2:"Audio→MP4", nav3:"Guide",
-    pwaTitle:"Install Zenith Optix App", pwaSub:"Chrome Web App • Instant & Safe", pwaBtn:"⬇ Install",
+    lblTemplate:"One-Tap Templates", tplDark:"🌑 Dark Hybrid", tplClean:"✨ Clean Static", tplNeon:"💜 Neon Pulse", lblVisualizer:"Visualizer (Loop)", vizNone:"None", vizWave:"Waveform", vizSpectrum:"Spectrum", vizCircle:"Circular", lblLyrics:"Lyrics (Optional)", lyricsPh:"Paste LRC with timestamps, or plain lyric lines…", lyricsNote:"Fast mode: opening lyric lines are burned into the intro clip so the full song still renders quickly. Full-song synced lyrics would need a slow full-length encode.", loudnorm:"Normalize −14 LUFS", fadeIn:"Fade In", fadeOut:"Fade Out", audioFxNote:"Normalize/fades need audio re-encoding, so they are off while Original Copy is selected.", thumbBtn:"🖼️ JPG Thumbnail", pwaTitle:"Install Zenith Optix App", pwaSub:"Chrome Web App • Instant & Safe", pwaBtn:"⬇ Install",
     pwaManual:"Tap Chrome menu (⋮) at top-right → Install app / Add to Home screen.", pwaInstalled:"✅ Zenith Optix App installed!"
   },
   bn:{
     badge:"১০০% চিরকাল ফ্রি • নো ওয়াটারমার্ক • ১০০% প্রাইভেট",
     title1:"ক্রিয়েটর ভিডিও ও অডিও", title2:"MP4 স্টুডিও",
-    lead:"ভিডিওর স্পেক যাচাই করে ঝকঝকে 1080p, 2K বা 4K 120FPS MP4 বানান, অথবা আপনার MP3/WAV গান ও কভার ছবি দিয়ে রিলিজ-রেডি 9:16 বা 16:9 মিউজিক ভিডিও তৈরি করুন—সবকিছু সরাসরি আপনার ব্রাউজারেই।",
+    lead:"ভিডিওর স্পেক যাচাই করে ঝকঝকে 1080p/2K/4K MP4 বানান, stream copy দিয়ে সেকেন্ডে ফরম্যাট বদলান, অথবা আপনার MP3/WAV গান ও কভার ছবি দিয়ে রিলিজ-রেডি 9:16 বা 16:9 মিউজিক ভিডিও তৈরি করুন—সবকিছু সরাসরি আপনার ব্রাউজারেই।",
     pill1:"🛡️ ১০০% ডিভাইসেই প্রাইভেট", pill2:"⚡ লগইন / সার্ভার ঝামেলা নেই", pill3:"🎬 আসল FFmpeg ইঞ্জিন",
-    tabVideo:"🎬 ভিডিও অপটিমাইজার", tabAudio:"🎵 গান + কভার → MP4",
+    tabVideo:"🎬 অপটিমাইজার", tabConvert:"🔄 কনভার্টার", tabAudio:"🎵 গান → MP4",
     s1title:"আপলোড ও তাৎক্ষণিক স্পেক চেক", drop:"এখানে ট্যাপ করুন বা ভিডিও দিন",
     res:"রেজোলিউশন", ratio:"অনুপাত", dur:"দৈর্ঘ্য", size:"ফাইল সাইজ",
     ok:"✅ টিকটকের জন্য প্রস্তুত: ৯:১৬ ভার্টিকাল ও HD কোয়ালিটি।",
     warn:"⚠️ সেরা নয়: ১০৮০×১৯২০ বা তার বেশি ৯:১৬ ভার্টিকাল ব্যবহার করুন।",
-    s2title:"কোয়ালিটি প্রিসেট বাছুন", clarity:"ক্ল্যারিটি বুস্ট", audioClean:"ক্লিন 48kHz অডিও",
+    s2title:"কোয়ালিটি প্রিসেট বাছুন", clarity:"ক্ল্যারিটি বুস্ট", audioClean:"স্মার্ট অডিও (সম্ভব হলে কপি)", frameMode:"ফ্রেম মোড", frameKeep:"আসল অনুপাত রাখুন", framePortrait:"পোর্ট্রেট ৯:১৬", origFps:"আসল FPS (ধীর)", cvTitle:"দ্রুত ভিডিও কনভার্টার", cvDrop:"এখানে ট্যাপ করুন বা ভিডিও দিন (MP4/MOV/MKV/WebM/AVI…)", cvCodec:"ভিডিও / অডিও কোডেক", cvOut:"আউটপুট ফরম্যাট", cvQuality:"রি-এনকোড কোয়ালিটি (দরকার হলে)", cvConvert:"ভিডিও কনভার্ট করুন", navConvert:"কনভার্টার",
     encode:"ভিডিও অপটিমাইজ করুন", encoding:"ব্রাউজারে এনকোড হচ্ছে…",
     acTitle:"অডিও + কভার → MP4 স্টুডিও",
     dropAudio:"MP3 / WAV গান আপলোড করুন", dropCover:"কভার ছবি দিন (JPG/PNG)",
@@ -625,20 +743,20 @@ const I18N = {
     comText:"কোনো টাকা লাগবে না। নতুন গান, আপডেট ও ফ্রি টুল পেতে ফলো বা বটে জয়েন করুন।",
     ytSub:"মিউজিক ও ভিডিও", fbSub:"পেজ আপডেট", webSub:"অফিশিয়াল সাইট", botSub:"টেলিগ্রাম বট",
     footer:"ক্রিয়েটরদের জন্য তৈরি", nav1:"অপটিমাইজার", nav2:"গান→MP4", nav3:"গাইড",
-    pwaTitle:"Zenith Optix অ্যাপ ইনস্টল করুন", pwaSub:"Chrome অ্যাপ • কোনো ওয়ার্নিং ছাড়াই", pwaBtn:"⬇ ইনস্টল",
+    lblTemplate:"এক ট্যাপ টেমপ্লেট", tplDark:"🌑 ডার্ক হাইব্রিড", tplClean:"✨ ক্লিন স্ট্যাটিক", tplNeon:"💜 নিয়ন পালস", lblVisualizer:"ভিজ্যুয়ালাইজার (লুপ)", vizNone:"নেই", vizWave:"ওয়েভফর্ম", vizSpectrum:"স্পেকট্রাম", vizCircle:"সার্কুলার", lblLyrics:"লিরিকস (অপশনাল)", lyricsPh:"টাইমস্ট্যাম্পসহ LRC অথবা সাধারণ লিরিক লাইন বসান…", lyricsNote:"দ্রুত মোড: শুরুর লিরিক লাইন ইন্ট্রো ক্লিপে বসবে, যাতে পুরো গান দ্রুত রেন্ডার হয়। পুরো গানে সিঙ্ক লিরিকস হলে ধীর ফুল-লেন্থ এনকোড লাগত।", loudnorm:"নরমালাইজ −14 LUFS", fadeIn:"ফেড ইন", fadeOut:"ফেড আউট", audioFxNote:"নরমালাইজ/ফেডের জন্য অডিও রি-এনকোড লাগে, তাই Original Copy থাকলে এগুলো বন্ধ থাকবে।", thumbBtn:"🖼️ JPG থাম্বনেইল", pwaTitle:"Zenith Optix অ্যাপ ইনস্টল করুন", pwaSub:"Chrome অ্যাপ • কোনো ওয়ার্নিং ছাড়াই", pwaBtn:"⬇ ইনস্টল",
     pwaManual:"উপরে Chrome মেনু (⋮) ট্যাপ করে Install app বা Add to Home screen চাপুন।", pwaInstalled:"✅ Zenith Optix অ্যাপ ইনস্টল হয়ে গেছে!"
   },
   hi:{
     badge:"100% हमेशा मुफ़्त • कोई वॉटरमार्क नहीं • 100% प्राइवेट",
     title1:"क्रिएटर वीडियो और ऑडियो", title2:"MP4 स्टूडियो",
-    lead:"वीडियो स्पेक्स जाँचें, साफ़ 1080p, 2K या 4K 120FPS MP4 बनाएँ, या किसी भी MP3/WAV गाने और कवर इमेज से 9:16 या 16:9 म्यूज़िक वीडियो तैयार करें—सब कुछ सीधे आपके ब्राउज़र में।",
+    lead:"वीडियो स्पेक्स जाँचें, साफ़ 1080p/2K/4K MP4 बनाएँ, stream copy से सेकंडों में फ़ॉर्मेट बदलें, या किसी भी MP3/WAV गाने और कवर इमेज से 9:16 या 16:9 म्यूज़िक वीडियो तैयार करें—सब कुछ सीधे आपके ब्राउज़र में।",
     pill1:"🛡️ 100% डिवाइस पर प्राइवेट", pill2:"⚡ कोई लॉगिन / सर्वर एरर नहीं", pill3:"🎬 असली FFmpeg इंजन",
-    tabVideo:"🎬 वीडियो ऑप्टिमाइज़र", tabAudio:"🎵 ऑडियो + कवर → MP4",
+    tabVideo:"🎬 ऑप्टिमाइज़र", tabConvert:"🔄 कन्वर्टर", tabAudio:"🎵 ऑडियो → MP4",
     s1title:"अपलोड और तुरंत स्पेक्स जाँच", drop:"यहाँ टैप करें या वीडियो डालें",
     res:"रेज़ोल्यूशन", ratio:"अनुपात", dur:"अवधि", size:"फ़ाइल साइज़",
     ok:"✅ टिकटॉक के लिए तैयार: 9:16 वर्टिकल और HD क्वालिटी।",
     warn:"⚠️ बेहतर नहीं: 1080×1920 या उससे अधिक 9:16 वर्टिकल इस्तेमाल करें।",
-    s2title:"क्वालिटी प्रीसेट चुनें", clarity:"क्लैरिटी बूस्ट", audioClean:"साफ़ 48kHz ऑडियो",
+    s2title:"क्वालिटी प्रीसेट चुनें", clarity:"क्लैरिटी बूस्ट", audioClean:"स्मार्ट ऑडियो (संभव हो तो कॉपी)", frameMode:"फ़्रेम मोड", frameKeep:"मूल अनुपात रखें", framePortrait:"पोर्ट्रेट 9:16", origFps:"मूल FPS (धीमा)", cvTitle:"तेज़ वीडियो कन्वर्टर", cvDrop:"यहाँ टैप करें या वीडियो डालें", cvCodec:"वीडियो / ऑडियो कोडेक", cvOut:"आउटपुट फ़ॉर्मेट", cvQuality:"री-एन्कोड क्वालिटी", cvConvert:"वीडियो कन्वर्ट करें", navConvert:"कन्वर्टर",
     encode:"वीडियो ऑप्टिमाइज़ करें", encoding:"ब्राउज़र में प्रोसेस हो रहा है…",
     acTitle:"ऑडियो + कवर → MP4 स्टूडियो",
     dropAudio:"MP3 / WAV ऑडियो अपलोड करें", dropCover:"कवर इमेज चुनें (JPG/PNG)",
@@ -658,20 +776,20 @@ const I18N = {
     comText:"पैसे की ज़रूरत नहीं। नए गाने, अपडेट और मुफ़्त टूल के लिए फ़ॉलो या बॉट जॉइन करें।",
     ytSub:"म्यूज़िक और वीडियो", fbSub:"पेज अपडेट", webSub:"ऑफ़िशियल साइट", botSub:"टेलीग्राम बॉट",
     footer:"क्रिएटर्स के लिए बनाया गया", nav1:"ऑप्टिमाइज़र", nav2:"ऑडियो→MP4", nav3:"गाइड",
-    pwaTitle:"Zenith Optix ऐप इंस्टॉल करें", pwaSub:"Chrome वेब ऐप • सुरक्षित और तेज़", pwaBtn:"⬇ इंस्टॉल",
+    lblTemplate:"वन-टैप टेम्पलेट", tplDark:"🌑 डार्क हाइब्रिड", tplClean:"✨ क्लीन स्टैटिक", tplNeon:"💜 नियॉन पल्स", lblVisualizer:"विज़ुअलाइज़र (लूप)", vizNone:"कोई नहीं", vizWave:"वेवफ़ॉर्म", vizSpectrum:"स्पेक्ट्रम", vizCircle:"सर्कुलर", lblLyrics:"लिरिक्स (वैकल्पिक)", lyricsPh:"टाइमस्टैम्प वाला LRC या साधारण लिरिक लाइन डालें…", lyricsNote:"फ़ास्ट मोड: शुरुआती लिरिक लाइन इंट्रो क्लिप में आएगी ताकि पूरा गाना जल्दी रेंडर हो।", loudnorm:"नॉर्मलाइज़ −14 LUFS", fadeIn:"फ़ेड इन", fadeOut:"फ़ेड आउट", audioFxNote:"नॉर्मलाइज़/फ़ेड के लिए ऑडियो री-एन्कोड चाहिए, इसलिए Original Copy पर ये बंद रहेंगे।", thumbBtn:"🖼️ JPG थंबनेल", pwaTitle:"Zenith Optix ऐप इंस्टॉल करें", pwaSub:"Chrome वेब ऐप • सुरक्षित और तेज़", pwaBtn:"⬇ इंस्टॉल",
     pwaManual:"ऊपर Chrome मेनू (⋮) टैप करें → Install app / Add to Home screen चुनें।", pwaInstalled:"✅ Zenith Optix ऐप इंस्टॉल हो गया!"
   },
   pt:{
     badge:"100% Grátis para sempre • Sem marca d'água • 100% Privado",
     title1:"Estúdio de Vídeo e Áudio", title2:"MP4 Profissional",
-    lead:"Verifique especificações, gere MP4 nítidos em 1080p, 2K ou 4K 120FPS, ou transforme qualquer faixa MP3/WAV + capa em vídeo 9:16 ou 16:9 pronto para lançamento—direto no navegador.",
+    lead:"Verifique especificações, gere MP4 nítidos em 1080p/2K/4K e converta formatos em segundos com stream copy, ou transforme qualquer faixa MP3/WAV + capa em vídeo 9:16 ou 16:9 pronto para lançamento—direto no navegador.",
     pill1:"🛡️ 100% Privado no Dispositivo", pill2:"⚡ Sem login / Sem servidor", pill3:"🎬 Motor FFmpeg real",
-    tabVideo:"🎬 Otimizador de Vídeo", tabAudio:"🎵 Áudio + Capa → MP4",
+    tabVideo:"🎬 Otimizador", tabConvert:"🔄 Conversor", tabAudio:"🎵 Áudio → MP4",
     s1title:"Envio e verificação instantânea", drop:"Toque ou arraste um vídeo aqui",
     res:"Resolução", ratio:"Proporção", dur:"Duração", size:"Tamanho",
     ok:"✅ Pronto para o TikTok: vertical 9:16 e qualidade HD.",
     warn:"⚠️ Não ideal: use vertical 9:16 em 1080×1920 ou superior.",
-    s2title:"Escolha a qualidade", clarity:"Mais Nitidez", audioClean:"Áudio 48kHz Limpo",
+    s2title:"Escolha a qualidade", clarity:"Mais Nitidez", audioClean:"Áudio inteligente (copiar se possível)", frameMode:"Modo de Quadro", frameKeep:"Manter Proporção", framePortrait:"Retrato 9:16", origFps:"FPS Original (lento)", cvTitle:"Conversor Rápido de Vídeo", cvDrop:"Toque ou arraste um vídeo aqui", cvCodec:"Codec Vídeo / Áudio", cvOut:"Formato de Saída", cvQuality:"Qualidade (se recodificar)", cvConvert:"Converter Vídeo", navConvert:"Conversor",
     encode:"Otimizar vídeo", encoding:"Processando no navegador…",
     acTitle:"Estúdio Áudio + Capa → MP4",
     dropAudio:"Enviar áudio MP3 / WAV", dropCover:"Enviar capa (JPG/PNG)",
@@ -691,48 +809,91 @@ const I18N = {
     comText:"Não precisa de dinheiro. Siga ou entre no bot para receber lançamentos e novas ferramentas grátis.",
     ytSub:"Músicas e Vídeos", fbSub:"Novidades", webSub:"Site Oficial", botSub:"Bot Telegram",
     footer:"Feito para criadores", nav1:"Otimizador", nav2:"Áudio→MP4", nav3:"Guia",
-    pwaTitle:"Instalar App Zenith Optix", pwaSub:"App do Chrome • Rápido e Seguro", pwaBtn:"⬇ Instalar",
+    lblTemplate:"Modelos Rápidos", tplDark:"🌑 Dark Hybrid", tplClean:"✨ Estático Limpo", tplNeon:"💜 Neon Pulse", lblVisualizer:"Visualizador (Loop)", vizNone:"Nenhum", vizWave:"Waveform", vizSpectrum:"Espectro", vizCircle:"Circular", lblLyrics:"Letra (Opcional)", lyricsPh:"Cole LRC com tempos ou linhas da letra…", lyricsNote:"Modo rápido: as primeiras linhas entram no clipe de introdução para renderizar rápido.", loudnorm:"Normalizar −14 LUFS", fadeIn:"Fade In", fadeOut:"Fade Out", audioFxNote:"Normalizar/fades exigem recodificar o áudio, por isso ficam desligados com Cópia Original.", thumbBtn:"🖼️ Miniatura JPG", pwaTitle:"Instalar App Zenith Optix", pwaSub:"App do Chrome • Rápido e Seguro", pwaBtn:"⬇ Instalar",
     pwaManual:"Toque no menu do Chrome (⋮) → Instalar aplicativo / Adicionar à tela inicial.", pwaInstalled:"✅ App Zenith Optix instalado!"
   }
 };
 
 const $ = id => document.getElementById(id);
-const navLang = (navigator.language || "en").toLowerCase();
-let lang = localStorage.getItem("lang") ||
-  (navLang.startsWith("bn") ? "bn" : navLang.startsWith("hi") ? "hi" : navLang.startsWith("pt") ? "pt" : "en");
+function langFromCountry(code){
+  const c = String(code || "").trim().toUpperCase();
+  if(c === "BD") return "bn";
+  if(c === "IN" || c === "NP") return "hi";
+  if(["BR","PT","AO","MZ"].includes(c)) return "pt";
+  return "en";
+}
+function langFromNavigator(languages){
+  for(const raw of (languages || [])){
+    const l = String(raw || "").toLowerCase();
+    if(l.startsWith("bn")) return "bn";
+    if(l.startsWith("hi")) return "hi";
+    if(l.startsWith("pt")) return "pt";
+    if(l.startsWith("en")) return "en";
+  }
+  return "en";
+}
+function parseTraceLoc(text){
+  const m = String(text || "").match(/^loc=([A-Za-z]{2})\s*$/m);
+  return m ? m[1].toUpperCase() : "";
+}
+let manualLang = "";
+try{ manualLang = localStorage.getItem("zenithLangManual") || ""; }catch{}
+let lang = I18N[manualLang] ? manualLang : langFromNavigator(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
 let lastSpecOk = null;
 
-function applyLang(l){
+function applyLang(l, manual){
   lang = I18N[l] ? l : "en";
   document.documentElement.lang = lang;
-  localStorage.setItem("lang", lang);
+  if(manual){
+    manualLang = lang;
+    try{ localStorage.setItem("zenithLangManual", lang); localStorage.setItem("lang", lang); }catch{}
+  }
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     const v = I18N[lang][el.dataset.i18n];
     if(v) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+    const v = I18N[lang][el.dataset.i18nPlaceholder];
+    if(v) el.placeholder = v;
   });
   document.querySelectorAll(".lang-switch button").forEach(b=>
     b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if(lastSpecOk !== null) renderScore(lastSpecOk);
 }
 document.querySelectorAll(".lang-switch button").forEach(b=>
-  b.addEventListener("click", ()=>applyLang(b.dataset.lang)));
+  b.addEventListener("click", ()=>applyLang(b.dataset.lang, true)));
+async function refineLangByCountry(){
+  if(manualLang || location.protocol === "file:") return;
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 2500);
+    const res = await fetch("/cdn-cgi/trace", { signal: ctrl.signal, cache: "no-store" });
+    clearTimeout(timer);
+    if(!res.ok || manualLang) return;
+    const loc = parseTraceLoc(await res.text());
+    if(loc && !manualLang) applyLang(langFromCountry(loc), false);
+  }catch{}
+}
 
 /* ---------- Mode Tabs ---------- */
 function switchMode(mode){
-  const isAudio = mode === "audio";
-  $("panelVideo").hidden = isAudio;
-  $("panelAudio").hidden = !isAudio;
-  $("tabVideo").setAttribute("aria-selected", String(!isAudio));
-  $("tabAudio").setAttribute("aria-selected", String(isAudio));
-  $("navVideo").classList.toggle("active", !isAudio);
-  $("navAudio").classList.toggle("active", isAudio);
+  const panels = { video:"panelVideo", convert:"panelConvert", audio:"panelAudio" };
+  const tabs = { video:"tabVideo", convert:"tabConvert", audio:"tabAudio" };
+  const navs = { video:"navVideo", convert:"navConvert", audio:"navAudio" };
+  for(const k of Object.keys(panels)){
+    $(panels[k]).hidden = k !== mode;
+    $(tabs[k]).setAttribute("aria-selected", String(k === mode));
+    $(navs[k]).classList.toggle("active", k === mode);
+  }
   $("navGuide").classList.remove("active");
 }
 $("tabVideo").addEventListener("click", ()=>switchMode("video"));
+$("tabConvert").addEventListener("click", ()=>switchMode("convert"));
 $("tabAudio").addEventListener("click", ()=>switchMode("audio"));
 $("navVideo").addEventListener("click", e=>{ e.preventDefault(); switchMode("video"); $("panelVideo").scrollIntoView({behavior:"smooth"}); });
+$("navConvert").addEventListener("click", e=>{ e.preventDefault(); switchMode("convert"); $("panelConvert").scrollIntoView({behavior:"smooth"}); });
 $("navAudio").addEventListener("click", e=>{ e.preventDefault(); switchMode("audio"); $("panelAudio").scrollIntoView({behavior:"smooth"}); });
-$("navGuide").addEventListener("click", ()=>{ $("navVideo").classList.remove("active"); $("navAudio").classList.remove("active"); $("navGuide").classList.add("active"); });
+$("navGuide").addEventListener("click", ()=>{ ["navVideo","navConvert","navAudio"].forEach(id=>$(id).classList.remove("active")); $("navGuide").classList.add("active"); });
 
 /* ---------- Shared Helpers ---------- */
 const fmtSize = b => b > 1e9 ? (b/1e9).toFixed(2)+" GB" : (b/1e6).toFixed(2)+" MB";
@@ -751,6 +912,76 @@ function parseLogTimeSec(msg){
   const m = msg && msg.match(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/);
   if(!m) return null;
   return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
+}
+
+
+const VIDEO_EXTS = [".mp4",".mov",".mkv",".webm",".avi",".wmv",".flv",".3gp",".m4v",".ts"];
+function isVideoFile(file){
+  if(!file) return false;
+  if(file.type && file.type.startsWith("video/")) return true;
+  return VIDEO_EXTS.includes(getExt(file.name, ""));
+}
+const MB = 1024 * 1024;
+function guardrailCheck(file, durSec, willReencode){
+  if(file.size > 400 * MB){
+    throw new Error(lang === "bn"
+      ? "ফাইলটা ৪০০ MB-এর বেশি। ব্রাউজারের মেমোরিতে এত বড় ফাইল প্রসেস করলে ট্যাব ক্র্যাশ করতে পারে। ছোট ফাইল দিন, অথবা কনভার্টারে fast-copy সম্ভব এমন ফরম্যাট বাছুন।"
+      : "This file is over 400 MB. Processing it in browser memory can crash the tab. Use a smaller file, or pick a converter format that allows fast copy.");
+  }
+  if(willReencode && (file.size > 150 * MB || (durSec || 0) > 300)){
+    return lang === "bn"
+      ? "সতর্কবার্তা: ফাইলটা বড়/লম্বা, রি-এনকোডে অনেক সময় লাগতে পারে এবং ফোন গরম হতে পারে। তবু চালাবেন?"
+      : "Warning: this file is large/long. Re-encoding can take a long time and heat up the phone. Continue anyway?";
+  }
+  return null;
+}
+function parseSpeedX(msg){
+  const m = msg && msg.match(/speed=\s*([0-9.]+)x/);
+  return m ? parseFloat(m[1]) : null;
+}
+function makeEtaTracker(totalSec){
+  let smooth = null;
+  return (doneSec, msg)=>{
+    const sp = parseSpeedX(msg || "");
+    if(sp && sp > 0) smooth = smooth === null ? sp : smooth * 0.7 + sp * 0.3;
+    if(!totalSec || doneSec === null || doneSec === undefined || !smooth) return "";
+    const remain = Math.max(0, (totalSec - doneSec) / smooth);
+    const eta = remain >= 90 ? Math.ceil(remain / 60) + " min" : Math.ceil(remain) + "s";
+    return ` • ETA ~${eta} (${smooth.toFixed(2)}x)`;
+  };
+}
+async function probeStreams(ff, inName){
+  const lines = [];
+  const prevLog = activeLogCb;
+  activeLogCb = msg=>{ if(msg) lines.push(msg); };
+  try{ await ff.exec(["-i", inName]); }catch{}
+  activeLogCb = prevLog;
+  const text = lines.join("\n");
+  const probe = { duration:0, videoCodec:null, audioCodec:null, pixFmt:null, width:0, height:0, fps:0 };
+  const dm = text.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  if(dm) probe.duration = (+dm[1]) * 3600 + (+dm[2]) * 60 + (+dm[3]);
+  for(const line of text.split("\n")){
+    const vm = line.match(/Stream #\d+:\d+[^:]*:\s*Video:\s*([a-zA-Z0-9_]+)/);
+    if(vm && !probe.videoCodec){
+      probe.videoCodec = vm[1].toLowerCase();
+      const rest = line.slice(line.indexOf("Video:"));
+      const parts = rest.split(",").map(x=>x.trim());
+      if(parts[1]) probe.pixFmt = parts[1].split(/\s|\(/)[0];
+      const rm = rest.match(/(\d{2,5})x(\d{2,5})/);
+      if(rm){ probe.width = +rm[1]; probe.height = +rm[2]; }
+      const fm = rest.match(/([0-9.]+)\s*fps/) || rest.match(/([0-9.]+)\s*tbr/);
+      if(fm) probe.fps = parseFloat(fm[1]);
+    }
+    const am = line.match(/Stream #\d+:\d+[^:]*:\s*Audio:\s*([a-zA-Z0-9_]+)/);
+    if(am && !probe.audioCodec) probe.audioCodec = am[1].toLowerCase();
+  }
+  return probe;
+}
+function fitDims(w, h, capShort, capLong){
+  if(!w || !h) return null;
+  const scale = Math.min(1, capShort / Math.min(w, h), capLong / Math.max(w, h));
+  const even = v => Math.max(2, Math.round(v * scale / 2) * 2);
+  return { w: even(w), h: even(h) };
 }
 
 /* ---------- Rock-Solid Mobile-Safe FFmpeg.wasm Loader (No Android pthread deadlock) ---------- */
@@ -777,13 +1008,31 @@ function loadExternalScript(src){
   });
 }
 
+const ENGINE_CACHE = "zenith-ffmpeg-engine-v1";
 async function fetchBlobURL(path, mime){
+  const cacheKey = "https://zenith-optix.local/engine/" + path;
+  try{
+    if("caches" in window){
+      const cache = await caches.open(ENGINE_CACHE);
+      const hit = await cache.match(cacheKey);
+      if(hit){
+        const buf = await hit.arrayBuffer();
+        return URL.createObjectURL(new Blob([buf], { type: mime }));
+      }
+    }
+  }catch{}
   let lastErr;
   for(const base of CDN_BASES){
     try{
       const res = await fetch(`${base}/${path}`, { mode: "cors" });
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = await res.arrayBuffer();
+      try{
+        if("caches" in window){
+          const cache = await caches.open(ENGINE_CACHE);
+          await cache.put(cacheKey, new Response(buf.slice(0), { headers: { "Content-Type": mime } }));
+        }
+      }catch{}
       return URL.createObjectURL(new Blob([buf], { type: mime }));
     }catch(e){
       lastErr = e;
@@ -796,11 +1045,11 @@ async function ensureFFmpeg(onStatus){
   if(ffmpegLoaded && ffmpegInstance) return ffmpegInstance;
 
   if(!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg){
-    onStatus("Downloading FFmpeg Engine (~30 MB, cached once)…", 4);
+    onStatus("Loading FFmpeg Engine (~30 MB first time, then cached)…", 4);
     let loadedScript = false;
     for(const base of CDN_BASES){
       try{
-        await loadExternalScript(`${base}/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js`);
+        await loadExternalScript(await fetchBlobURL("@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js", "text/javascript"));
         loadedScript = true;
         break;
       }catch{}
@@ -835,7 +1084,7 @@ async function ensureFFmpeg(onStatus){
       await inst.load({ classWorkerURL: workerURL, coreURL, wasmURL });
       ffmpegInstance = inst;
       ffmpegLoaded = true;
-      $("engineText").textContent = "GPU Canvas + FFmpeg v3.3 Active";
+      $("engineText").textContent = "GPU Canvas + FFmpeg v4.0 Active";
       return ffmpegInstance;
     }catch(err){
       lastErr = err;
@@ -1048,10 +1297,131 @@ function drawParticlesOnCtx(ctx, type, particles, w, h, normT){
   ctx.restore();
 }
 
+function vizBars(style, normT, count){
+  const n = Math.max(1, count || 32);
+  const out = [];
+  for(let i=0;i<n;i++){
+    const x = i / Math.max(1, n - 1);
+    let v;
+    if(style === "spectrum"){
+      v = .34 + .30*Math.sin(Math.PI*2*(normT*2 + x*3)) + .22*Math.sin(Math.PI*2*(normT*3 - x*7)) + .14*Math.sin(Math.PI*2*(normT + x*13));
+      v *= 1 - x*.38;
+    }else if(style === "circular"){
+      v = .42 + .34*Math.sin(Math.PI*2*(normT*2 + x*4)) + .20*Math.sin(Math.PI*2*(normT*4 - x*9));
+    }else{
+      v = .40 + .32*Math.sin(Math.PI*2*(normT*2 + x*2)) + .20*Math.sin(Math.PI*2*(normT*3 + x*5));
+      v *= .72 + .28*Math.sin(Math.PI*x);
+    }
+    out.push(Math.max(.06, Math.min(1, v)));
+  }
+  return out;
+}
+function parseLyrics(text, durationSec){
+  const rawLines = String(text || "").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const timed = [];
+  const plain = [];
+  for(const line of rawLines){
+    const stamps = [...line.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
+    const clean = line.replace(/\[[^\]]*\]/g, "").trim();
+    if(!clean) continue;
+    if(stamps.length){
+      for(const m of stamps){
+        const frac = m[3] ? Number("0." + m[3]) : 0;
+        timed.push({ time:(+m[1])*60 + (+m[2]) + frac, text:clean });
+      }
+    }else plain.push(clean);
+  }
+  if(timed.length) return timed.sort((a,b)=>a.time-b.time).slice(0, 300);
+  const span = durationSec > 0 ? durationSec : plain.length * 4;
+  const step = plain.length ? span / plain.length : 4;
+  return plain.slice(0, 300).map((text,i)=>({ time:i*step, text }));
+}
+function lyricAt(lines, tSec){
+  if(!lines || !lines.length) return "";
+  let current = "";
+  for(const line of lines){
+    if(line.time <= tSec) current = line.text;
+    else break;
+  }
+  if(!current && lines[0].time <= tSec + 4) current = lines[0].text;
+  return current;
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath();
+}
+function drawVisualizer(ctx, style, w, h, normT){
+  if(!style || style === "none") return;
+  const grad = ctx.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0,"rgba(37,244,238,.95)");
+  grad.addColorStop(.52,"rgba(139,92,246,.95)");
+  grad.addColorStop(1,"rgba(254,44,85,.95)");
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.shadowColor = "rgba(139,92,246,.75)";
+  ctx.shadowBlur = Math.max(8, w*.012);
+  if(style === "circular"){
+    const cx=w/2, cy=h*.50, base=Math.min(w,h)*.235;
+    const pulse = 1 + .045*Math.sin(Math.PI*2*normT*2);
+    ctx.strokeStyle=grad; ctx.lineWidth=Math.max(3,w*.006);
+    ctx.beginPath(); ctx.arc(cx,cy,base*pulse,0,Math.PI*2); ctx.stroke();
+    const vals=vizBars(style,normT,56);
+    ctx.lineCap="round";
+    vals.forEach((v,i)=>{
+      const a=(i/vals.length)*Math.PI*2 - Math.PI/2;
+      const r1=base*1.06, r2=r1+Math.min(w,h)*.11*v;
+      ctx.strokeStyle=i%3===0?"rgba(37,244,238,.95)":i%3===1?"rgba(139,92,246,.95)":"rgba(254,44,85,.95)";
+      ctx.lineWidth=Math.max(3,w*.007);
+      ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1); ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2); ctx.stroke();
+    });
+  }else{
+    const count=style==="spectrum"?64:36;
+    const vals=vizBars(style,normT,count);
+    const areaW=w*.82, x0=(w-areaW)/2, gap=areaW/count, bw=Math.max(3,gap*.58);
+    const baseY=h*.86, maxH=h*(style==="spectrum"?.17:.13);
+    vals.forEach((v,i)=>{
+      const bh=Math.max(6,maxH*v), x=x0+i*gap+(gap-bw)/2;
+      if(style==="waveform"){
+        roundRectPath(ctx,x,baseY-bh/2,bw,bh,bw/2);
+      }else{
+        roundRectPath(ctx,x,baseY-bh,bw,bh,bw/2);
+      }
+      ctx.fill();
+    });
+  }
+  ctx.restore();
+}
+function drawLyricLine(ctx, text, w, h){
+  if(!text) return;
+  ctx.save();
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  const fontStack='"Sora","Anek Bangla","Hind",system-ui,sans-serif';
+  let size=w>=1600?44:40;
+  ctx.font=`700 ${size}px ${fontStack}`;
+  const maxW=w*.84;
+  const words=String(text).split(/\s+/), lines=[]; let cur="";
+  for(const word of words){
+    const next=cur?cur+" "+word:word;
+    if(ctx.measureText(next).width>maxW && cur){ lines.push(cur); cur=word; }else cur=next;
+    if(lines.length>=2) break;
+  }
+  if(cur && lines.length<2) lines.push(cur);
+  const lh=size*1.28, boxH=lh*lines.length+34, boxW=Math.min(w*.90,maxW+56);
+  const x=(w-boxW)/2, y=h*.795-boxH/2;
+  ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=24;
+  ctx.fillStyle="rgba(5,5,14,.62)";
+  roundRectPath(ctx,x,y,boxW,boxH,24); ctx.fill();
+  ctx.shadowBlur=0; ctx.strokeStyle="rgba(37,244,238,.38)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.shadowColor="rgba(0,0,0,.85)"; ctx.shadowBlur=12;
+  lines.forEach((line,i)=>ctx.fillText(line,w/2,y+17+lh*(i+.5),maxW));
+  ctx.restore();
+}
 async function encodeCanvasClip({
   ff, baseCanvas, titleCanvas, particles, particleType,
   hasMotion, withTitleFade, loopSec, fps, w, h, outClipName,
-  onStageProgress
+  visualizer, lyricLines, onStageProgress
 }){
   const totalFrames = Math.max(1, Math.round(loopSec * fps));
   const frameCanvas = document.createElement("canvas");
@@ -1079,6 +1449,7 @@ async function encodeCanvasClip({
       if(particles.length){
         drawParticlesOnCtx(ctx, particleType, particles, w, h, normT);
       }
+      drawVisualizer(ctx, visualizer || "none", w, h, normT);
 
       if(withTitleFade && titleCanvas){
         let alpha = 0;
@@ -1093,9 +1464,12 @@ async function encodeCanvasClip({
           ctx.restore();
         }
       }
+      if(lyricLines && lyricLines.length){
+        drawLyricLine(ctx, lyricAt(lyricLines, tSec), w, h);
+      }
 
       const fname = `cf_${String(i).padStart(4, "0")}.jpg`;
-      const jpgBytes = await canvasToJpegBytes(frameCanvas, 0.88);
+      const jpgBytes = await canvasToJpegBytes(frameCanvas, 0.82);
       await ff.writeFile(fname, jpgBytes);
       written.push(fname);
 
@@ -1163,7 +1537,9 @@ async function probeAudioDuration(file){
 const fileInput = $("fileInput"), dz = $("dropzone");
 let currentVideoFile = null;
 let currentVideoDur = 0;
+let currentVideoW = 0, currentVideoH = 0;
 let videoPreset = "1080";
+let videoFrame = "keep";
 let videoPrevBlob = null;
 
 function renderScore(ok){
@@ -1174,15 +1550,25 @@ function renderScore(ok){
 }
 
 function inspectVideo(file){
-  if(!file || !file.type.startsWith("video/")) return;
+  if(!isVideoFile(file)) return;
   currentVideoFile = file;
+  currentVideoW = 0; currentVideoH = 0; currentVideoDur = 0;
   dz.classList.add("ready");
+  const warn = $("vWarn");
+  if(file.size > 400 * MB){
+    warn.hidden = false;
+    warn.textContent = lang === "bn" ? "⚠️ ফাইলটা ৪০০ MB-এর বেশি, ব্রাউজারে প্রসেস করা যাবে না।" : "⚠️ Over 400 MB — too large for in-browser processing.";
+  }else if(file.size > 150 * MB){
+    warn.hidden = false;
+    warn.textContent = lang === "bn" ? "⚠️ বড় ফাইল: রি-এনকোডে অনেক সময় লাগতে পারে।" : "⚠️ Large file: re-encoding may take a long time.";
+  }else warn.hidden = true;
   $("videoFileName").textContent = `${file.name} (${fmtSize(file.size)})`;
   const url = URL.createObjectURL(file);
   const v = document.createElement("video");
   v.preload = "metadata";
   v.onloadedmetadata = ()=>{
     const w = v.videoWidth, h = v.videoHeight, g = gcd(w,h);
+    currentVideoW = w; currentVideoH = h;
     currentVideoDur = v.duration || 0;
     $("spRes").textContent   = `${w}×${h}`;
     $("spRatio").textContent = `${w/g}:${h/g}`;
@@ -1210,6 +1596,10 @@ document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("cl
   videoPreset = btn.dataset.preset;
   document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
 }));
+document.querySelectorAll("[data-frame]").forEach(btn=>btn.addEventListener("click", ()=>{
+  videoFrame = btn.dataset.frame;
+  document.querySelectorAll("[data-frame]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+}));
 
 $("vCancelBtn").addEventListener("click", ()=>{
   resetFFmpegAfterCancel();
@@ -1222,6 +1612,16 @@ $("vCancelBtn").addEventListener("click", ()=>{
 
 $("encodeBtn").addEventListener("click", async ()=>{
   if(!currentVideoFile || ffmpegBusy) return;
+  try{ guardrailCheck(currentVideoFile, currentVideoDur, true); }
+  catch(e){ $("vError").textContent = "⚠️ " + e.message; $("vError").hidden = false; return; }
+  if(videoPreset !== "1080"){
+    const msg = lang === "bn"
+      ? "2K/4K প্রিসেট single-thread এনকোডে খুব ধীর, ছোট ক্লিপ ছাড়া অনেক সময় লাগতে পারে। তবু চালাবেন?"
+      : "2K/4K is very slow with single-thread encoding and can take a very long time except for short clips. Continue anyway?";
+    if(!confirm(msg)) return;
+  }
+  const bigWarn = guardrailCheck(currentVideoFile, currentVideoDur, true);
+  if(bigWarn && !confirm(bigWarn)) return;
   ffmpegBusy = true;
   cancelRequested = false;
   const btn = $("encodeBtn");
@@ -1245,22 +1645,39 @@ $("encodeBtn").addEventListener("click", async ()=>{
   const outName = "out_vid.mp4";
 
   try{
-    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
+    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "Engine downloads once, then stays cached on this device."));
 
     setProg("Reading video into memory…", 16, currentVideoFile.name);
     const vidBytes = new Uint8Array(await currentVideoFile.arrayBuffer());
     await ff.writeFile(inName, vidBytes);
 
-    let w = 1080, h = 1920, crf = "20", mr = "15M", bs = "30M", lvl = "4.2";
-    if(videoPreset === "2k"){
-      w = 1440; h = 2560; crf = "19"; mr = "25M"; bs = "50M"; lvl = "5.1";
-    }else if(videoPreset === "4k"){
-      w = 2160; h = 3840; crf = "18"; mr = "45M"; bs = "90M"; lvl = "5.2";
-    }
+    const probe = await probeStreams(ff, inName);
+    const srcW = currentVideoW || probe.width, srcH = currentVideoH || probe.height;
+    if(probe.duration > 0) currentVideoDur = probe.duration;
 
-    const filters = [
-      `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${w}:${h},setsar=1`
-    ];
+    const caps = { "1080":[1080,1920,"23","12M","24M","4.2"], "2k":[1440,2560,"22","20M","40M","5.1"], "4k":[2160,3840,"21","35M","70M","5.2"] };
+    const [capShort, capLong, crf, mr, bs, lvl] = caps[videoPreset] || caps["1080"];
+
+    let filter, outW = srcW, outH = srcH;
+    if(videoFrame === "portrait" && srcW && srcH){
+      let cropW = Math.min(srcW, Math.floor(srcH * 9 / 16));
+      let cropH = Math.floor(cropW * 16 / 9);
+      if(cropH > srcH){ cropH = srcH; cropW = Math.floor(cropH * 9 / 16); }
+      cropW = Math.max(2, cropW - (cropW % 2)); cropH = Math.max(2, cropH - (cropH % 2));
+      const fit = fitDims(cropW, cropH, capShort, capLong);
+      outW = fit.w; outH = fit.h;
+      filter = `crop=${cropW}:${cropH},scale=${outW}:${outH}:flags=fast_bilinear,setsar=1`;
+    }else if(srcW && srcH){
+      const fit = fitDims(srcW, srcH, capShort, capLong);
+      outW = fit.w; outH = fit.h;
+      filter = (outW === srcW && outH === srcH)
+        ? "setsar=1"
+        : `scale=${outW}:${outH}:flags=fast_bilinear,setsar=1`;
+    }else{
+      filter = `scale='min(${capLong},iw)':'min(${capLong},ih)':force_original_aspect_ratio=decrease:force_divisible_by=2:flags=fast_bilinear,setsar=1`;
+      outW = capShort; outH = capLong;
+    }
+    const filters = [filter];
     if($("optClarity").checked){
       filters.push("unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.04:saturation=1.05");
     }
@@ -1268,6 +1685,7 @@ $("encodeBtn").addEventListener("click", async ()=>{
     const args = [
       "-y", "-i", inName,
       "-map_metadata", "-1",
+      "-map", "0:v:0", "-map", "0:a?",
       "-vf", filters.join(","),
       "-c:v", "libx264",
       "-preset", "ultrafast",
@@ -1276,14 +1694,17 @@ $("encodeBtn").addEventListener("click", async ()=>{
       "-pix_fmt", "yuv420p",
       "-profile:v", "high", "-level", lvl,
     ];
-    if($("optAudioClean").checked){
-      args.push("-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2");
-    }else{
+    if(!$("optOriginalFps").checked) args.push("-r", "30");
+    const smartAudio = $("optAudioClean").checked;
+    if(probe.audioCodec && smartAudio && ["aac","mp3"].includes(probe.audioCodec)){
       args.push("-c:a", "copy");
+    }else if(probe.audioCodec){
+      args.push("-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2");
     }
     args.push("-movflags", "+faststart", outName);
+    const w = outW, h = outH;
 
-    setProg("Encoding MP4…", 20, `${w}×${h} • Native FPS • H.264`);
+    setProg("Encoding MP4…", 20, `${w}×${h} • ${$("optOriginalFps").checked ? "Original FPS" : "30 FPS"} • H.264`);
     let lastLog = "";
     const updateEncProg = ratio=>{
       const r = Math.max(0, Math.min(0.99, ratio));
@@ -1294,12 +1715,13 @@ $("encodeBtn").addEventListener("click", async ()=>{
       if((!r || r < 0) && currentVideoDur > 0 && time > 0) r = (time / 1_000_000) / currentVideoDur;
       if(r > 0) updateEncProg(r);
     };
+    const eta = makeEtaTracker(currentVideoDur);
     activeLogCb = msg=>{
+      const sec = parseLogTimeSec(msg);
       if(msg && (msg.includes("frame=") || msg.includes("speed=") || msg.includes("time="))){
-        lastLog = msg.trim().slice(0, 85);
+        lastLog = msg.trim().slice(0, 85) + eta(sec, msg);
         $("vProgressDetail").textContent = lastLog;
       }
-      const sec = parseLogTimeSec(msg);
       if(sec !== null && currentVideoDur > 0) updateEncProg(sec / currentVideoDur);
     };
 
@@ -1341,10 +1763,25 @@ $("encodeBtn").addEventListener("click", async ()=>{
 /* ==================== PANEL 2 LOGIC: AUDIO + COVER -> MP4 (TURBO SEAMLESS LOOP) ==================== */
 let acAudioFile = null, acCoverFile = null, acAudioDur = 0;
 let acPrevBlob = null;
-const acOpts = { ratio:"9:16", fit:"crop", audio:"aac320", motion:"none", particles:"none" };
+const acOpts = { ratio:"9:16", fit:"crop", audio:"aac320", motion:"none", particles:"none", visualizer:"none" };
 
 function updateAcReady(){
   $("acRenderBtn").disabled = !(acAudioFile && acCoverFile);
+  $("acThumbBtn").disabled = !acCoverFile;
+}
+function acDims(){
+  if(acOpts.ratio === "16:9") return [1920,1080];
+  if(acOpts.ratio === "1:1") return [1080,1080];
+  return [1080,1920];
+}
+function setAcOption(attr, key, value){
+  acOpts[key] = value;
+  document.querySelectorAll(`[${attr}]`).forEach(b=>b.setAttribute("aria-pressed", String(b.getAttribute(attr)===value)));
+}
+function updateAcAudioFxState(){
+  const copy = acOpts.audio === "copy" && acAudioFile && [".mp3",".m4a",".aac"].includes(getExt(acAudioFile.name, ".mp3"));
+  ["acLoudnorm","acFadeIn","acFadeOut"].forEach(id=>{ $(id).disabled = copy; });
+  $("acAudioFxNote").hidden = !copy;
 }
 
 async function handleAudioFile(file){
@@ -1357,6 +1794,7 @@ async function handleAudioFile(file){
     $("audioFileMeta").textContent = `${file.name} • ${fmtDur(acAudioDur)} • ${fmtSize(file.size)}`;
   }
   updateAcReady();
+  updateAcAudioFxState();
 }
 
 function handleCoverFile(file){
@@ -1384,6 +1822,54 @@ bindOptionGroup("data-ac-fit", "fit");
 bindOptionGroup("data-ac-audio", "audio");
 bindOptionGroup("data-ac-motion", "motion");
 bindOptionGroup("data-ac-particles", "particles");
+bindOptionGroup("data-ac-visualizer", "visualizer");
+document.querySelectorAll("[data-ac-audio]").forEach(btn=>btn.addEventListener("click", updateAcAudioFxState));
+document.querySelectorAll("[data-ac-template]").forEach(btn=>btn.addEventListener("click", ()=>{
+  document.querySelectorAll("[data-ac-template]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+  const t = btn.dataset.acTemplate;
+  if(t === "dark"){
+    setAcOption("data-ac-visualizer","visualizer","waveform");
+    setAcOption("data-ac-motion","motion","subtle");
+    setAcOption("data-ac-particles","particles","dust");
+  }else if(t === "neon"){
+    setAcOption("data-ac-visualizer","visualizer","circular");
+    setAcOption("data-ac-motion","motion","subtle");
+    setAcOption("data-ac-particles","particles","none");
+  }else{
+    setAcOption("data-ac-visualizer","visualizer","none");
+    setAcOption("data-ac-motion","motion","none");
+    setAcOption("data-ac-particles","particles","none");
+  }
+}));
+$("acThumbBtn").addEventListener("click", async ()=>{
+  if(!acCoverFile) return;
+  try{
+    const [w,h] = acDims();
+    const img = await loadImageFromFile(acCoverFile);
+    const canvas = buildBaseCoverCanvas(img, w, h, acOpts.fit);
+    const ctx = canvas.getContext("2d");
+    drawVisualizer(ctx, acOpts.visualizer, w, h, .25);
+    const titleText = $("acTitleInput").value.trim(), subText = $("acSubInput").value.trim();
+    if(titleText || subText){
+      const overlay = await buildTitleOverlayCanvas(titleText, subText, w, h);
+      ctx.drawImage(overlay, 0, 0, w, h);
+    }
+    const lines = parseLyrics($("acLyricsInput").value, acAudioDur || 180);
+    if(lines.length) drawLyricLine(ctx, lines[0].text, w, h);
+    canvas.toBlob(blob=>{
+      if(!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ZenithOptix_${getStem(acAudioFile ? acAudioFile.name : "cover","cover")}_${acOpts.ratio.replace(":","x")}_thumbnail.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    }, "image/jpeg", .92);
+  }catch(err){
+    $("acError").textContent = "⚠️ " + (err.message || err);
+    $("acError").hidden = false;
+  }
+});
+updateAcAudioFxState();
 
 $("acCancelBtn").addEventListener("click", ()=>{
   resetFFmpegAfterCancel();
@@ -1424,16 +1910,20 @@ $("acRenderBtn").addEventListener("click", async ()=>{
   const tempFiles = [audioName, loopClip, introClip, concatFile, outName, "still.jpg"];
 
   try{
-    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "First load caches FFmpeg in your browser."));
+    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "Engine downloads once, then stays cached on this device."));
 
-    const w = acOpts.ratio === "16:9" ? 1920 : 1080;
-    const h = acOpts.ratio === "16:9" ? 1080 : 1920;
+    const [w, h] = acDims();
     const dur = acAudioDur > 0 ? acAudioDur : (await probeAudioDuration(acAudioFile)) || 180;
     const titleText = $("acTitleInput").value.trim();
     const subText = $("acSubInput").value.trim();
     const hasTitle = Boolean(titleText || subText);
     const hasMotion = acOpts.motion === "subtle";
     const hasParticles = acOpts.particles !== "none";
+    const hasVisualizer = acOpts.visualizer !== "none";
+    const lyricLines = parseLyrics($("acLyricsInput").value, dur);
+    const hasLyrics = lyricLines.length > 0;
+    const animated = hasMotion || hasParticles || hasVisualizer;
+    const introNeeded = hasTitle || hasLyrics;
 
     setProg("Preparing cover art on GPU…", 15, `${w}×${h} • ${acOpts.fit}`);
     const coverImg = await loadImageFromFile(acCoverFile);
@@ -1446,17 +1936,25 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     await ff.writeFile(audioName, audioBytes);
 
     const canCopyAudio = acOpts.audio === "copy" && [".mp3", ".m4a", ".aac"].includes(audioExt);
+    const audioFilters = [];
+    if(!canCopyAudio && $("acLoudnorm").checked) audioFilters.push("loudnorm=I=-14:TP=-1.5:LRA=11");
+    if(!canCopyAudio && $("acFadeIn").checked) audioFilters.push("afade=t=in:st=0:d=2");
+    if(!canCopyAudio && $("acFadeOut").checked) audioFilters.push(`afade=t=out:st=${Math.max(0,dur-3).toFixed(2)}:d=3`);
     const audioArgs = canCopyAudio
       ? ["-c:a", "copy"]
-      : ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"];
+      : ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2",
+         ...(audioFilters.length ? ["-af", audioFilters.join(",")] : [])];
+    const metadataArgs = [];
+    if(titleText) metadataArgs.push("-metadata", `title=${titleText}`);
+    if(subText) metadataArgs.push("-metadata", `artist=${subText}`);
+    metadataArgs.push("-metadata", "comment=Made with Zenith Optix");
 
-    const encClipFps = (hasMotion || hasParticles) ? 20 : (hasTitle ? 15 : 2);
-    const loopSec = (hasMotion || hasParticles) ? 6 : 2;
+    const encClipFps = (animated || introNeeded) ? 15 : 2;
 
     // ------------------------------------------------------------------
     // STEP A: Build ultra-fast base video loop (only 2s or 6s!)
     // ------------------------------------------------------------------
-    if(!hasMotion && !hasParticles && !hasTitle){
+    if(!animated && !introNeeded){
       setProg("Encoding static cover clip…", 35, `${w}×${h} • Instant mode`);
       const stillBytes = await canvasToJpegBytes(baseCanvas, 0.94);
       await ff.writeFile("still.jpg", stillBytes);
@@ -1470,12 +1968,13 @@ $("acRenderBtn").addEventListener("click", async ()=>{
         loopClip,
       ]);
       if(code !== 0) throw new Error("Static cover encoding failed (code " + code + ").");
-    }else if(!hasMotion && !hasParticles && hasTitle){
+    }else if(!animated && introNeeded){
       // Static cover + 8s Intro Title Fade
-      const introSec = Math.min(8, Math.max(3, Math.floor(dur)));
+      const introSec = Math.min(6, Math.max(3, Math.floor(dur)));
       await encodeCanvasClip({
         ff, baseCanvas, titleCanvas, particles: [], particleType: "none",
-        hasMotion: false, withTitleFade: true, loopSec: introSec, fps: encClipFps,
+        hasMotion: false, withTitleFade: hasTitle, loopSec: introSec, fps: encClipFps,
+        visualizer: "none", lyricLines,
         w, h, outClipName: introClip,
         onStageProgress: (stage, r, info)=>{
           const pct = stage === "draw" ? 20 + r * 28 : 48 + r * 25;
@@ -1496,13 +1995,14 @@ $("acRenderBtn").addEventListener("click", async ()=>{
       ]);
       if(code !== 0) throw new Error("Loop clip encoding failed (code " + code + ").");
     }else{
-      // Motion and/or Particles (Seamless 6-second loop)
-      const clipLoopSec = hasTitle ? 8 : 6;
-      const baseEndPct = hasTitle ? 54 : 84;
+      // Animated seamless loop (4s, 6s when an intro clip is also needed)
+      const clipLoopSec = introNeeded ? 6 : 4;
+      const baseEndPct = introNeeded ? 54 : 84;
 
       await encodeCanvasClip({
         ff, baseCanvas, titleCanvas: null, particles, particleType: acOpts.particles,
         hasMotion, withTitleFade: false, loopSec: clipLoopSec, fps: encClipFps,
+        visualizer: acOpts.visualizer, lyricLines: [],
         w, h, outClipName: loopClip,
         onStageProgress: (stage, r, info)=>{
           const span = baseEndPct - 20;
@@ -1511,10 +2011,11 @@ $("acRenderBtn").addEventListener("click", async ()=>{
         }
       });
 
-      if(hasTitle){
+      if(introNeeded){
         await encodeCanvasClip({
           ff, baseCanvas, titleCanvas, particles, particleType: acOpts.particles,
-          hasMotion, withTitleFade: true, loopSec: clipLoopSec, fps: encClipFps,
+          hasMotion, withTitleFade: hasTitle, loopSec: clipLoopSec, fps: encClipFps,
+          visualizer: acOpts.visualizer, lyricLines,
           w, h, outClipName: introClip,
           onStageProgress: (stage, r, info)=>{
             const span = 84 - baseEndPct;
@@ -1530,10 +2031,10 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     // ------------------------------------------------------------------
     setProg("Muxing full song MP4…", 86, `Joining full ${fmtDur(dur)} audio (zero video re-encode)`);
 
-    const segSec = (hasMotion || hasParticles) ? (hasTitle ? 8 : 6) : 2;
-    const introDur = hasTitle ? ((hasMotion || hasParticles) ? 8 : Math.min(8, Math.max(3, Math.floor(dur)))) : 0;
+    const segSec = animated ? (introNeeded ? 6 : 4) : 2;
+    const introDur = introNeeded ? (animated ? 6 : Math.min(6, Math.max(3, Math.floor(dur)))) : 0;
     const lines = [];
-    if(hasTitle) lines.push(`file '${introClip}'`);
+    if(introNeeded) lines.push(`file '${introClip}'`);
     const remSec = Math.max(segSec, dur - introDur + segSec);
     const repeatCount = Math.max(1, Math.ceil(remSec / segSec));
     for(let k = 0; k < repeatCount; k++) lines.push(`file '${loopClip}'`);
@@ -1557,6 +2058,7 @@ $("acRenderBtn").addEventListener("click", async ()=>{
       "-map", "0:v:0", "-map", "1:a:0",
       "-c:v", "copy",
       ...audioArgs,
+      ...metadataArgs,
       "-t", dur.toFixed(2),
       "-shortest",
       "-movflags", "+faststart",
@@ -1571,7 +2073,7 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     if(acPrevBlob) URL.revokeObjectURL(acPrevBlob);
     acPrevBlob = URL.createObjectURL(blob);
 
-    const ratioTag = acOpts.ratio === "16:9" ? "16x9" : "9x16";
+    const ratioTag = acOpts.ratio.replace(":", "x");
     const dlName = `ZenithOptix_${getStem(acAudioFile.name, "music")}_${ratioTag}.mp4`;
     $("acPreview").src = acPrevBlob;
     $("acDownload").href = acPrevBlob;
@@ -1594,6 +2096,241 @@ $("acRenderBtn").addEventListener("click", async ()=>{
     $("acCancelBtn").hidden = true;
     updateAcReady();
     btn.textContent = I18N[lang].acRender;
+  }
+});
+
+
+/* ==================== PANEL 3 LOGIC: VIDEO CONVERTER ==================== */
+let cvFile = null, cvOut = "mp4", cvQuality = "23", cvPrevBlob = null;
+const CV_MIME = { mp4:"video/mp4", mov:"video/quicktime", mkv:"video/x-matroska", webm:"video/webm", mp3:"audio/mpeg", m4a:"audio/mp4" };
+
+function cvNotice(msg){
+  const n = $("cvNotice");
+  if(msg){ n.textContent = msg; n.hidden = false; } else n.hidden = true;
+}
+function handleCvFile(file){
+  if(!isVideoFile(file)) return;
+  cvFile = file;
+  $("cvDrop").classList.add("ready");
+  $("cvFileMeta").textContent = `${file.name} (${fmtSize(file.size)})`;
+  $("cvSizeVal").textContent = fmtSize(file.size);
+  $("cvCodecVal").textContent = "—"; $("cvResVal").textContent = "—"; $("cvDurVal").textContent = "—";
+  $("cvSpecs").hidden = false;
+  $("cvPath").hidden = true;
+  $("cvBtn").disabled = false;
+  if(file.size > 400 * MB){
+    cvNotice(lang === "bn" ? "⚠️ ফাইলটা ৪০০ MB-এর বেশি, ব্রাউজারে প্রসেস করা যাবে না।" : "⚠️ Over 400 MB — too large for in-browser processing.");
+  }else if(file.size > 150 * MB){
+    cvNotice(lang === "bn" ? "⚠️ বড় ফাইল: fast-copy হলে সেকেন্ডেই হবে, রি-এনকোড হলে অনেক সময় লাগতে পারে।" : "⚠️ Large file: fast copy finishes in seconds, re-encoding may take a long time.");
+  }else cvNotice(null);
+}
+$("cvInput").addEventListener("change", e=>handleCvFile(e.target.files[0]));
+["dragenter","dragover"].forEach(ev=>$("cvDrop").addEventListener(ev, e=>{e.preventDefault();$("cvDrop").classList.add("drag")}));
+["dragleave","drop"].forEach(ev=>$("cvDrop").addEventListener(ev, e=>{e.preventDefault();$("cvDrop").classList.remove("drag")}));
+$("cvDrop").addEventListener("drop", e=>handleCvFile(e.dataTransfer.files[0]));
+document.querySelectorAll("[data-cv-out]").forEach(btn=>btn.addEventListener("click", ()=>{
+  cvOut = btn.dataset.cvOut;
+  document.querySelectorAll("[data-cv-out]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+  if(cvOut === "webm"){
+    cvNotice(lang === "bn" ? "WebM রি-এনকোড (VP8) single-thread-এ ধীর। সোর্স VP8/VP9 হলে fast-copy হবে।" : "WebM re-encoding (VP8) is slow single-threaded. VP8/VP9 sources use fast copy instead.");
+  }else if(cvFile && cvFile.size <= 150 * MB) cvNotice(null);
+}));
+document.querySelectorAll("[data-cv-q]").forEach(btn=>btn.addEventListener("click", ()=>{
+  cvQuality = btn.dataset.cvQ;
+  document.querySelectorAll("[data-cv-q]").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+}));
+$("cvCancelBtn").addEventListener("click", ()=>{
+  resetFFmpegAfterCancel();
+  $("cvCancelBtn").hidden = true;
+  $("cvBtn").disabled = !cvFile;
+  $("cvBtn").textContent = I18N[lang].cvConvert;
+  $("cvProgressLabel").textContent = "Cancelled";
+  $("cvProgressDetail").textContent = "Conversion stopped.";
+});
+
+function decideConvert(probe, out){
+  const v = probe.videoCodec, a = probe.audioCodec;
+  if(out === "mp3" || out === "m4a"){
+    if(!a) return { mode:"error", reason:"no-audio" };
+    if(out === "mp3" && a === "mp3") return { mode:"copy", label:"Fast copy — audio already MP3 (seconds)" };
+    if(out === "m4a" && a === "aac") return { mode:"copy", label:"Fast copy — audio already AAC (seconds)" };
+    return { mode:"audio-encode", label:"Audio encode only — fast" };
+  }
+  if(!v) return { mode:"error", reason:"no-video" };
+  const vOk = {
+    mp4:["h264","hevc","av1","mpeg4"], mov:["h264","hevc","av1","mpeg4"],
+    mkv:null, webm:["vp8","vp9","av1"]
+  }[out];
+  const aOk = {
+    mp4:["aac","mp3","ac3"], mov:["aac","mp3","ac3"],
+    mkv:null, webm:["opus","vorbis"]
+  }[out];
+  const videoCopy = vOk === null || vOk.includes(v);
+  const audioCopy = !a || aOk === null || aOk.includes(a);
+  if(videoCopy && audioCopy) return { mode:"copy", label:"⚡ Fast copy (stream copy) — seconds, zero quality loss" };
+  if(videoCopy && !audioCopy) return { mode:"vcopy-aenc", label:"⚡ Fast: video copy + audio encode only" };
+  if(!videoCopy && audioCopy) return { mode:"venc-acopy", label:"Re-encode video, audio copy — may take minutes" };
+  return { mode:"reencode", label:"Full re-encode — may take minutes" };
+}
+
+$("cvBtn").addEventListener("click", async ()=>{
+  if(!cvFile || ffmpegBusy) return;
+  try{ guardrailCheck(cvFile, 0, false); }
+  catch(e){ $("cvError").textContent = "⚠️ " + e.message; $("cvError").hidden = false; return; }
+  ffmpegBusy = true;
+  cancelRequested = false;
+  const btn = $("cvBtn");
+  btn.disabled = true;
+  btn.textContent = I18N[lang].encoding;
+  $("cvCancelBtn").hidden = false;
+  $("cvError").hidden = true;
+  $("cvResult").hidden = true;
+  $("cvProgressBox").hidden = false;
+  const setProg = (label, pct, detail)=>{
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    $("cvProgressLabel").textContent = label;
+    $("cvProgressPct").textContent = p + "%";
+    $("cvProgressFill").style.width = p + "%";
+    if(detail !== undefined) $("cvProgressDetail").textContent = detail;
+  };
+  let ff = null;
+  const inName = "cv_in" + getExt(cvFile.name, ".mp4");
+  let outExt = cvOut;
+  let outName = "cv_out." + outExt;
+  try{
+    ff = await ensureFFmpeg((msg, p)=>setProg(msg, p, "Engine downloads once, then stays cached on this device."));
+    setProg("Reading file into memory…", 16, cvFile.name);
+    await ff.writeFile(inName, new Uint8Array(await cvFile.arrayBuffer()));
+    setProg("Analyzing streams…", 18, "Checking codecs for fast copy");
+    const probe = await probeStreams(ff, inName);
+    $("cvCodecVal").textContent = `${probe.videoCodec || "—"} / ${probe.audioCodec || "—"}`;
+    $("cvResVal").textContent = probe.width ? `${probe.width}×${probe.height}${probe.fps ? " • " + Math.round(probe.fps) + "fps" : ""}` : "—";
+    $("cvDurVal").textContent = probe.duration ? fmtDur(probe.duration) : "—";
+    let plan = decideConvert(probe, cvOut);
+    if(plan.mode === "error"){
+      throw new Error(plan.reason === "no-audio" ? "No audio stream found in this file." : "No video stream found in this file.");
+    }
+    const pathBox = $("cvPath");
+    pathBox.hidden = false;
+    pathBox.textContent = (lang === "bn" ? "পথ: " : "Path: ") + plan.label;
+    const willReencode = ["venc-acopy","reencode"].includes(plan.mode);
+    const bigWarn = guardrailCheck(cvFile, probe.duration, willReencode);
+    if(bigWarn && !confirm(bigWarn)) throw new Error("Cancelled");
+
+    const buildArgs = (mode, ext)=>{
+      const args = ["-y", "-i", inName, "-map_metadata", "-1"];
+      const fpsCap = !$("cvOriginalFps").checked;
+      if(ext === "mp3" || ext === "m4a"){
+        args.push("-map", "0:a:0", "-vn");
+        if(mode === "copy") args.push("-c:a", "copy");
+        else if(ext === "mp3") args.push("-c:a", "libmp3lame", "-b:a", "192k", "-ar", "48000");
+        else args.push("-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2");
+      }else{
+        args.push("-map", "0:v:0", "-map", "0:a?");
+        if(mode === "copy" || mode === "vcopy-aenc"){
+          args.push("-c:v", "copy");
+          if(probe.videoCodec === "hevc" && (ext === "mp4" || ext === "mov")) args.push("-tag:v", "hvc1");
+        }else if(ext === "webm"){
+          const fit = fitDims(probe.width, probe.height, 1080, 1920);
+          if(fit && (fit.w !== probe.width || fit.h !== probe.height)) args.push("-vf", `scale=${fit.w}:${fit.h}:flags=fast_bilinear,setsar=1`);
+          args.push("-c:v", "libvpx", "-b:v", "2500k", "-deadline", "realtime", "-cpu-used", "5", "-pix_fmt", "yuv420p");
+          if(fpsCap) args.push("-r", "30");
+        }else{
+          const fit = fitDims(probe.width, probe.height, 1080, 1920);
+          const vf = fit && (fit.w !== probe.width || fit.h !== probe.height)
+            ? `scale=${fit.w}:${fit.h}:flags=fast_bilinear,setsar=1` : "setsar=1";
+          args.push("-vf", vf, "-c:v", "libx264", "-preset", "ultrafast", "-crf", cvQuality,
+                    "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.2");
+          if(fpsCap) args.push("-r", "30");
+        }
+        if(probe.audioCodec){
+          if(mode === "copy" || mode === "venc-acopy") args.push("-c:a", "copy");
+          else if(ext === "webm") args.push("-c:a", "libopus", "-b:a", "128k");
+          else args.push("-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2");
+        }
+      }
+      if(ext === "mp4" || ext === "mov" || ext === "m4a") args.push("-movflags", "+faststart");
+      args.push("cv_out." + ext);
+      return args;
+    };
+
+    const runAttempt = async (mode, ext)=>{
+      let lastLog = "";
+      const eta = makeEtaTracker(probe.duration);
+      const update = ratio=>{
+        const r = Math.max(0, Math.min(0.99, ratio));
+        setProg(`Converting (${Math.round(r * 100)}%)…`, 20 + r * 77, lastLog);
+      };
+      activeProgressCb = (progress, time)=>{
+        let r = Number(progress || 0);
+        if((!r || r < 0) && probe.duration > 0 && time > 0) r = (time / 1_000_000) / probe.duration;
+        if(r > 0) update(r);
+      };
+      activeLogCb = msg=>{
+        const sec = parseLogTimeSec(msg);
+        if(msg && (msg.includes("frame=") || msg.includes("speed=") || msg.includes("time="))){
+          lastLog = msg.trim().slice(0, 85) + eta(sec, msg);
+          $("cvProgressDetail").textContent = lastLog;
+        }
+        if(sec !== null && probe.duration > 0) update(sec / probe.duration);
+      };
+      setProg("Converting…", 20, plan.label);
+      const code = await ff.exec(buildArgs(mode, ext));
+      activeProgressCb = null; activeLogCb = null;
+      return { code, lastLog };
+    };
+
+    let attempt = await runAttempt(plan.mode, outExt);
+    if(attempt.code !== 0 && cancelRequested) throw new Error("Cancelled");
+    if(attempt.code !== 0 && plan.mode !== "reencode" && plan.mode !== "audio-encode"){
+      // Stream copy refused by muxer/codec combo -> fall back to re-encode once.
+      pathBox.textContent = (lang === "bn" ? "Fast copy হয়নি, রি-এনকোডে যাচ্ছি…" : "Fast copy was refused — falling back to re-encode…");
+      await safeDelete(ff, outName);
+      plan = { mode:"reencode", label:"Full re-encode (fallback)" };
+      attempt = await runAttempt("reencode", outExt);
+    }
+    if(attempt.code !== 0 && outExt === "mp3"){
+      // libmp3lame may be missing in some cores -> AAC fallback.
+      pathBox.textContent = "MP3 encoder unavailable — exporting AAC/M4A instead.";
+      await safeDelete(ff, outName);
+      outExt = "m4a"; outName = "cv_out.m4a";
+      attempt = await runAttempt("audio-encode", outExt);
+    }
+    if(attempt.code !== 0) throw new Error(`FFmpeg exited with code ${attempt.code}. ${attempt.lastLog}`);
+
+    setProg("Finalizing…", 98, "Preparing download…");
+    const outData = await ff.readFile(outName);
+    const blob = new Blob([outData.buffer], { type: CV_MIME[outExt] || "application/octet-stream" });
+    if(cvPrevBlob) URL.revokeObjectURL(cvPrevBlob);
+    cvPrevBlob = URL.createObjectURL(blob);
+    const dlName = `ZenithOptix_${getStem(cvFile.name, "video")}.${outExt}`;
+    const isAudio = outExt === "mp3" || outExt === "m4a";
+    $("cvPreview").hidden = isAudio;
+    $("cvAudioPreview").hidden = !isAudio;
+    if(isAudio) $("cvAudioPreview").src = cvPrevBlob; else $("cvPreview").src = cvPrevBlob;
+    $("cvDownload").href = cvPrevBlob;
+    $("cvDownload").download = dlName;
+    $("cvDownload").textContent = `⬇ Download ${outExt.toUpperCase()} (${fmtSize(blob.size)})`;
+    setProg("Completed!", 100, `${dlName} • ${fmtSize(blob.size)}`);
+    $("cvResult").hidden = false;
+  }catch(err){
+    if(!cancelRequested && err.message !== "Cancelled"){
+      $("cvError").textContent = "⚠️ " + (err.message || err);
+      $("cvError").hidden = false;
+    }
+  }finally{
+    activeProgressCb = null;
+    activeLogCb = null;
+    if(ff && ffmpegLoaded){
+      await safeDelete(ff, inName);
+      await safeDelete(ff, outName);
+      await safeDelete(ff, "cv_out.mp3");
+      await safeDelete(ff, "cv_out.m4a");
+    }
+    ffmpegBusy = false;
+    $("cvCancelBtn").hidden = true;
+    btn.disabled = !cvFile;
+    btn.textContent = I18N[lang].cvConvert;
   }
 });
 
@@ -1656,7 +2393,8 @@ function initPwaInstall(){
 }
 
 $("year").textContent = new Date().getFullYear();
-applyLang(lang);
+applyLang(lang, false);
+refineLangByCountry();
 initPwaInstall();
 </script>
 </body>

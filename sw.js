@@ -1,4 +1,4 @@
-const CACHE_NAME = "zenith-optix-v3.3";
+const CACHE_NAME = "zenith-optix-v4.1";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
@@ -18,7 +18,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME && !k.startsWith("zenith-ffmpeg-engine-")).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
