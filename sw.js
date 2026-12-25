@@ -1,4 +1,4 @@
-const CACHE_NAME = "zenith-optix-v4.1";
+const CACHE_NAME = "zenith-optix-v4.1.1";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",

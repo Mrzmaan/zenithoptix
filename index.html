@@ -390,7 +390,7 @@ footer a{color:var(--text-2);text-decoration:none}
     <div>
       <span class="engine-bar">
         <span class="engine-dot" id="engineDot"></span>
-        <span id="engineText">GPU Canvas + FFmpeg v4.0 App Ready</span>
+        <span id="engineText">GPU Canvas + FFmpeg v4.1 App Ready</span>
       </span>
     </div>
   </section>
@@ -1084,7 +1084,7 @@ async function ensureFFmpeg(onStatus){
       await inst.load({ classWorkerURL: workerURL, coreURL, wasmURL });
       ffmpegInstance = inst;
       ffmpegLoaded = true;
-      $("engineText").textContent = "GPU Canvas + FFmpeg v4.0 Active";
+      $("engineText").textContent = "GPU Canvas + FFmpeg v4.1 Active";
       return ffmpegInstance;
     }catch(err){
       lastErr = err;
